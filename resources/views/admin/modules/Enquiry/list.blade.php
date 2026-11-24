@@ -84,8 +84,18 @@
             {{-- DataTable controls row --}}
             <div class="enq-table-controls">
                 <div id="enq-length-wrapper"></div>
-                <div id="enq-search-wrapper"></div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    {{-- Which form the enquiries came from (popup, hero form, old site ...) --}}
+                    <select id="enq-form-filter" class="form-select form-select-sm w-auto" aria-label="Filter by form">
+                        <option value="">All forms</option>
+                        @foreach($forms ?? [] as $form)
+                            <option value="{{ $form }}">{{ $form }}</option>
+                        @endforeach
+                    </select>
+                    <div id="enq-search-wrapper"></div>
+                </div>
             </div>
+            <p class="text-muted small px-3 mb-2">Search also finds an IP address or a page URL.</p>
 
             {{-- Table --}}
             <div class="enq-table-scroll">
@@ -97,6 +107,8 @@
                             <th><h6>Email</h6></th>
                             <th><h6>Phone</h6></th>
                             <th><h6>Website URL</h6></th>
+                            <th><h6>Page / Form</h6></th>
+                            <th><h6>IP Address</h6></th>
                             <th><h6>Status</h6></th>
                             <th><h6>Date</h6></th>
                             <th><h6>Action</h6></th>
@@ -176,12 +188,40 @@
                         <span class="enq-modal__field-value" id="v_url">—</span>
                     </div>
 
+                    <div class="enq-modal__field">
+                        <span class="enq-modal__field-label"><i class="lni lni-layout"></i> Source Form</span>
+                        <span class="enq-modal__field-value" id="v_source_form">—</span>
+                    </div>
+
+                    <div class="enq-modal__field">
+                        <span class="enq-modal__field-label"><i class="lni lni-world"></i> Source Page</span>
+                        <span class="enq-modal__field-value" id="v_source_url">—</span>
+                    </div>
+
+                    <div class="enq-modal__field">
+                        <span class="enq-modal__field-label"><i class="lni lni-map-marker"></i> IP Address</span>
+                        <span class="enq-modal__field-value" id="v_ip">—</span>
+                    </div>
+
+                    <div class="enq-modal__field">
+                        <span class="enq-modal__field-label"><i class="lni lni-calendar"></i> Submitted</span>
+                        <span class="enq-modal__field-value" id="v_created">—</span>
+                    </div>
+
                 </div>
 
                 {{-- Message — full width --}}
                 <div class="enq-modal__field enq-modal__field--full">
                     <span class="enq-modal__field-label"><i class="lni lni-comments"></i> Message</span>
                     <span class="enq-modal__field-value enq-modal__field-value--message" id="v_message">—</span>
+                </div>
+
+                {{-- Extra fields a form collected (company, budget, ...) — stored in extra_data --}}
+                <div class="enq-modal__grid mt-3 d-none" id="v_extra_wrap"></div>
+
+                <div class="enq-modal__field enq-modal__field--full mt-3">
+                    <span class="enq-modal__field-label"><i class="lni lni-display"></i> Browser / Device</span>
+                    <span class="enq-modal__field-value small text-muted" id="v_user_agent">—</span>
                 </div>
 
             </div>
@@ -210,12 +250,19 @@
             }
         });
 
+        // Everything below comes from website visitors - always render it as text
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+        const safeUrl = (u) => /^https?:\/\//i.test(String(u || '')) ? esc(u) : '#';
+
         // ── DataTable Init ──
         let table = $('#enquiryTable').DataTable({
             processing: true,
             serverSide: true,
             stripeClasses: [],
-            ajax: "{{ route('enquiries.index') }}",
+            ajax: {
+                url: "{{ route('enquiries.index') }}",
+                data: function (d) { d.form = $('#enq-form-filter').val(); }
+            },
 
             columns: [
                 {
@@ -227,7 +274,7 @@
                     render: function(data) {
                         if (!data) return '<span class="enq-cell-empty">—</span>';
                         let formatted = data.charAt(0).toUpperCase() + data.slice(1);
-                        return `<p class="enq-cell-name">${formatted}</p>`;
+                        return `<p class="enq-cell-name">${esc(formatted)}</p>`;
                     }
                 },
                 {
@@ -241,8 +288,8 @@
                         let formatted = data.charAt(0).toUpperCase() + data.slice(1);
                         let initials = formatted.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
                         return `<div class="enq-name-cell">
-                                    <div class="enq-avatar">${initials}</div>
-                                    <p class="enq-cell-name">${formatted}</p>
+                                    <div class="enq-avatar">${esc(initials)}</div>
+                                    <p class="enq-cell-name">${esc(formatted)}</p>
                                 </div>`;
                     }
                 },
@@ -253,7 +300,7 @@
                         $(td).addClass('min-width');
                     },
                     render: function(data) {
-                        return `<p class="enq-cell-muted">${data}</p>`;
+                        return `<p class="enq-cell-muted">${esc(data)}</p>`;
                     }
                 },
                 {
@@ -263,7 +310,7 @@
                         $(td).addClass('min-width');
                     },
                     render: function(data) {
-                        return `<p class="enq-cell-muted">${data}</p>`;
+                        return `<p class="enq-cell-muted">${esc(data)}</p>`;
                     }
                 },
                 {
@@ -274,8 +321,35 @@
                     },
                     render: function(data) {
                         if (!data || data === 'NA') return '<span class="enq-cell-empty">—</span>';
-                        return `<span class="enq-program-badge"><a href="${data}" target="_blank">${data}</a></span>`;
+                        return `<span class="enq-program-badge"><a href="${safeUrl(data)}" target="_blank" rel="noopener noreferrer">${esc(data)}</a></span>`;
                     }
+                },
+                {
+                    data: 'page',
+                    name: 'page',
+                    createdCell: function (td) { $(td).addClass('min-width'); },
+                    render: function (page, type, row) {
+                        const form = row.source && row.source.form ? row.source.form : 'Unknown Form';
+                        let html = '';
+                        if (page && page.url) {
+                            const label = page.name ? esc(page.name) : esc(page.path || page.url);
+                            html += `<p class="enq-cell-name mb-0"><a href="${safeUrl(page.url)}" target="_blank" rel="noopener noreferrer" title="${esc(page.url)}">${label}</a></p>`;
+                            if (page.name) html += `<p class="enq-cell-muted mb-0 small">${esc(page.path)}</p>`;
+                        } else {
+                            html += '<p class="enq-cell-empty mb-0">Page not recorded</p>';
+                        }
+                        return html + `<span class="badge bg-light text-dark border fw-normal mt-1">${esc(form)}</span>`;
+                    },
+                    orderable: false
+                },
+                {
+                    data: 'ip',
+                    name: 'ip',
+                    createdCell: function (td) { $(td).addClass('min-width'); },
+                    render: function (ip) {
+                        return ip ? `<code class="enq-cell-muted">${esc(ip)}</code>` : '<span class="enq-cell-empty">—</span>';
+                    },
+                    orderable: false
                 },
                 {
                     data: 'status',
@@ -308,7 +382,7 @@
                         $(td).addClass('min-width');
                     },
                     render: function(data) {
-                        return `<p class="enq-cell-date">${data}</p>`;
+                        return `<p class="enq-cell-date">${esc(data)}</p>`;
                     }
                 },
                 { data: 'actions', orderable: false, searchable: false }
@@ -337,8 +411,19 @@
             }
         });
 
+        $('#enq-form-filter').on('change', function () { table.ajax.reload(); });
+
         // ── Stat card counter updater ──
         function updateStats(api) {
+            // Totals for all enquiries come with the table data (EnquiryController@index)
+            const stats = (api.ajax.json() || {}).stats;
+            if (stats) {
+                $('#stat-total').text(stats.total);
+                $('#stat-pending').text(stats.pending);
+                $('#stat-progress').text(stats['in-progress']);
+                $('#stat-completed').text(stats.completed);
+                return;
+            }
             let info = api.page.info();
             $('#stat-total').text(info.recordsTotal);
 
@@ -364,13 +449,45 @@
                 $('#v_phone').text(data.phone);
                 $('#v_url').text(data.url !== 'NA' && data.url !== null ? data.url : 'NA');
                 $('#v_message').text(data.message ? data.message : 'NA');
+                $('#v_source_form').text(data.source_form || 'Unknown Form');
+                const page = data.page || {};
+                $('#v_source_url').empty();
+                if (page.url) {
+                    $('#v_source_url').append($('<a target="_blank" rel="noopener noreferrer"></a>')
+                        .attr('href', /^https?:\/\//i.test(page.url) ? page.url : '#')
+                        .text(page.name ? page.name + ' (' + page.path + ')' : page.url));
+                } else {
+                    $('#v_source_url').text('NA');
+                }
+                $('#v_created').text(data.created_at || 'NA');
+                $('#v_user_agent').text(data.user_agent || 'NA');
+                $('#v_ip').text(data.ip_address || 'NA');
+
+                // Extra form fields: key => value, rendered as text (never HTML)
+                const $extra = $('#v_extra_wrap').empty();
+                const extra = data.extra_data || {};
+                Object.keys(extra).forEach(function (key) {
+                    const label = key.replace(/[_-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+                    const $field = $('<div class="enq-modal__field"></div>');
+                    $field.append($('<span class="enq-modal__field-label"><i class="lni lni-list"></i> </span>').append(document.createTextNode(label)));
+                    $field.append($('<span class="enq-modal__field-value"></span>').text(extra[key]));
+                    $extra.append($field);
+                });
+                // Job applications: resume download
+                if (data.resume_url) {
+                    const $resume = $('<div class="enq-modal__field"></div>');
+                    $resume.append('<span class="enq-modal__field-label"><i class="lni lni-download"></i> Resume</span>');
+                    $resume.append($('<a class="enq-modal__field-value" target="_blank" rel="noopener">Download resume</a>').attr('href', data.resume_url));
+                    $extra.append($resume);
+                }
+                $extra.toggleClass('d-none', $extra.children().length === 0);
 
                 // Style status badge inside modal
                 let statusCls = '';
                 if (data.status === 'pending')     statusCls = 'enq-status--pending';
                 if (data.status === 'in-progress') statusCls = 'enq-status--progress';
                 if (data.status === 'completed')   statusCls = 'enq-status--completed';
-                $('#v_status').html(`<span class="enq-status-badge ${statusCls}">${data.status}</span>`);
+                $('#v_status').html(`<span class="enq-status-badge ${statusCls}">${esc(data.status)}</span>`);
 
                 $('#viewModal').modal('show');
             });

@@ -5,24 +5,28 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{{ isset($page) && !empty($page->meta_title) ? $page->meta_title : 'Digital Marketing Agency - AI Powered IT Solutions | iSearch Solution' }}</title>
-        <meta name="description"
-            content="{{ isset($page) && !empty($page->meta_description) ? $page->meta_description : 'iSearch Solution, a digital marketing agency delivering AI Powered SEO, PPC, content, social media & IT solutions to grow your business faster.' }}" />
-        <link rel="canonical" href="{{ url()->current() }}" />
-        <meta name="robots" content="index, follow" />
+        <meta name="description" content="{{ isset($page) && !empty($page->meta_description) ? $page->meta_description : 'iSearch Solution, a digital marketing agency delivering AI Powered SEO, PPC, content, social media & IT solutions to grow your business faster.' }}" />
+        @php
+            // Keep the trailing slash of folder pages such as /industries/ (url()->current() drops it)
+            $currentUrl = url()->current() . (request()->getPathInfo() !== '/' && str_ends_with(request()->getPathInfo(), '/') ? '/' : '');
+        @endphp
+        <link rel="canonical" href="{{ $currentUrl }}" />
+        <meta name="robots" content="{{ ($bareLayout ?? false) ? 'noindex, nofollow' : 'index, follow' }}" />
         <meta name="csrf-token" content="{{ csrf_token() }}" />
+        @if (config('app.asset_url'))
+            <link rel="preconnect" href="{{ rtrim(preg_replace('#^(https?://[^/]+).*#', '$1', config('app.asset_url')), '/') }}" crossorigin />
+        @endif
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="{{ url()->current() }}" />
+        <meta property="og:url" content="{{ $currentUrl }}" />
         <meta property="og:title" content="{{ isset($page) && !empty($page->meta_title) ? $page->meta_title : 'Leading SEO & AI Optimization Company | iSearch Solution' }}" />
-        <meta property="og:description"
-            content="{{ isset($page) && !empty($page->meta_description) ? $page->meta_description : 'Boost your online visibility with advanced SEO, AI-driven search optimization, and digital marketing strategies designed to increase traffic, authority, and conversions.' }}" />
+        <meta property="og:description" content="{{ isset($page) && !empty($page->meta_description) ? $page->meta_description : 'Boost your online visibility with advanced SEO, AI-driven search optimization, and digital marketing strategies designed to increase traffic, authority, and conversions.' }}" />
         <meta property="og:image" content="{{ asset('assets/frontend/images/logo/footer-logo.svg') }}" />
         <meta property="og:site_name" content="iSearch Solution" />
         <meta property="og:locale" content="en_US" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:url" content="{{ url()->current() }}" />
+        <meta name="twitter:url" content="{{ $currentUrl }}" />
         <meta name="twitter:title" content="{{ isset($page) && !empty($page->meta_title) ? $page->meta_title : 'Leading SEO & AI Optimization Company | iSearch Solution' }}" />
-        <meta name="twitter:description"
-            content="{{ isset($page) && !empty($page->meta_description) ? $page->meta_description : 'Advanced SEO, AI-driven search optimization, and digital marketing services to grow your visibility, traffic, and business online.' }}" />
+        <meta name="twitter:description" content="{{ isset($page) && !empty($page->meta_description) ? $page->meta_description : 'Advanced SEO, AI-driven search optimization, and digital marketing services to grow your visibility, traffic, and business online.' }}" />
         
         @if(isset($page) && !empty($page->schema))
             @if(Str::startsWith(trim($page->schema), '<script'))
@@ -38,17 +42,14 @@
         <meta name="twitter:creator" content="@isearchsolution" />
 
         <!-- Favicon -->
-        <link rel="icon" href="{{ asset('favIcon.ico') }}" type="image/x-icon" />
+        <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon" />
 
         <!-- Preload Fonts -->
-        <link rel="preload" href="{{ asset('assets/frontend/font/static/Inter_18pt-Regular.woff2') }}" as="font"
-            type="font/woff2" crossorigin>
-        <link rel="preload" href="{{ asset('assets/frontend/font/static/Inter_18pt-SemiBold.woff2') }}" as="font"
-            type="font/woff2" crossorigin>
+        <link rel="preload" href="{{ asset('assets/frontend/font/static/Inter_18pt-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="{{ asset('assets/frontend/font/static/Inter_18pt-SemiBold.woff2') }}" as="font" type="font/woff2" crossorigin>
 
         <!-- Preload Banner Image -->
-        <link rel="preload" as="image" href="{{ asset('assets/frontend/images/banner-img/ai-seo-page-banner.webp') }}"
-            type="image/webp" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ asset('assets/frontend/images/banner-img/ai-seo-page-banner.webp') }}" type="image/webp" fetchpriority="high">
 
         <!-- Stylesheets -->
         <link rel="stylesheet" href="{{ asset('assets/frontend/css/compress-css/bootstrap.min.css') }}">
@@ -60,6 +61,8 @@
             <link rel="stylesheet" href="{{ asset('assets/frontend/css/compress-css/main-style.min.css') }}" />
         @endif
 
+        {{-- $bareLayout (admin section preview): no GTM, header or footer --}}
+        @unless($bareLayout ?? false)
         <!-- Google Tag Manager -->
         <script>
             (function(w, d, s, l, i) {
@@ -76,22 +79,32 @@
                 f.parentNode.insertBefore(j, f);
             })(window, document, 'script', 'dataLayer', 'GTM-M7VMCGKZ');
         </script>
+        @endunless
         @stack('styles')
     </head>
 
     <body>
         <!-- Google Tag Manager (noscript) -->
         <!-- prettier-ignore -->
+        @unless($bareLayout ?? false)
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M7VMCGKZ" height="0" width="0" style="display: none; visibility: hidden"></iframe></noscript>
 
-        {{-- Header --}}
-        @include('frontend.components.header')
+        {{-- Header: pages that set @section('static_header', true) get the
+             hardcoded live-site header, all others the dynamic one --}}
+        @hasSection('static_header')
+            @include('frontend.components.header-static')
+        @else
+            @include('frontend.components.header')
+        @endif
+        @endunless
 
         {{-- Page Content --}}
         @yield('content')
 
         {{-- Footer --}}
+        @unless($bareLayout ?? false)
         @include('frontend.components.footer')
+        @endunless
 
         {{-- Contact Modal --}}
         @include('frontend.components.contact-modal')
@@ -101,6 +114,7 @@
         <script src="{{ asset('assets/frontend/js/lib/custom-swiper.min.js') }}"></script>
         {{-- <script src="{{ asset('assets/frontend/js/compress-js/popup-form.min.js') }}" defer></script> --}}
         <script src="{{ asset('assets/frontend/js/new-form-modal.js') }}" defer></script>
+        <script src="{{ asset('assets/frontend/js/enquiry-form.js') }}?v={{ @filemtime(public_path('assets/frontend/js/enquiry-form.js')) }}" defer></script>
 
         <!-- Banner Swiper Init -->
         <!-- prettier-ignore -->

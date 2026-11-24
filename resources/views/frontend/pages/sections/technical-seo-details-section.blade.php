@@ -194,7 +194,7 @@
           @endphp
           @if(!empty(trim($tTitle)))
           <input id="tab-{{ $tabCount }}" type="radio" name="tab-group" class="tab-system__input" {{ $tabCount === 1 ? 'checked="checked"' : '' }} hidden />
-          <label for="tab-{{ $tabCount }}" class="tab-system__label">{{ $tTitle }}</label>
+          <label for="tab-{{ $tabCount }}" class="tab-system__label">{!! $tTitle !!}</label>
           @php $tabCount++; @endphp
           @endif
           @endforeach
@@ -218,7 +218,7 @@
         @if(!empty(trim($tTitle)))
         <div id="content-{{ $tabCount }}" class="tab-system__panel {{ $tabCount === 1 ? 'active' : '' }}">
           <article class="tab-content-article">
-            <h2 class="fs-3 fw-semibold">{{ $tHeading }}</h2>
+            <h2 class="fs-3 fw-semibold">{!! $tHeading !!}</h2>
             {!! $tContent !!}
           </article>
         </div>

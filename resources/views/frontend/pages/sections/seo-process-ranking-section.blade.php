@@ -1,7 +1,7 @@
 @push('styles')
 <style>
 .seo-process-section {
-  background: url('/assets/frontend/images/process-bg.webp'), url('/assets/frontend/images/pages/city-details-for-seo/process-bg.webp');
+  background: url('{{ asset('assets/frontend/images/process-bg.webp') }}'), url('{{ asset('assets/frontend/images/pages/city-details-for-seo/process-bg.webp') }}');
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -17,7 +17,6 @@
   font-size: calc(1.375rem + 1.5vw);
   font-weight: 600;
   line-height: 1.2;
-  text-transform: capitalize;
   margin-bottom: 12px;
 }
 .seo-process-section .ac {
@@ -190,8 +189,8 @@
             <div class="process-icon">
               <svg class="icon--cc"><use href="#{{ $cIcon }}"></use></svg>
             </div>
-            <span>{{ $cTitle }}</span>
-            <p>{{ $cDesc }}</p>
+            <span>{!! $cTitle !!}</span>
+            <p>{!! $cDesc !!}</p>
           </div>
         @endif
       @endforeach

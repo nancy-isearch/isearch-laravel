@@ -20,7 +20,7 @@ class PageController extends Controller
 
     public function create()
     {
-        $allSections = SectionTemplate::with('sectionFields')->get();
+        $allSections = SectionTemplate::with(['sectionFields', 'categories'])->get();
         return view('admin.pages.create', compact('allSections'));
     }
 
@@ -62,7 +62,7 @@ class PageController extends Controller
 
     public function edit(Page $page)
     {
-        $allSections = SectionTemplate::with('sectionFields')->get();
+        $allSections = SectionTemplate::with(['sectionFields', 'categories'])->get();
         $page->load(['pageSections' => function($query) {
             $query->orderBy('id');
         }]);
@@ -131,7 +131,19 @@ class PageController extends Controller
         // First pass: process files and normal fields
         foreach ($array as $key => $value) {
             if ($value instanceof \Illuminate\Http\UploadedFile) {
-                $path = $value->store('page_sections', 'public');
+                // A failed upload (e.g. bigger than upload_max_filesize) would otherwise
+                // store false and silently fall back to the old image
+                if (! $value->isValid()) {
+                    throw new \RuntimeException('Image "' . $value->getClientOriginalName() . '" was not uploaded: ' . $value->getErrorMessage());
+                }
+                // Throwing copy of the public disk so a failed write reports the real cause
+                $disk = \Illuminate\Support\Facades\Storage::build(['throw' => true] + config('filesystems.disks.public'));
+                try {
+                    $path = $disk->putFile('page_sections', $value);
+                } catch (\Throwable $e) {
+                    $reason = $e->getPrevious() ? $e->getPrevious()->getMessage() : $e->getMessage();
+                    throw new \RuntimeException('Image "' . $value->getClientOriginalName() . '" could not be saved to ' . $disk->path('page_sections') . ': ' . $reason);
+                }
                 $processed[$key] = $path;
             } elseif (is_array($value)) {
                 $processed[$key] = $this->handleNestedFiles($value);

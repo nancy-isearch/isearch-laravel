@@ -3785,10 +3785,10 @@ aside.sidebar-nav-wrapper::before {
 }
 
 .navbar-logo a img {
-    width: auto;
-    height: 80px;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
     object-fit: contain;
-    margin-bottom: 20px;
 }
 
 /* ══════════════════════════════
@@ -4167,7 +4167,8 @@ aside.sidebar-nav-wrapper::before {
 /* Mobile: off-canvas */
 @media (max-width: 768px) {
     .navbar-logo a img {
-        height: 60px;
+        height: auto;
+        max-width: 180px;
     }
     aside.sidebar-nav-wrapper {
         width: 260px;

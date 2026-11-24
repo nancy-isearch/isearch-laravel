@@ -23,6 +23,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Editable header/footer content (Admin > Header & Footer)
+        View::composer(['frontend.components.header', 'frontend.components.footer'], function ($view) {
+            $layout = app(\App\Services\SiteLayout::class);
+            $view->with([
+                'siteGeneral' => $layout->get('general'),
+                'siteHeader' => $layout->get('header'),
+                'siteFooter' => $layout->get('footer'),
+                'socialPlatforms' => config('site_layout.social_platforms'),
+            ]);
+        });
+
         View::composer('*', function ($view) {
             // $pages = Page::where('status', 1)->get();
             // $menuCategories = Category::where('is_active', 1)->whereHas('products', function ($q) {

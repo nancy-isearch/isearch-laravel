@@ -240,12 +240,12 @@
       <div>
         @if(!empty($content['btn_link']))
           <a href="{{ $content['btn_link'] }}" class="wc-btn">
-            <span>{{ $content['btn_text'] ?? 'Talk to SEO Expert' }}</span>
+            <span>{!! $content['btn_text'] ?? 'Talk to SEO Expert' !!}</span>
             <svg class="icon--cc" aria-hidden="true" focusable="false"><use href="#arrow-right-01-stroke-rounded"></use></svg>
           </a>
         @else
           <button type="button" class="wc-btn openPopupBtn">
-            <span>{{ $content['btn_text'] ?? 'Talk to SEO Expert' }}</span>
+            <span>{!! $content['btn_text'] ?? 'Talk to SEO Expert' !!}</span>
             <svg class="icon--cc" aria-hidden="true" focusable="false"><use href="#arrow-right-01-stroke-rounded"></use></svg>
           </button>
         @endif
@@ -277,8 +277,8 @@
             <div class="wc-icon-wrap" aria-hidden="true">
               <svg class="icon--cc" aria-hidden="true" focusable="false"><use href="#{{ $cardIcon }}"></use></svg>
             </div>
-            <h3 class="wc-card-title">{{ $cardTitle }}</h3>
-            <p class="wc-card-desc">{{ $cardDesc }}</p>
+            <h3 class="wc-card-title">{!! $cardTitle !!}</h3>
+            <p class="wc-card-desc">{!! $cardDesc !!}</p>
           </div>
         @endif
       @endforeach

@@ -23,6 +23,7 @@ class Page extends Model
 
     public function pageSections()
     {
-        return $this->hasMany(PageSection::class);
+        // Sections are re-created in page order on every save, so id order = page order
+        return $this->hasMany(PageSection::class)->orderBy('id');
     }
 }

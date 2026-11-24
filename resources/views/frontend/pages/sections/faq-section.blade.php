@@ -165,8 +165,8 @@
             <!-- Left Anchor Column -->
             <div class="col-lg-4 faq-left">
                 <div class="sticky-top faq-sticky-wrap">
-                    <h2 class="section-title" id="faq-title">{{ $content['faq_title'] ?? 'Frequently Asked Questions' }}</h2>
-                    <p class="section-desc">{{ $content['faq_subtitle'] ?? '' }}</p>
+                    <h2 class="section-title" id="faq-title">{!! $content['faq_title'] ?? 'Frequently Asked Questions' !!}</h2>
+                    <p class="section-desc">{!! $content['faq_subtitle'] ?? '' !!}</p>
                     <button type="button" class="btn btn-primary mb-4 openPopupBtn" aria-label="Book Free SEO Consultation Call">Book Free Consultation</button>
                     <div class="faq-image-wrap">
                         <img src="{{ asset('assets/frontend/images/faq-image-43564.webp') }}"
@@ -195,7 +195,7 @@
                         <details name="faq" {!! $index === 0 ? 'open' : '' !!} itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                             <summary>
                                 <span class="faq-number">{{ sprintf('%02d', $counter++) }}</span>
-                                <span itemprop="name">{{ $faq['question'] ?? $faq['Question'] ?? '' }}</span>
+                                <h3 class="faq-question" itemprop="name">{!! $faq['question'] ?? $faq['Question'] ?? '' !!}</h3>
                                 <span class="icon" aria-hidden="true">
                                     <svg class="icon--cc" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -218,7 +218,7 @@
                                 <details name="faq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                                     <summary>
                                         <span class="faq-number">{{ sprintf('%02d', $counter++) }}</span>
-                                        <span itemprop="name">{{ $faq['question'] ?? $faq['Question'] ?? '' }}</span>
+                                        <h3 class="faq-question" itemprop="name">{!! $faq['question'] ?? $faq['Question'] ?? '' !!}</h3>
                                         <span class="icon" aria-hidden="true">
                                             <svg class="icon--cc" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>

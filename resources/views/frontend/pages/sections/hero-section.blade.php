@@ -317,12 +317,12 @@
   <div class="container-fluid px-0">
     <div class="hero-inner">
       <div class="hero-left">
-        <span class="eye eye-alt">{{ $content['badge_text'] ?? 'Delhi’s Top SEO Agency' }}</span>
+        <span class="eye eye-alt">{!! $content['badge_text'] ?? 'Delhi’s Top SEO Agency' !!}</span>
         <h1 class="hero-title">{!! $content['heading'] ?? 'Drive More Traffic With an <span class="ac text-white text-opacity-75">SEO Company in Delhi</span>' !!}</h1>
         <p class="hero-desc">{!! $content['description'] ?? 'Stop getting on page two. Partner with a top SEO firm in Delhi to dominate search rankings and boost traffic.' !!}</p>
         <div class="hero-btns">
-          <button type="button" class="btn-primary openPopupBtn">{{ $content['primary_btn_text'] ?? 'Get Free SEO Audit' }}</button>
-          <a href="{{ $content['secondary_btn_link'] ?? '#services' }}" class="btn-secondary">{{ $content['secondary_btn_text'] ?? 'Explore Services' }}</a>
+          <button type="button" class="btn-primary openPopupBtn">{!! $content['primary_btn_text'] ?? 'Get Free SEO Audit' !!}</button>
+          <a href="{{ $content['secondary_btn_link'] ?? '#services' }}" class="btn-secondary">{!! $content['secondary_btn_text'] ?? 'Explore Services' !!}</a>
         </div>
         <div class="hero-stats">
           @php
@@ -337,8 +337,8 @@
               <div class="stat-divider"></div>
             @endif
             <div class="stat-item">
-              <div class="stat-num">{{ $stat['value'] ?? '' }}</div>
-              <div class="stat-label">{{ $stat['label'] ?? '' }}</div>
+              <div class="stat-num">{!! $stat['value'] ?? '' !!}</div>
+              <div class="stat-label">{!! $stat['label'] ?? '' !!}</div>
             </div>
           @endforeach
         </div>
@@ -350,39 +350,44 @@
           <h3 class="hero-form-title">Get in touch with us!</h3>
           <p class="hero-form-subtitle">Find growth opportunities for your industry in 2 hours.</p>
 
+          @php
+              // Form texts from the page builder; empty = the original copy
+              $formText = fn ($key, $default) => filled($content[$key] ?? null) ? strip_tags($content[$key]) : $default;
+          @endphp
+          {{-- Submitted by enquiry-form.js to /enquiry; listed in Admin > Enquiries under the form label --}}
           <form
-            action="#"
+            action="{{ url('/enquiry') }}"
             method="POST"
             class="hero-lead-form"
-            onsubmit="
-              event.preventDefault();
-              alert('Thank you! An SEO growth consultant will contact you within 2 hours with your strategy audit.');
-            "
+            data-enquiry-form="{{ $formText('form_label', 'Hero Section Form') }}"
+            data-success-message="{{ $formText('success_message', 'Thank you! We\'ve received your enquiry and will get back to you shortly.') }}"
+            data-redirect="{{ config('enquiry.thank_you_url') }}"
           >
+            @csrf
             <div class="form-row-2col">
               <div class="form-group">
-                <input type="text" id="hero-full-name" class="form-input" placeholder="Full name*" required />
+                <input type="text" id="hero-full-name" name="name" class="form-input" placeholder="{{ $formText('name_placeholder', 'Full name*') }}" autocomplete="name" required />
               </div>
               <div class="form-group">
-                <input type="tel" id="hero-phone" class="form-input" placeholder="Phone number*" required />
+                <input type="tel" id="hero-phone" name="mobile" class="form-input" placeholder="{{ $formText('mobile_placeholder', 'Phone number*') }}" autocomplete="tel" required />
               </div>
             </div>
 
             <div class="form-row-2col">
               <div class="form-group">
-                <input type="email" id="hero-email" class="form-input" placeholder="Your email*" required />
+                <input type="email" id="hero-email" name="email" class="form-input" placeholder="{{ $formText('email_placeholder', 'Your email*') }}" autocomplete="email" required />
               </div>
               <div class="form-group">
-                <input type="text" id="hero-company" class="form-input" placeholder="Company / Organization*" required />
+                <input type="text" id="hero-company" name="company" class="form-input" placeholder="{{ $formText('company_placeholder', 'Company / Organization*') }}" autocomplete="organization" required />
               </div>
             </div>
 
             <div class="form-group">
-              <textarea id="hero-message" class="form-input form-textarea" placeholder="Type your message / growth goals*" rows="3" required></textarea>
+              <textarea id="hero-message" name="requirement" class="form-input form-textarea" placeholder="{{ $formText('message_placeholder', 'Type your message / growth goals*') }}" rows="3" required></textarea>
             </div>
 
             <button type="submit" class="btn-hero-enquire">
-              <span>Enquire Now</span>
+              <span>{{ $formText('submit_btn_text', 'Enquire Now') }}</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
@@ -390,7 +395,7 @@
             </button>
 
             <p class="form-privacy-note text-center mt-2 mb-0">
-              We respect your privacy. No spam, ever.
+              {{ $formText('privacy_note', 'We respect your privacy. No spam, ever.') }}
             </p>
           </form>
         </div>
@@ -419,7 +424,7 @@
           @foreach($pills as $pill)
             @php $text = $pill['pill_text'] ?? $pill['name'] ?? ''; @endphp
             @if(!empty(trim($text)))
-              <span class="pill">{{ $text }}</span>
+              <span class="pill">{!! $text !!}</span>
             @endif
           @endforeach
         </div>

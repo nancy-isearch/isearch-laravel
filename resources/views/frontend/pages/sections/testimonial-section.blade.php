@@ -272,7 +272,16 @@
         <h2 class="section-title" id="testimonials-title">{!! $content['heading'] ?? 'What UK Brands <span class="ac">Say</span>' !!}</h2>
         <p class="section-desc mb-5">{{ $content['description'] ?? 'Voices of Our UK Growth Partners' }}</p>
         <div class="testimonial-illustration">
-            <img src="{{ asset('assets/frontend/images/sections/testimonial/Client-Feedback-img.webp') }}"
+            @php
+                // Admin upload (storage/) or an assets/ path; falls back to the default illustration
+                $illustration = $content['illustration'] ?? '';
+                $illustrationUrl = blank($illustration)
+                    ? asset('assets/frontend/images/sections/testimonial/Client-Feedback-img.webp')
+                    : (\Illuminate\Support\Str::startsWith($illustration, ['http://', 'https://', '/assets/', 'assets/', 'storage/', '/storage/'])
+                        ? asset(ltrim($illustration, '/'))
+                        : asset('storage/' . ltrim($illustration, '/')));
+            @endphp
+            <img src="{{ $illustrationUrl }}"
                 alt="Client Feedback Illustration" width="260" height="210"
                 loading="lazy" decoding="async" role="presentation" />
         </div>
@@ -293,20 +302,20 @@
               <div class="ucc-slide-item">
                 <div class="testimonial-card">
                   <div class="quote-icon-wrap">
-                    <svg class="icon--cc" aria-hidden="true" focusable="false"><use href="{{ asset('assets/frontend/images/sections/testimonial/icons.svg#blog-qoutes') }}"></use></svg>
+                    <svg class="icon--cc" aria-hidden="true" focusable="false"><use href="{{ local_asset('assets/frontend/images/sections/testimonial/icons.svg#blog-qoutes') }}"></use></svg>
                   </div>
                   <p>
-                    "{{ $testi['quote'] ?? '' }}"
+                    "{!! $testi['quote'] ?? '' !!}"
                   </p>
                   <div class="testimonial-footer">
                     <div>
-                      <strong>{{ $testi['author_name'] ?? '' }}</strong>
-                      <span>{{ $testi['author_role'] ?? '' }}</span>
+                      <strong>{!! $testi['author_name'] ?? '' !!}</strong>
+                      <span>{!! $testi['author_role'] ?? '' !!}</span>
                     </div>
                     @php $logo = $testi['brand_logo'] ?? ''; @endphp
                     @if(str_contains($logo, '.svg#'))
                         <svg class="testimonial-brand-img" style="max-height: 40px; width: 110px">
-                            <use href="{{ asset($logo) }}"></use>
+                            <use href="{{ local_asset($logo) }}"></use>
                         </svg>
                     @elseif($logo)
                         <img src="{{ asset($logo) }}" alt="Brand Logo" class="testimonial-brand-img" loading="lazy" width="120" height="40" />
@@ -324,21 +333,21 @@
             <div class="ucc-control-group ucc-group-{{ $i }}">
               @if($i == 1)
                 <span class="ucc-nav-btn ucc-is-disabled" aria-hidden="true">
-                  <svg class="icon--cc" focusable="false"><use href="{{ asset('assets/frontend/images/sections/testimonial/icons.svg#arrow-left-01-stroke-rounded') }}"></use></svg>
+                  <svg class="icon--cc" focusable="false"><use href="{{ local_asset('assets/frontend/images/sections/testimonial/icons.svg#arrow-left-01-stroke-rounded') }}"></use></svg>
                 </span>
               @else
                 <label for="ucc-t-slide-{{ $i - 1 }}" class="ucc-nav-btn" aria-label="Previous slide">
-                  <svg class="icon--cc" aria-hidden="true" focusable="false"><use href="{{ asset('assets/frontend/images/sections/testimonial/icons.svg#arrow-left-01-stroke-rounded') }}"></use></svg>
+                  <svg class="icon--cc" aria-hidden="true" focusable="false"><use href="{{ local_asset('assets/frontend/images/sections/testimonial/icons.svg#arrow-left-01-stroke-rounded') }}"></use></svg>
                 </label>
               @endif
 
               @if($i == $tCount)
                 <span class="ucc-nav-btn ucc-is-disabled" aria-hidden="true">
-                  <svg class="icon--cc" focusable="false"><use href="{{ asset('assets/frontend/images/sections/testimonial/icons.svg#arrow-right-01-stroke-rounded') }}"></use></svg>
+                  <svg class="icon--cc" focusable="false"><use href="{{ local_asset('assets/frontend/images/sections/testimonial/icons.svg#arrow-right-01-stroke-rounded') }}"></use></svg>
                 </span>
               @else
                 <label for="ucc-t-slide-{{ $i + 1 }}" class="ucc-nav-btn" aria-label="Next slide">
-                  <svg class="icon--cc" aria-hidden="true" focusable="false"><use href="{{ asset('assets/frontend/images/sections/testimonial/icons.svg#arrow-right-01-stroke-rounded') }}"></use></svg>
+                  <svg class="icon--cc" aria-hidden="true" focusable="false"><use href="{{ local_asset('assets/frontend/images/sections/testimonial/icons.svg#arrow-right-01-stroke-rounded') }}"></use></svg>
                 </label>
               @endif
             </div>

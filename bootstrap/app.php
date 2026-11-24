@@ -15,6 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => \Spatie\Permission\Middlewares\RoleMiddleware::class,
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
         ]);
+
+        // Old static HTML forms post here without a CSRF token (the controller
+        // has its own spam checks and the route is rate limited)
+        $middleware->validateCsrfTokens(except: ['enquiry/static', 'enquiry/callback']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

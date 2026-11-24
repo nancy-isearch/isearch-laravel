@@ -2,16 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Page;
 use Illuminate\Http\Request;
 
 class DynamicPageController extends Controller
 {
     public function show($slug)
     {
-        $page = \App\Models\Page::with(['pageSections.sectionTemplate', 'template'])
-            ->where('slug', $slug)
+        $page = Page::where('slug', $slug)
             ->where('is_active', 1)
             ->firstOrFail();
+
+        return $this->render($page);
+    }
+
+    public function render(Page $page)
+    {
+        $page->loadMissing(['pageSections.sectionTemplate', 'template']);
 
         // Map section data into an easy-to-use associative array keyed by section slug
         $sections = [];
@@ -23,15 +30,13 @@ class DynamicPageController extends Controller
             }
         }
 
-        // If page has a template, try to load its specific view
-        if ($page->template && $page->template->slug) {
+        // The page's own template view if it has one, else the generic dynamic page
+        $viewName = 'frontend.dynamic-page';
+        if ($page->template && $page->template->slug && view()->exists('frontend.pages.' . $page->template->slug)) {
             $viewName = 'frontend.pages.' . $page->template->slug;
-            if (view()->exists($viewName)) {
-                return view($viewName, compact('page', 'sections'));
-            }
         }
-        
-        // Fallback to the generic dynamic page
-        return view('frontend.dynamic-page', compact('page', 'sections'));
+
+        // Without the blank lines and indentation Blade leaves behind (cleaner view-source)
+        return response(clean_html(view($viewName, compact('page', 'sections'))->render()));
     }
 }

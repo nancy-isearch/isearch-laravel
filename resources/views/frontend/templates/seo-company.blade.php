@@ -43,7 +43,7 @@
         <div class="hero-right p-4">
             <div class="float-card float-card-1">
             <div class="float-icon" style="background: #eff6ff">
-                <svg class="icon--cc" style="--cc-icon-color: var(--primary-color); --cc-icon-size: 18px"><use href="{{ asset('assets/frontend/icons.svg#chart-line-data-01-stroke-rounded') }}"></use></svg>
+                <svg class="icon--cc" style="--cc-icon-color: var(--primary-color); --cc-icon-size: 18px"><use href="{{ local_asset('assets/frontend/icons.svg#chart-line-data-01-stroke-rounded') }}"></use></svg>
             </div>
             <div>
                 <div class="float-text-val">+748% ROI</div>
@@ -52,7 +52,7 @@
             </div>
             <div class="float-card float-card-2">
             <div class="float-icon" style="background: #f0fdf4">
-                <svg class="icon--cc" style="--cc-icon-color: #16a34a; --cc-icon-size: 18px"><use href="{{ asset('assets/frontend/icons.svg#clock-01-stroke-rounded') }}"></use></svg>
+                <svg class="icon--cc" style="--cc-icon-color: #16a34a; --cc-icon-size: 18px"><use href="{{ local_asset('assets/frontend/icons.svg#clock-01-stroke-rounded') }}"></use></svg>
             </div>
             <div>
                 <div class="float-text-val">3–6 Months</div>

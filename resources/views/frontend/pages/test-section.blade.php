@@ -651,7 +651,7 @@
                                 itemtype="https://schema.org/Question">
                                 <summary>
                                     <span class="faq-badge">01</span>
-                                    <span itemprop="name">How can iSearchSolution help my business grow?</span>
+                                    <h3 class="faq-question" itemprop="name">How can iSearchSolution help my business grow?</h3>
                                     <span class="faq-toggle-icon" aria-hidden="true">+</span>
                                 </summary>
                                 <div class="faq-body-panel" itemscope itemprop="acceptedAnswer"
@@ -672,8 +672,7 @@
                                 itemtype="https://schema.org/Question">
                                 <summary>
                                     <span class="faq-badge">02</span>
-                                    <span itemprop="name">What makes iSearchSolution different from other SEO
-                                        agencies?</span>
+                                    <h3 class="faq-question" itemprop="name">What makes iSearchSolution different from other SEO agencies?</h3>
                                     <span class="faq-toggle-icon" aria-hidden="true">+</span>
                                 </summary>
                                 <div class="faq-body-panel" itemscope itemprop="acceptedAnswer"
@@ -694,7 +693,7 @@
                                 itemtype="https://schema.org/Question">
                                 <summary>
                                     <span class="faq-badge">03</span>
-                                    <span itemprop="name">How does SEO help a business succeed online?</span>
+                                    <h3 class="faq-question" itemprop="name">How does SEO help a business succeed online?</h3>
                                     <span class="faq-toggle-icon" aria-hidden="true">+</span>
                                 </summary>
                                 <div class="faq-body-panel" itemscope itemprop="acceptedAnswer"
@@ -715,7 +714,7 @@
                                 itemtype="https://schema.org/Question">
                                 <summary>
                                     <span class="faq-badge">04</span>
-                                    <span itemprop="name">Do old or already popular websites still need SEO experts?</span>
+                                    <h3 class="faq-question" itemprop="name">Do old or already popular websites still need SEO experts?</h3>
                                     <span class="faq-toggle-icon" aria-hidden="true">+</span>
                                 </summary>
                                 <div class="faq-body-panel" itemscope itemprop="acceptedAnswer"
@@ -736,7 +735,7 @@
                                 itemtype="https://schema.org/Question">
                                 <summary>
                                     <span class="faq-badge">05</span>
-                                    <span itemprop="name">How long does it take to see results from SEO?</span>
+                                    <h3 class="faq-question" itemprop="name">How long does it take to see results from SEO?</h3>
                                     <span class="faq-toggle-icon" aria-hidden="true">+</span>
                                 </summary>
                                 <div class="faq-body-panel" itemscope itemprop="acceptedAnswer"
@@ -761,7 +760,7 @@
                                     itemtype="https://schema.org/Question">
                                     <summary>
                                         <span class="faq-badge">06</span>
-                                        <span itemprop="name">What SEO services does iSearchSolution provide?</span>
+                                        <h3 class="faq-question" itemprop="name">What SEO services does iSearchSolution provide?</h3>
                                         <span class="faq-toggle-icon" aria-hidden="true">+</span>
                                     </summary>
                                     <div class="faq-body-panel" itemscope itemprop="acceptedAnswer"
@@ -785,7 +784,7 @@
                                     itemtype="https://schema.org/Question">
                                     <summary>
                                         <span class="faq-badge">07</span>
-                                        <span itemprop="name">How do you measure SEO success?</span>
+                                        <h3 class="faq-question" itemprop="name">How do you measure SEO success?</h3>
                                         <span class="faq-toggle-icon" aria-hidden="true">+</span>
                                     </summary>
                                     <div class="faq-body-panel" itemscope itemprop="acceptedAnswer"

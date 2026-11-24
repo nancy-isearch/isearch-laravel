@@ -43,6 +43,17 @@
         color: #ffcccc;
         background: transparent;
     }
+    .select2-results__group {
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        color: #074fae !important;
+        background-color: #f1f5f9 !important;
+        padding: 6px 12px !important;
+        margin-top: 6px !important;
+        border-radius: 4px !important;
+    }
 </style>
 @endpush
 
@@ -63,6 +74,10 @@
                 </div>
             </div>
         </div>
+
+        @if(session('error'))
+            <div class="alert alert-danger">{{ session('error') }}</div>
+        @endif
 
         <form action="{{ route('pages.update', $page->id) }}" method="POST" enctype="multipart/form-data">
             @csrf
@@ -89,6 +104,7 @@
                             <div class="col-md-6 mb-3">
                                 <label>Slug <span class="text-danger">*</span></label>
                                 <input type="text" name="slug" class="form-control" required value="{{ old('slug', $page->slug) }}">
+                                <small class="text-muted">End with <code>/</code> (e.g. <code>industries/</code>) to open the page as a folder URL: <code>/industries/</code></small>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label>Meta Title</label>
@@ -103,17 +119,7 @@
                                 <textarea name="schema" class="form-control" rows="3">{{ old('schema', $page->schema) }}</textarea>
                             </div>
                             <div class="col-md-12 mb-3">
-                                <label>Page Sections</label>
-                                <div style="width: 100%; display: block;">
-                                    <select id="customSectionSelector" class="form-control select2 w-100" multiple="multiple" style="width: 100% !important;">
-                                        @foreach($allSections as $section)
-                                            @if(!in_array($section->name, ['Breadcrumb', 'CTA', 'Footer']))
-                                                <option value="{{ $section->id }}">{{ $section->name }}</option>
-                                            @endif
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <small class="text-muted mt-1 d-block">Select sections to add to this page (in order).</small>
+                                @include('admin.pages.partials.section-selector')
                             </div>
                             <div class="col-md-12 mb-3">
                                 <div class="form-check mt-2">
@@ -156,10 +162,13 @@
 
     // Existing data map: section_template_id => section_data
     const existingDataMap = {};
+    // section_template_id => page_section id, so Preview can show this page's saved content
+    const existingPageSectionIdMap = {};
     const existingSectionIds = [];
     if (existingSections) {
         existingSections.forEach(section => {
             existingDataMap[section.section_template_id] = section.section_data;
+            existingPageSectionIdMap[section.section_template_id] = section.id;
             existingSectionIds.push(String(section.section_template_id));
         });
     }
@@ -168,30 +177,136 @@
     const customSectionSelector = document.getElementById('customSectionSelector');
     let sectionCount = 0;
 
+    function rebuildSections(orderedIds) {
+        sectionsContainer.innerHTML = '';
+        sectionCount = 0;
+
+        orderedIds.forEach(id => {
+            const section = allSections[id];
+            if (section) {
+                const existingData = existingDataMap[id] || null;
+                addSection(section, existingData);
+            }
+        });
+    }
+
+    // Select2's val() follows the <option> order, not the page order, so on add/remove
+    // only drop the deselected blocks and append new ones - the dragged order and any
+    // unsaved edits in the other blocks stay as they are
+    function syncSectionBlocks(selectedIds) {
+        const selected = selectedIds.map(String);
+        const present = [];
+        $('#sectionsContainer .section-block').each(function() {
+            const id = String($(this).find('.card-header input[name$="[template_id]"]').val());
+            if (selected.includes(id)) {
+                present.push(id);
+            } else {
+                $(this).remove();
+            }
+        });
+
+        selected.forEach(id => {
+            if (!present.includes(id) && allSections[id]) {
+                addSection(allSections[id], existingDataMap[id] || null);
+            }
+        });
+    }
+
+    // Show the Select2 tags in the same order as the section blocks
+    function syncSelectionTags() {
+        const $selection = $(customSectionSelector).parent().find("ul.select2-selection__rendered");
+        $('#sectionsContainer .section-block').each(function() {
+            const title = $(this).find('.section-title-text').text().trim();
+            const li = $selection.find("li.select2-selection__choice").filter(function() {
+                return $(this).attr("title") === title || $(this).text().includes(title);
+            });
+            $selection.append(li);
+        });
+    }
+
+    const categoryStyles = {
+        'Hero': { bg: '#e0edff', color: '#0052cc', border: '#b3d4ff' },
+        'SEO & Technical': { bg: '#e3fcef', color: '#006644', border: '#abf5d1' },
+        'Services & Solutions': { bg: '#e6fcff', color: '#008da6', border: '#b3f5ff' },
+        'Social Proof & Trust': { bg: '#fffae6', color: '#ff8b00', border: '#ffe380' },
+        'Forms & CTA': { bg: '#ffebe6', color: '#de350b', border: '#ffbdad' },
+        'Pricing & Plans': { bg: '#eae6ff', color: '#403294', border: '#c0b6f2' },
+        'Content & Process': { bg: '#f4f5f7', color: '#42526e', border: '#dfe1e6' },
+        'General': { bg: '#eef2f6', color: '#475569', border: '#cbd5e1' },
+        'Common': { bg: '#dcfce7', color: '#15803d', border: '#86efac' }
+    };
+
+    function getCatStyle(category) {
+        return categoryStyles[category] || categoryStyles['General'];
+    }
+
+    // One coloured badge per category of the section (main category first)
+    function categoryBadges(section, padding) {
+        return window.sectionCategoryNames(section).map((category) => {
+            const style = getCatStyle(category);
+            return `<span class="badge" style="font-size: 10px; background-color: ${style.bg}; color: ${style.color}; border: 1px solid ${style.border}; padding: ${padding}; font-weight: 600;">${escapeHtml(category)}</span>`;
+        }).join(' ');
+    }
+
+    function formatSectionDropdown(item) {
+        // Hide rows (options and optgroup headers) outside the category picked in Step 1
+        if (window.sectionMatchesActiveCategory && !window.sectionMatchesActiveCategory(item)) {
+            return null;
+        }
+        if (!item.id) {
+            return item.text;
+        }
+        const section = allSections[item.id];
+
+        return $(`
+            <div class="d-flex justify-content-between align-items-center gap-2 py-1">
+                <span class="fw-bold">${escapeHtml(item.text)}</span>
+                <span class="d-flex flex-wrap justify-content-end gap-1">${categoryBadges(section, '3px 6px')}</span>
+            </div>
+        `);
+    }
+
+    function formatSectionChoice(item) {
+        if (!item.id) {
+            return item.text;
+        }
+        const section = allSections[item.id];
+        const category = (section && section.category) ? section.category : 'General';
+        
+        return $(`
+            <span>
+                <span class="badge me-1" style="font-size: 9px; background-color: rgba(255,255,255,0.25); color: #fff; padding: 2px 4px; border-radius: 3px;">
+                    ${escapeHtml(category)}
+                </span>
+                <span class="section-choice-title">${escapeHtml(item.text)}</span>
+            </span>
+        `);
+    }
+
     $(document).ready(function() {
         $('.select2').select2({
             width: '100%',
-            placeholder: 'Select sections...'
+            placeholder: 'Select sections...',
+            templateResult: formatSectionDropdown,
+            templateSelection: formatSectionChoice
         });
 
-        // Rebuild sections on select change (Attach handler FIRST)
+        // Rebuild sections whenever the user manually adds/removes one from the dropdown.
+        let skipNextChange = false;
         $(customSectionSelector).on('change', function() {
-            sectionsContainer.innerHTML = '';
-            sectionCount = 0;
-
-            const selectedIds = $(this).val() || [];
-            selectedIds.forEach(id => {
-                const section = allSections[id];
-                if (section) {
-                    const existingData = existingDataMap[id] || null;
-                    addSection(section, existingData);
-                }
-            });
+            if (skipNextChange) {
+                skipNextChange = false;
+                return;
+            }
+            syncSectionBlocks($(this).val() || []);
+            syncSelectionTags();
         });
 
-        // Pre-select existing sections and trigger the handler we just attached
+        // Pre-select existing sections in the select2 box (for the visual tags)
+        skipNextChange = true;
         $(customSectionSelector).val(existingSectionIds).trigger('change');
-        
+        rebuildSections(existingSectionIds);
+
         // Make the section blocks sortable by dragging the handle
         $('#sectionsContainer').sortable({
             handle: '.drag-handle',
@@ -219,26 +334,20 @@
                     $(this).find('.collapse').attr('id', collapseId).attr('aria-labelledby', headingId);
                 });
 
-                // 2. Sync the Select2 <option> tags order
-                const $select = $(customSectionSelector);
-                $('#sectionsContainer .section-block').each(function() {
-                    const title = $(this).find('button[data-bs-toggle="collapse"]').text().trim();
-                    const option = $select.find("option").filter(function() {
-                        return $(this).text() === title;
-                    });
-                    $select.append(option);
-                });
-                
-                // 3. Sync the visual blue tags in Select2
-                const $selection = $select.parent().find("ul.select2-selection__rendered");
-                $('#sectionsContainer .section-block').each(function() {
-                    const title = $(this).find('button[data-bs-toggle="collapse"]').text().trim();
-                    const li = $selection.find("li.select2-selection__choice").filter(function() {
-                        return $(this).attr("title") === title;
-                    });
-                    $selection.append(li);
-                });
+                // 2. Sync the visual tags in Select2
+                syncSelectionTags();
             }
+        });
+
+        // Direct remove button from inside section card
+        $(document).on('click', '.remove-section-block', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!confirm('Are you sure you want to remove this section?')) return;
+            const templateId = String($(this).data('template-id'));
+            const currentVals = $(customSectionSelector).val() || [];
+            const newVals = currentVals.filter(id => String(id) !== templateId);
+            $(customSectionSelector).val(newVals).trigger('change');
         });
     });
 
@@ -257,21 +366,29 @@
         const data  = existingData || {};
 
         let html = `
-            <div class="card mb-3 border bg-light section-block" data-index="${index}">
-                <div class="card-header d-flex justify-content-between align-items-center p-0" id="heading-${index}">
-                    <span class="drag-handle px-3" style="cursor: grab; color: #666; font-size: 20px;" title="Drag to reorder">
+            <div class="card mb-3 border bg-light section-block shadow-sm" data-index="${index}">
+                <div class="card-header d-flex justify-content-between align-items-center p-2 bg-white border-bottom" id="heading-${index}">
+                    <span class="drag-handle px-2" style="cursor: grab; color: #888; font-size: 18px;" title="Drag to reorder">
                         &#9776;
                     </span>
-                    <button class="btn btn-link text-dark fw-bold text-decoration-none w-100 collapsed text-start p-3"
+                    <button class="btn btn-link text-dark fw-bold text-decoration-none w-100 collapsed text-start p-2 d-flex align-items-center"
                             type="button" data-bs-toggle="collapse"
                             data-bs-target="#collapse-${index}"
                             aria-expanded="false" aria-controls="collapse-${index}">
-                        ${template.name}
+                        <span class="d-inline-flex flex-wrap gap-1 me-2">${categoryBadges(template, '3px 8px')}</span>
+                        <span class="section-title-text">${escapeHtml(template.name)}</span>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-success js-section-preview ms-2 px-2 py-1 text-nowrap"
+                            data-url="${escapeHtml(window.sectionPreviewUrl ? window.sectionPreviewUrl(template.id) + (existingPageSectionIdMap[template.id] ? '?page_section=' + existingPageSectionIdMap[template.id] : '') : '')}" data-name="${escapeHtml(template.name)}" title="See how this section looks on the website (with this page's saved content)">
+                        Preview
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-danger remove-section-block ms-2 px-2 py-1 text-nowrap" data-template-id="${template.id}" title="Remove section from page">
+                        &times; Remove
                     </button>
                     <input type="hidden" name="sections[${index}][template_id]" value="${template.id}">
                 </div>
                 <div id="collapse-${index}" class="collapse" aria-labelledby="heading-${index}">
-                    <div class="card-body row">
+                    <div class="card-body row bg-light pt-3">
         `;
 
         if (template.section_fields && template.section_fields.length > 0) {
@@ -313,11 +430,17 @@
                     html += `<input type="number" name="${fieldName}" class="form-control" value="${escapeHtml(fieldValue)}" ${requiredAttr}>`;
                 } else if (field.field_type === 'file') {
                     if (fieldValue) {
+                        // NOTE: the "_old" fallback must be its own bracketed key
+                        // (sections[N][data][field_old]), not a suffix tacked onto
+                        // the closing "]" of the real field's name — PHP's array
+                        // parser silently merges "foo[bar]_old" and "foo[bar]" into
+                        // the SAME key (dropping the trailing text), which made this
+                        // hidden field overwrite the actual uploaded file's value.
                         html += `<div class="mb-2">
                                     <img src="/storage/${escapeHtml(fieldValue)}" onerror="this.style.display='none'" alt="Image" style="max-height:50px;">
                                     <small class="text-muted d-block">${escapeHtml(fieldValue)}</small>
                                  </div>
-                                 <input type="hidden" name="${fieldName}_old" value="${escapeHtml(fieldValue)}">`;
+                                 <input type="hidden" name="sections[${index}][data][${field.field_name}_old]" value="${escapeHtml(fieldValue)}">`;
                     }
                     html += `<input type="file" name="${fieldName}" class="form-control" ${!fieldValue ? requiredAttr : ''}>`;
                 } else {
@@ -383,11 +506,13 @@
                     html += `<input type="number" name="${inputName}" class="form-control form-control-sm" value="${escapeHtml(val)}">`;
                 } else if (subType === 'file') {
                     if (val) {
+                        // See the top-level file field above: "_old" must be its own
+                        // bracketed key, not appended after the closing "]".
                         html += `<div class="mb-1">
                                     <img src="/storage/${escapeHtml(val)}" onerror="this.style.display='none'" alt="Image" style="max-height:40px;">
                                     <small class="text-muted d-block">${escapeHtml(val)}</small>
                                  </div>
-                                 <input type="hidden" name="${inputName}_old" value="${escapeHtml(val)}">`;
+                                 <input type="hidden" name="sections[${sectionIndex}][data][${fieldName}][${itemIndex}][${subName}_old]" value="${escapeHtml(val)}">`;
                     }
                     html += `<input type="file" name="${inputName}" class="form-control form-control-sm">`;
                 } else {

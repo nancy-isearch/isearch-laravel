@@ -479,7 +479,7 @@
     border-radius: 9px;
   }
 
-  .hero-uk-layout #submitBtn {
+  .hero-uk-layout #hsc-submitBtn {
     padding: 12px 20px;
     font-size: 0.95rem;
     min-height: 48px;
@@ -527,8 +527,8 @@
 </style>
 
 @php
-    $bgImage = isset($content['bg_image']) && !empty($content['bg_image']) 
-                ? asset('storage/' . $content['bg_image']) 
+    $bgImage = isset($content['bg_image']) && !empty($content['bg_image'])
+                ? asset('storage/' . $content['bg_image'])
                 : asset('assets/frontend/images/hero-uk-main.webp');
     
     $features = isset($content['features']) && count($content['features']) > 0 
@@ -546,7 +546,7 @@
     <div class="hero-bg-overlay" aria-hidden="true"></div>
     <div class="hero-network-svg" aria-hidden="true">
         <svg width="100%" height="100%" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <use href="{{ asset('assets/frontend/media/icons/icons.svg#hero-bg-lines') }}"></use>
+            <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#hero-bg-lines') }}"></use>
         </svg>
     </div>
 
@@ -555,7 +555,7 @@
         <div class="hero-info">
             @if(isset($content['badge']) && !empty($content['badge']))
             <div class="badge badge-hero" style="display: inline-block; padding: 6px 14px; font-size: 0.85rem; font-weight: 600; background: rgba(7,79,174,0.1); color: #074fae; border-radius: 50px; margin-bottom: 16px;">
-                {{ $content['badge'] }}
+                {!! $content['badge'] !!}
             </div>
             @else 
             <div class="badge badge-hero" style="display: inline-block; padding: 6px 14px; font-size: 0.85rem; font-weight: 600; background: rgba(7,79,174,0.1); color: #074fae; border-radius: 50px; margin-bottom: 16px;">
@@ -565,7 +565,7 @@
 
             <h1 class="hero-title" id="hero-title">{!! $content['heading'] ?? 'Stop Chasing Rankings - <span style="color:#074fae">Be the Answer on AI Recommends</span>' !!}</h1>
             
-            <p class="hero-desc">{{ $content['description'] ?? 'Go beyond chasing blue links and acquire the spot where 29 million people are searching for answers to their queries, with iSearchSolution - An experienced AI-driven SEO Company in the UK.' }}</p>
+            <p class="hero-desc">{!! $content['description'] ?? 'Go beyond chasing blue links and acquire the spot where 29 million people are searching for answers to their queries, with iSearchSolution - An experienced AI-driven SEO Company in the UK.' !!}</p>
 
             <!-- Feature Cards -->
             <div class="hero-feature-grid" role="list" aria-label="Key Agency Strengths">
@@ -573,10 +573,10 @@
                 <div class="hero-feature-card" role="listitem">
                     <div class="feature-icon-wrap" aria-hidden="true">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                            <use href="{{ asset('assets/frontend/media/icons/icons.svg#' . ($feature['icon'] ?? 'file-text-stroke-rounded')) }}"></use>
+                            <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#' . ($feature['icon'] ?? 'file-text-stroke-rounded')) }}"></use>
                         </svg>
                     </div>
-                    <span class="feature-label">{{ $feature['label'] ?? '' }}</span>
+                    <span class="feature-label">{!! $feature['label'] ?? '' !!}</span>
                 </div>
                 @endforeach
             </div>
@@ -590,67 +590,71 @@
             <div class="hero-form-card">
                 <h2 class="hero-form-title">Request A Free Proposal</h2>
                 
+                @php
+                    // Form texts from the page builder; empty = the original copy
+                    $formText = fn ($key, $default) => filled($content[$key] ?? null) ? strip_tags($content[$key]) : $default;
+                    // Service dropdown: one option per line in the page builder
+                    $serviceOptions = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $formText('service_options',
+                        "Search Engine Optimization (SEO)\nSocial Media\nPaid Ads / Performance Marketing\nOnline Reputation Management (ORM)\nWeb Design\nWeb Application\nMobile App Development\nWeb Analytics\nDevOps Services\nSoftware Solutions\nWebsite Development\nOther Service"
+                    )))));
+                @endphp
+                {{-- Submitted by enquiry-form.js to /enquiry; listed in Admin > Enquiries under the form label --}}
                 <form
-                    id="enquiryForm"
-                    action="https://www.isearchsolution.com/isearchenquiry.aspx"
+                    id="hscEnquiryForm"
+                    action="{{ url('/enquiry') }}"
                     method="post"
                     name="issContactForm"
                     autocomplete="off"
                     class="hero-lead-form"
                     aria-label="Enquiry &amp; SEO Audit Request Form"
+                    data-enquiry-form="{{ $formText('form_label', 'Hero Stop Chasing Section') }}"
+                    data-success-message="{{ $formText('success_message', 'Thank you! We\'ve received your enquiry and will get back to you shortly.') }}"
+                    data-redirect="{{ config('enquiry.thank_you_url') }}"
                 >
-                    <input type="hidden" name="form_time" id="form_time" />
-
+                    @csrf
                     <div class="form-row-2col">
                         <div class="form-group">
-                            <label for="name" class="visually-hidden">Full Name</label>
-                            <input type="text" id="name" name="name" class="form-input" placeholder="Full name*" autocomplete="name" aria-required="true" required />
+                            <label for="hsc-name" class="visually-hidden">Full Name</label>
+                            <input type="text" id="hsc-name" name="name" class="form-input" placeholder="{{ $formText('name_placeholder', 'Full name*') }}" autocomplete="name" aria-required="true" required />
                         </div>
                         <div class="form-group">
-                            <label for="mobile" class="visually-hidden">Phone Number</label>
-                            <input type="tel" id="mobile" name="mobile" class="form-input" placeholder="Phone number*" autocomplete="tel" aria-required="true" required />
+                            <label for="hsc-mobile" class="visually-hidden">Phone Number</label>
+                            <input type="tel" id="hsc-mobile" name="mobile" class="form-input" placeholder="{{ $formText('mobile_placeholder', 'Phone number*') }}" autocomplete="tel" aria-required="true" required />
                         </div>
                     </div>
 
                     <div class="form-row-2col">
                         <div class="form-group">
-                            <label for="email" class="visually-hidden">Business Email</label>
-                            <input type="email" id="email" name="email" class="form-input" placeholder="Your email*" autocomplete="email" aria-required="true" required />
+                            <label for="hsc-email" class="visually-hidden">Business Email</label>
+                            <input type="email" id="hsc-email" name="email" class="form-input" placeholder="{{ $formText('email_placeholder', 'Your email*') }}" autocomplete="email" aria-required="true" required />
                         </div>
                         <div class="form-group">
-                            <label for="url" class="visually-hidden">Website URL</label>
-                            <input type="url" id="url" name="url" class="form-input" placeholder="Website URL" autocomplete="url" />
+                            <label for="hsc-url" class="visually-hidden">Website URL</label>
+                            <input type="text" inputmode="url" id="hsc-url" name="url" class="form-input" placeholder="{{ $formText('url_placeholder', 'Website URL') }}" autocomplete="url" />
                         </div>
                     </div>
 
+                    @if($serviceOptions)
                     <div class="form-group">
-                        <label for="service" class="visually-hidden">Choose Services</label>
-                        <select class="form-input form-select" id="service" name="service" aria-label="Choose Services" required>
-                            <option value="" disabled selected hidden>Choose Services*</option>
-                            <option value="seo">Search Engine Optimization (SEO)</option>
-                            <option value="social-media">Social Media</option>
-                            <option value="performance-marketing">Paid Ads / Performance Marketing</option>
-                            <option value="orm">Online Reputation Management (ORM)</option>
-                            <option value="web-design">Web Design</option>
-                            <option value="web-application">Web Application</option>
-                            <option value="mobile-app-development">Mobile App Development</option>
-                            <option value="web-analytics">Web Analytics</option>
-                            <option value="devops-services">DevOps Services</option>
-                            <option value="software-solutions">Software Solutions</option>
-                            <option value="website-development">Website Development</option>
-                            <option value="other-service">Other Service</option>
+                        <label for="hsc-service" class="visually-hidden">Choose Services</label>
+                        <select class="form-input form-select" id="hsc-service" name="service" aria-label="Choose Services" required>
+                            <option value="" disabled selected hidden>{{ $formText('service_placeholder', 'Choose Services*') }}</option>
+                            @foreach($serviceOptions as $option)
+                                <option value="{{ $option }}">{{ $option }}</option>
+                            @endforeach
                         </select>
                     </div>
+                    @endif
 
                     <div class="form-group">
-                        <label for="requirement" class="visually-hidden">Project Goals or Message</label>
-                        <textarea id="requirement" name="requirement" class="form-input form-textarea" placeholder="Type your message / growth goals*" rows="3" aria-required="true" required></textarea>
+                        <label for="hsc-requirement" class="visually-hidden">Project Goals or Message</label>
+                        <textarea id="hsc-requirement" name="requirement" class="form-input form-textarea" placeholder="{{ $formText('message_placeholder', 'Type your message / growth goals*') }}" rows="3" aria-required="true" required></textarea>
                     </div>
 
-                    <button type="submit" id="submitBtn" name="submit" class="btn btn-primary w-100" style="background:#074fae; color:#fff; border-radius:10px; border:none;" aria-label="Submit Enquiry for Free Strategy Audit">
-                        <span style="display:flex; align-items:center; justify-content:center; gap:8px;">Enquire Now
+                    <button type="submit" id="hsc-submitBtn" name="submit" class="btn btn-primary w-100" style="background:#074fae; color:#fff; border-radius:10px; border:none;" aria-label="Submit Enquiry for Free Strategy Audit">
+                        <span style="display:flex; align-items:center; justify-content:center; gap:8px;">{{ $formText('submit_btn_text', 'Enquire Now') }}
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                            <use href="{{ asset('assets/frontend/media/icons/icons.svg#arrow-right-hero-stroke-rounded') }}"></use>
+                            <use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use>
                         </svg>
                         </span>
                     </button>

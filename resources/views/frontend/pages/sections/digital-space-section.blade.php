@@ -23,7 +23,6 @@
   font-size: calc(1.375rem + 1.5vw);
   font-weight: 600;
   line-height: 1.2;
-  text-transform: capitalize;
   margin-bottom: 12px;
 }
 .why-us-section .lead {
@@ -244,8 +243,8 @@
                   {{ $loop->iteration }}
                 </div>
                 <div>
-                  <h3>{{ $sTitle }}</h3>
-                  <p>{{ $sDesc }}</p>
+                  <h3>{!! $sTitle !!}</h3>
+                  <p>{!! $sDesc !!}</p>
                 </div>
               </li>
             @endif

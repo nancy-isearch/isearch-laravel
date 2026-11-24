@@ -13,13 +13,38 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
-    # Redirect Trailing Slashes If Not A Folder...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    # CDN cache-busting: ASSET_URL=https://cdn.../_v3 makes asset URLs look like
+    # /_v3/assets/x.css - strip the version prefix and serve the real file
+    RewriteCond $1 !^static-site/ [NC]
+    RewriteRule ^_v[0-9]+/(.+\.(?:css|js|map|json|png|jpe?g|gif|webp|avif|svg|ico|bmp|woff2?|ttf|otf|eot|pdf|mp4|webm|mp3))$ $1 [NC,L]
+
+    # Legacy static site lives in public/static-site - never reachable directly
+    # (checks the browser's original request, so internal rewrites still work)
+    RewriteCond %{THE_REQUEST} \s/+(?:[^\s?]*/)?static-site[/?\s] [NC]
+    RewriteRule ^static-site(/|$) - [R=404,L]
+
+    # Legacy static assets (not .html) not found in public/ are looked up in
+    # static-site; if missing there too, the next pass hands them to Laravel (404).
+    # .html pages always go through Laravel so the pages table can override them.
+    # (No %{DOCUMENT_ROOT} here: on cPanel the document root may be a parent folder.)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond $1 !^static-site/ [NC]
+    RewriteCond $1 !^(admin|admin\.isearchsolution\.com|qms\.isearchsolution\.com|qms_old|anon_ftp|logs|mail|tmp|error_docs|webconfig)(/|$) [NC]
+    RewriteRule ^(.+\.(?:css|js|map|json|xml|txt|png|jpe?g|gif|webp|avif|svg|ico|bmp|woff2?|ttf|otf|eot|pdf|mp4|webm|mp3))$ static-site/$1 [NC,L]
+
+    # Trailing slashes are handled in SiteController (static-site folder URLs need them)
 
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Static files: let browsers + CloudFront cache them, and allow the CDN
+    # domain to serve fonts/CSS to our pages (fonts need CORS cross-origin)
+    <FilesMatch "\.(css|js|map|png|jpe?g|gif|webp|avif|svg|ico|bmp|woff2?|ttf|otf|eot|mp4|webm|mp3|pdf)$">
+        Header set Cache-Control "public, max-age=604800"
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
 </IfModule>

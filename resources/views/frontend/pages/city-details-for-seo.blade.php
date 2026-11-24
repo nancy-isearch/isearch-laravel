@@ -14,27 +14,27 @@
         <div class="container-fluid px-0">
           <div class="hero-inner">
             <div class="hero-left">
-              <span class="eye eye-alt">{{ $sections['city-details-for-seo-hero']['badge_text'] ?? 'Delhi’s Top SEO Agency' }}</span>
+              <span class="eye eye-alt">{!! $sections['city-details-for-seo-hero']['badge_text'] ?? 'Delhi’s Top SEO Agency' !!}</span>
               <h1 class="hero-title">{!! $sections['city-details-for-seo-hero']['heading'] ?? 'Drive More Traffic With an <span class="ac text-white text-opacity-75">SEO Company in Delhi</span>' !!}</h1>
               <p class="hero-desc">{!! $sections['city-details-for-seo-hero']['description'] ?? 'Stop getting on page two. Partner with a top SEO firm in Delhi to dominate search rankings and boost traffic.' !!}</p>
               <div class="hero-btns">
-                <button class="btn-primary openPopupBtn">{{ $sections['city-details-for-seo-hero']['button_text'] ?? 'Get Free SEO Audit' }}</button>
-                <a href="{{ $sections['city-details-for-seo-hero']['secondary_button_link'] ?? '/our-services.html' }}" class="btn-secondary">{{ $sections['city-details-for-seo-hero']['secondary_button_text'] ?? 'Explore Services' }}</a>
+                <button class="btn-primary openPopupBtn">{!! $sections['city-details-for-seo-hero']['button_text'] ?? 'Get Free SEO Audit' !!}</button>
+                <a href="{{ $sections['city-details-for-seo-hero']['secondary_button_link'] ?? '/our-services.html' }}" class="btn-secondary">{!! $sections['city-details-for-seo-hero']['secondary_button_text'] ?? 'Explore Services' !!}</a>
               </div>
               <div class="hero-stats">
                 <div class="stat-item">
-                  <div class="stat-num">{{ $sections['city-details-for-seo-hero']['stat_1_number'] ?? '200+' }}</div>
-                  <div class="stat-label">{{ $sections['city-details-for-seo-hero']['stat_1_label'] ?? 'Happy Clients' }}</div>
+                  <div class="stat-num">{!! $sections['city-details-for-seo-hero']['stat_1_number'] ?? '200+' !!}</div>
+                  <div class="stat-label">{!! $sections['city-details-for-seo-hero']['stat_1_label'] ?? 'Happy Clients' !!}</div>
                 </div>
                 <div class="stat-divider"></div>
                 <div class="stat-item">
-                  <div class="stat-num">{{ $sections['city-details-for-seo-hero']['stat_2_number'] ?? '500+' }}</div>
-                  <div class="stat-label">{{ $sections['city-details-for-seo-hero']['stat_2_label'] ?? 'Projects Delivered' }}</div>
+                  <div class="stat-num">{!! $sections['city-details-for-seo-hero']['stat_2_number'] ?? '500+' !!}</div>
+                  <div class="stat-label">{!! $sections['city-details-for-seo-hero']['stat_2_label'] ?? 'Projects Delivered' !!}</div>
                 </div>
                 <div class="stat-divider"></div>
                 <div class="stat-item">
-                  <div class="stat-num">{{ $sections['city-details-for-seo-hero']['stat_3_number'] ?? '80%' }}</div>
-                  <div class="stat-label">{{ $sections['city-details-for-seo-hero']['stat_3_label'] ?? 'Revenue Growth' }}</div>
+                  <div class="stat-num">{!! $sections['city-details-for-seo-hero']['stat_3_number'] ?? '80%' !!}</div>
+                  <div class="stat-label">{!! $sections['city-details-for-seo-hero']['stat_3_label'] ?? 'Revenue Growth' !!}</div>
                 </div>
               </div>
               <div class="pills-row" style="margin-top: 22px">
@@ -48,7 +48,7 @@
                 @foreach($features as $feature)
                 @php $text = $feature['feature_text'] ?? $feature['undefined'] ?? $feature['name'] ?? ''; @endphp
                 @if($text)
-                <span class="pill"><span class="pill-check">✓</span> {{ $text }}</span>
+                <span class="pill"><span class="pill-check">✓</span> {!! $text !!}</span>
                 @endif
                 @endforeach
               </div>
@@ -56,20 +56,20 @@
             <div class="hero-right p-4">
               <div class="float-card float-card-1">
                 <div class="float-icon" style="background: #eff6ff">
-                  <svg class="icon--cc" style="--cc-icon-color: var(--primary-color); --cc-icon-size: 18px"><use href="{{ asset('assets/frontend/icons.svg') }}#chart-line-data-01-stroke-rounded"></use></svg>
+                  <svg class="icon--cc" style="--cc-icon-color: var(--primary-color); --cc-icon-size: 18px"><use href="{{ local_asset('assets/frontend/icons.svg') }}#chart-line-data-01-stroke-rounded"></use></svg>
                 </div>
                 <div>
-                  <div class="float-text-val">{{ $sections['city-details-for-seo-hero']['float_card_1_value'] ?? '+748% ROI' }}</div>
-                  <div class="float-text-lbl">{{ $sections['city-details-for-seo-hero']['float_card_1_label'] ?? 'Avg. B2B SEO Return' }}</div>
+                  <div class="float-text-val">{!! $sections['city-details-for-seo-hero']['float_card_1_value'] ?? '+748% ROI' !!}</div>
+                  <div class="float-text-lbl">{!! $sections['city-details-for-seo-hero']['float_card_1_label'] ?? 'Avg. B2B SEO Return' !!}</div>
                 </div>
               </div>
               <div class="float-card float-card-2">
                 <div class="float-icon" style="background: #f0fdf4">
-                  <svg class="icon--cc" style="--cc-icon-color: #16a34a; --cc-icon-size: 18px"><use href="{{ asset('assets/frontend/icons.svg') }}#clock-01-stroke-rounded"></use></svg>
+                  <svg class="icon--cc" style="--cc-icon-color: #16a34a; --cc-icon-size: 18px"><use href="{{ local_asset('assets/frontend/icons.svg') }}#clock-01-stroke-rounded"></use></svg>
                 </div>
                 <div>
-                  <div class="float-text-val">{{ $sections['city-details-for-seo-hero']['float_card_2_value'] ?? '3–6 Months' }}</div>
-                  <div class="float-text-lbl">{{ $sections['city-details-for-seo-hero']['float_card_2_label'] ?? 'Visible Growth' }}</div>
+                  <div class="float-text-val">{!! $sections['city-details-for-seo-hero']['float_card_2_value'] ?? '3–6 Months' !!}</div>
+                  <div class="float-text-lbl">{!! $sections['city-details-for-seo-hero']['float_card_2_label'] ?? 'Visible Growth' !!}</div>
                 </div>
               </div>
               <div class="hero-img-wrap">
@@ -165,8 +165,8 @@
                 <div class="m-step">
                   <div class="m-step-num">{{ $stepCounter++ }}</div>
                   <div>
-                    <h3>{{ $title }}</h3>
-                    <p>{{ $desc }}</p>
+                    <h3>{!! $title !!}</h3>
+                    <p>{!! $desc !!}</p>
                   </div>
                 </div>
                 @endif
@@ -212,10 +212,10 @@
             @if(!empty(trim($sTitle)))
             <div class="process-card step-{{ $stepCount++ }}">
               <div class="process-icon">
-                <svg class="icon--cc"><use href="{{ asset('assets/frontend/icons.svg') }}#{{ $sIcon }}"></use></svg>
+                <svg class="icon--cc"><use href="{{ local_asset('assets/frontend/icons.svg') }}#{{ $sIcon }}"></use></svg>
               </div>
-              <span>{{ $sTitle }}</span>
-              <p>{{ $sDesc }}</p>
+              <span>{!! $sTitle !!}</span>
+              <p>{!! $sDesc !!}</p>
             </div>
             @endif
             @endforeach
@@ -231,9 +231,9 @@
               <p class="text-white text-opacity-75">{!! $sections['city-details-for-seo-why-choose']['description'] ?? 'We specialize in services like Site Quality Assessments, Link Auditing.' !!}</p>
             </div>
             @if(!empty($sections['city-details-for-seo-why-choose']['button_link']))
-              <a href="{{ $sections['city-details-for-seo-why-choose']['button_link'] }}" class="outline-btn">{{ $sections['city-details-for-seo-why-choose']['button_text'] ?? 'Talk to SEO Expert' }}</a>
+              <a href="{{ $sections['city-details-for-seo-why-choose']['button_link'] }}" class="outline-btn">{!! $sections['city-details-for-seo-why-choose']['button_text'] ?? 'Talk to SEO Expert' !!}</a>
             @else
-              <button type="button" class="outline-btn openPopupBtn">{{ $sections['city-details-for-seo-why-choose']['button_text'] ?? 'Talk to SEO Expert' }}</button>
+              <button type="button" class="outline-btn openPopupBtn">{!! $sections['city-details-for-seo-why-choose']['button_text'] ?? 'Talk to SEO Expert' !!}</button>
             @endif
           </div>
           <div class="why-points mt-5 mt-md-2">
@@ -256,7 +256,7 @@
             @if(!empty(trim($pText)))
             <div class="why-point">
               <span>{{ str_pad($pointCount++, 2, '0', STR_PAD_LEFT) }}</span>
-              <p>{{ $pText }}</p>
+              <p>{!! $pText !!}</p>
             </div>
             @endif
             @endforeach
@@ -306,13 +306,13 @@
                       @php
                         if (str_contains($tIcon, '#')) { $tIcon = explode('#', $tIcon)[1]; }
                       @endphp
-                      <svg class="icon--cc"><use href="{{ asset('assets/frontend/icons.svg') }}#{{ $tIcon }}"></use></svg>
+                      <svg class="icon--cc"><use href="{{ local_asset('assets/frontend/icons.svg') }}#{{ $tIcon }}"></use></svg>
                     @else
                       <img src="{{ asset($tIcon) }}" alt="{{ $tTitle }}" style="width:32px; height:32px; margin-bottom: 24px;">
                     @endif
                     <div class="d-flex flex-column">
-                      <span class="title">{{ $tTitle }}</span>
-                      <span>{{ $tLinkText }}</span>
+                      <span class="title">{!! $tTitle !!}</span>
+                      <span>{!! $tLinkText !!}</span>
                     </div>
                   </a>
                 </div>
@@ -334,13 +334,13 @@
                       @php
                         if (str_contains($tIcon, '#')) { $tIcon = explode('#', $tIcon)[1]; }
                       @endphp
-                      <svg class="icon--cc"><use href="{{ asset('assets/frontend/icons.svg') }}#{{ $tIcon }}"></use></svg>
+                      <svg class="icon--cc"><use href="{{ local_asset('assets/frontend/icons.svg') }}#{{ $tIcon }}"></use></svg>
                     @else
                       <img src="{{ asset($tIcon) }}" alt="{{ $tTitle }}" style="width:32px; height:32px; margin-bottom: 24px;">
                     @endif
                     <div class="d-flex flex-column">
-                      <span class="title">{{ $tTitle }}</span>
-                      <span>{{ $tLinkText }}</span>
+                      <span class="title">{!! $tTitle !!}</span>
+                      <span>{!! $tLinkText !!}</span>
                     </div>
                   </a>
                 </div>
@@ -366,9 +366,9 @@
                 </div>
                 <div class="mb-4">
                   @if(!empty($sections['city-details-for-seo-dual-content']['left_button_link']))
-                    <a href="{{ $sections['city-details-for-seo-dual-content']['left_button_link'] }}" class="primary-btn">{{ $sections['city-details-for-seo-dual-content']['left_button_text'] ?? 'Request a quote' }}</a>
+                    <a href="{{ $sections['city-details-for-seo-dual-content']['left_button_link'] }}" class="primary-btn">{!! $sections['city-details-for-seo-dual-content']['left_button_text'] ?? 'Request a quote' !!}</a>
                   @else
-                    <button type="button" class="primary-btn openPopupBtn">{{ $sections['city-details-for-seo-dual-content']['left_button_text'] ?? 'Request a quote' }}</button>
+                    <button type="button" class="primary-btn openPopupBtn">{!! $sections['city-details-for-seo-dual-content']['left_button_text'] ?? 'Request a quote' !!}</button>
                   @endif
                 </div>
               </div>
@@ -408,7 +408,7 @@
                 @endphp
                 @if(!empty(trim($tTitle)))
                 <input id="tab-{{ $tabCount }}" type="radio" name="tab-group" class="tab-system__input" {{ $tabCount === 1 ? 'checked="checked"' : '' }} hidden />
-                <label for="tab-{{ $tabCount }}" class="tab-system__label">{{ $tTitle }}</label>
+                <label for="tab-{{ $tabCount }}" class="tab-system__label">{!! $tTitle !!}</label>
                 @php $tabCount++; @endphp
                 @endif
                 @endforeach
@@ -432,7 +432,7 @@
               @if(!empty(trim($tTitle)))
               <div id="content-{{ $tabCount }}" class="tab-system__panel">
                 <article class="tab-content-article">
-                  <h2 class="fs-3 fw-semibold">{{ $tHeading }}</h2>
+                  <h2 class="fs-3 fw-semibold">{!! $tHeading !!}</h2>
                   {!! $tContent !!}
                 </article>
               </div>
@@ -449,7 +449,7 @@
           <div class="row align-items-center">
             <div class="col-lg-4 testimonial-left">
               <h2 class="heading-1">{!! $sections['city-details-for-seo-testimonials']['heading'] ?? 'Our <span class="ac">Testimonial</span>' !!}</h2>
-              <p class="subtitle mb-5">{{ $sections['city-details-for-seo-testimonials']['subtitle'] ?? 'Voices of Our Clients' }}</p>
+              <p class="subtitle mb-5">{!! $sections['city-details-for-seo-testimonials']['subtitle'] ?? 'Voices of Our Clients' !!}</p>
               <div class="testimonial-illustration">
                 <img src="{{ asset('assets/frontend/images/pages/city-details-for-seo/Client-Feedback-img.webp') }}" alt="Client Feedback" width="260" height="210" loading="lazy" role="presentation" />
               </div>
@@ -474,15 +474,15 @@
                       <div class="ucc-slide-item">
                         <div class="testimonial-card shadow-sm">
                           <div class="mb-3">
-                            <svg class="icon--cc" aria-hidden="true" style="--cc-icon-size: 32px; --cc-icon-color: #989898"><use href="{{ asset('assets/frontend/icons.svg') }}#blog-qoutes"></use></svg>
+                            <svg class="icon--cc" aria-hidden="true" style="--cc-icon-size: 32px; --cc-icon-color: #989898"><use href="{{ local_asset('assets/frontend/icons.svg') }}#blog-qoutes"></use></svg>
                           </div>
                           <p>
                             {!! $t->testimonial !!}
                           </p>
                           <div class="testimonial-footer">
                             <div>
-                              <strong>{{ $t->name }}</strong>
-                              <span>{{ $t->designation }}</span>
+                              <strong>{!! $t->name !!}</strong>
+                              <span>{!! $t->designation !!}</span>
                             </div>
                             @if($t->logo)
                             <img src="{{ asset('storage/' . $t->logo) }}" alt="Logo" style="max-width: 110px; max-height: 40px; object-fit: contain;">
@@ -505,21 +505,21 @@
                     <div class="ucc-control-group ucc-group-{{ $loop->iteration }}">
                       @if($loop->first)
                       <span class="ucc-nav-btn ucc-is-disabled">
-                        <svg class="icon--cc"><use href="{{ asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded"></use></svg>
+                        <svg class="icon--cc"><use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded"></use></svg>
                       </span>
                       @else
                       <label for="ucc-t-slide-{{ $prev }}" class="ucc-nav-btn">
-                        <svg class="icon--cc"><use href="{{ asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded"></use></svg>
+                        <svg class="icon--cc"><use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded"></use></svg>
                       </label>
                       @endif
                       
                       @if($loop->last)
                       <span class="ucc-nav-btn ucc-is-disabled">
-                        <svg class="icon--cc"><use href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use></svg>
+                        <svg class="icon--cc"><use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use></svg>
                       </span>
                       @else
                       <label for="ucc-t-slide-{{ $next }}" class="ucc-nav-btn">
-                        <svg class="icon--cc"><use href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use></svg>
+                        <svg class="icon--cc"><use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use></svg>
                       </label>
                       @endif
                     </div>
@@ -588,15 +588,15 @@
                         <img src="{{ $blogImg }}" alt="Blog image" class="img-hover" width="300" height="200" loading="lazy" style="object-fit: cover;" />
                       </div>
                       <div class="blog-content">
-                        <h3 class="line-clamp-1">{{ $blog['blog_title'] }}</h3>
-                        <p class="line-clamp-2">{{ $blog['blog_description'] ?? '' }}</p>
+                        <h3 class="line-clamp-1">{!! $blog['blog_title'] !!}</h3>
+                        <p class="line-clamp-2">{!! $blog['blog_description'] ?? '' !!}</p>
                         <div class="blog-meta mt-4">
                           <div class="blog-profile">
                             <img src="{{ $authorImg }}" alt="Author" class="img-fluid" width="50" height="50" loading="lazy" style="border-radius: 50%; object-fit: cover;" />
                           </div>
                           <div>
-                            <span>{{ $blog['author_name'] ?? '' }}</span>
-                            <p class="mb-0">{{ $blog['blog_meta'] ?? '' }}</p>
+                            <span>{!! $blog['author_name'] ?? '' !!}</span>
+                            <p class="mb-0">{!! $blog['blog_meta'] ?? '' !!}</p>
                           </div>
                         </div>
                       </div>
@@ -610,9 +610,9 @@
           </div>
           <div class="blogs-btn text-center">
             @if(!empty($sections['city-details-for-seo-blogs']['button_link']))
-              <a href="{{ $sections['city-details-for-seo-blogs']['button_link'] }}" class="btn primary-btn">{{ $sections['city-details-for-seo-blogs']['button_text'] ?? 'See All Blogs & News' }}</a>
+              <a href="{{ $sections['city-details-for-seo-blogs']['button_link'] }}" class="btn primary-btn">{!! $sections['city-details-for-seo-blogs']['button_text'] ?? 'See All Blogs & News' !!}</a>
             @else
-              <a href="/blog" class="btn primary-btn">{{ $sections['city-details-for-seo-blogs']['button_text'] ?? 'See All Blogs & News' }}</a>
+              <a href="/blog" class="btn primary-btn">{!! $sections['city-details-for-seo-blogs']['button_text'] ?? 'See All Blogs & News' !!}</a>
             @endif
           </div>
         </div>
@@ -645,9 +645,9 @@
                 
                 @foreach($faqs as $index => $faq)
                 <details name="faq">
-                  <summary><span class="faq-number">{{ sprintf('%02d', $loop->iteration) }}</span> {{ $faq['question'] }} <span class="icon">+</span></summary>
+                  <summary><span class="faq-number">{{ sprintf('%02d', $loop->iteration) }}</span> <h3 class="faq-question">{!! $faq['question'] !!}</h3> <span class="icon">+</span></summary>
                   <div class="content">
-                    <p>{!! nl2br(e($faq['answer'])) !!}</p>
+                    <p>{!! nl2br($faq['answer']) !!}</p>
                   </div>
                 </details>
                 @endforeach
@@ -662,9 +662,9 @@
         <div class="container-fluid">
           <div class="bc-in">
             <a href="/">Home</a>
-            <svg class="icon--cc" style="--cc-icon-size: 14px; --cc-icon-color: currentColor"><use href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use></svg>
+            <svg class="icon--cc" style="--cc-icon-size: 14px; --cc-icon-color: currentColor"><use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use></svg>
             <a href="/search-engine-optimization/seo-services.html">SEO Services</a>
-            <svg class="icon--cc" style="--cc-icon-size: 14px; --cc-icon-color: currentColor"><use href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use></svg>
+            <svg class="icon--cc" style="--cc-icon-size: 14px; --cc-icon-color: currentColor"><use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use></svg>
             <span>SEO Company in Delhi</span>
           </div>
         </div>

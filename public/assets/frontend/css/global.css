@@ -214,6 +214,12 @@ p {
   color: var(--text-muted);
 }
 
+/* Text inside a .text-white wrapper (e.g. the home banner) stays white.
+   :where() keeps specificity low so section-specific colours still win. */
+.text-white :where(h1, h2, h3, h4, h5, h6, p) {
+  color: inherit;
+}
+
 a {
   text-decoration: none;
   color: inherit;
@@ -315,11 +321,11 @@ img, svg {
 
 /* Accent Highlight in Headings */
 .ac {
-  color: var(--color-primary) !important;
+  color: var(--color-primary);
 }
 
 .color-primary {
-  color: var(--color-primary) !important;
+  color: var(--color-primary);
 }
 
 /* AI Gradient Text Effect */
@@ -795,3 +801,36 @@ img, svg {
   border-bottom: 1px solid #eef2f6;
 }
 
+/* ==========================================================================
+   Generic enquiry-form feedback — every form using enquiry-form.js
+   (data-enquiry-form="...") gets this same success/error message styling,
+   so no per-section CSS is needed.
+   ========================================================================== */
+.enquiry-form-status {
+  font-size: 0.86rem;
+  margin: 12px 0 0;
+  text-align: center;
+  min-height: 0;
+  display: none;
+}
+
+.enquiry-form-status.is-success {
+  display: block;
+  color: #059669;
+}
+
+.enquiry-form-status.is-error {
+  display: block;
+  color: #dc2626;
+}
+
+
+/* FAQ question inside <summary> is an <h3> (SEO), but looks exactly like the
+   summary text: no heading font size, margin or capitalize from the h3 rules */
+.faq-question {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  margin: 0;
+}

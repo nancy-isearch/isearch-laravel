@@ -10,7 +10,7 @@
 <aside class="sidebar-nav-wrapper">
     <div class="navbar-logo">
         <a href="/admin/dashboard">
-          <img src="{{ asset('assets/svg/brand-logo.png') }}" alt="logo" />
+          <img src="{{ asset('assets/frontend/svg/isearch-solution-logo.svg') }}" alt="iSearch Solution logo" width="180" height="33" />
         </a>
     </div>
     <nav class="sidebar-nav">
@@ -56,6 +56,24 @@
               </a>
             </li>
 
+            <li class="nav-item {{ request()->is('admin/section-categories*') ? 'active' : '' }}">
+              <a href="{{ route('section-categories.index') }}" data-label="Section Categories">
+                <span class="icon">
+                  <i class="lni lni-tag"></i>
+                </span>
+                <span class="text">Section Categories</span>
+              </a>
+            </li>
+
+            <li class="nav-item {{ request()->is('admin/site-layout*') ? 'active' : '' }}">
+              <a href="{{ route('site-layout.edit') }}" data-label="Header & Footer">
+                <span class="icon">
+                  <i class="lni lni-layout"></i>
+                </span>
+                <span class="text">Header &amp; Footer</span>
+              </a>
+            </li>
+
             <li class="nav-item {{ request()->is('admin/testimonials*') ? 'active' : '' }}">
               <a href="{{ route('testimonials.index') }}" data-label="Testimonials">
                 <span class="icon">
@@ -70,6 +88,14 @@
                   <i class="lni lni-briefcase"></i>
                 </span>
                 <span class="text">Clients</span>
+              </a>
+            </li>
+            <li class="nav-item {{ request()->is('admin/enquiries*') ? 'active' : '' }}">
+              <a href="{{ route('enquiries.index') }}" data-label="Enquiries">
+                <span class="icon">
+                  <i class="lni lni-envelope"></i>
+                </span>
+                <span class="text">Enquiries</span>
               </a>
             </li>
 

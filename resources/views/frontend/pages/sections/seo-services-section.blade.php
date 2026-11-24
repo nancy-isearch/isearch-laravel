@@ -15,7 +15,6 @@
   font-size: calc(1.375rem + 1.5vw);
   font-weight: 600;
   line-height: 1.2;
-  text-transform: capitalize;
   margin-bottom: 12px;
 }
 .seo-services-section .ac {
@@ -192,10 +191,10 @@
             @if(!empty(trim($sTitle)))
               <div class="ucc-slide-item">
                 <a href="{{ $sLink }}" class="service-card">
-                  <svg class="icon--cc"><use href="{{ asset('assets/frontend/icons.svg') }}#{{ $sIcon }}"></use></svg>
+                  <svg class="icon--cc"><use href="{{ local_asset('assets/frontend/icons.svg') }}#{{ $sIcon }}"></use></svg>
                   <div class="d-flex flex-column">
-                    <span class="title">{{ $sTitle }}</span>
-                    <span>{{ $sLinkText }}</span>
+                    <span class="title">{!! $sTitle !!}</span>
+                    <span>{!! $sLinkText !!}</span>
                   </div>
                 </a>
               </div>
@@ -216,10 +215,10 @@
             @if(!empty(trim($sTitle)))
               <div class="ucc-slide-item ucc-clone" aria-hidden="true">
                 <a href="{{ $sLink }}" class="service-card" tabindex="-1">
-                  <svg class="icon--cc"><use href="{{ asset('assets/frontend/icons.svg') }}#{{ $sIcon }}"></use></svg>
+                  <svg class="icon--cc"><use href="{{ local_asset('assets/frontend/icons.svg') }}#{{ $sIcon }}"></use></svg>
                   <div class="d-flex flex-column">
-                    <span class="title">{{ $sTitle }}</span>
-                    <span>{{ $sLinkText }}</span>
+                    <span class="title">{!! $sTitle !!}</span>
+                    <span>{!! $sLinkText !!}</span>
                   </div>
                 </a>
               </div>

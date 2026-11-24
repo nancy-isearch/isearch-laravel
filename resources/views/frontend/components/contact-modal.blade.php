@@ -64,7 +64,7 @@
     </div>
     <div class="iss-popup-body">
       <div class="mandatory-note">* Marked fields are Mandatory</div>
-      <form action="/enquiry" method="post" name="form" id="issEnquiryForm">
+      <form action="/enquiry" method="post" name="form" id="issEnquiryForm" data-enquiry-form="Site-wide Contact Popup" data-enquiry-handler="custom">
         <div class="row g-0">
           <div class="col-12 col-md-6 pe-md-2 mb-2">
             <div class="field-wrap">

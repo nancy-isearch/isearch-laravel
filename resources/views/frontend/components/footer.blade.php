@@ -122,17 +122,20 @@
   stroke: #074fae;
 }
 
+/* Always one line: each icon is up to 42px and shrinks evenly when the column is narrow */
 .site-footer .social-icons {
-  display: flex;
-  gap: 12px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 42px);
+  gap: clamp(6px, 0.8vw, 12px);
   margin-top: 15px;
   align-items: center;
-  flex-wrap: wrap;
 }
 
 .site-footer .social-icons a {
-  width: 42px;
-  height: 42px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   background: #0b2447;
   color: #ffffff;
   border-radius: 50%;
@@ -145,6 +148,10 @@
 
 .site-footer .social-icons a svg.icon--cc {
   --cc-icon-size: 20px;
+  width: 48%;
+  max-width: var(--cc-icon-size);
+  height: auto;
+  aspect-ratio: 1 / 1;
   color: #ffffff;
   stroke: #ffffff;
   fill: none;
@@ -172,6 +179,59 @@
 
 .site-footer .tw:hover {
   background: #000000;
+}
+
+.site-footer .footer-certs-wrap {
+  margin-top: 24px;
+}
+
+.site-footer .footer-certs-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  align-items: center;
+}
+
+.site-footer .footer-cert-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  aspect-ratio: 1.4 / 1;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  overflow: hidden;
+}
+
+.site-footer .footer-cert-card:first-child {
+  padding: 0;
+}
+
+.site-footer .footer-cert-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+  border-color: #cbd5e1;
+}
+
+.site-footer .footer-cert-card--clutch {
+  background: #0b2447;
+  border-color: #0b2447;
+}
+
+.site-footer .footer-cert-card--clutch:hover {
+  border-color: #074fae;
+  box-shadow: 0 4px 12px rgba(7, 79, 174, 0.25);
+}
+
+.site-footer .footer-cert-svg {
+  width: 100%;
+  max-height: 100%;
+  display: block;
+  user-select: none;
 }
 
 .site-footer .footer-bottom {
@@ -221,8 +281,11 @@
 
 }
     </style>
-
-
+    {{-- Content comes from Admin > Header & Footer (config/site_layout.php); markup/classes unchanged --}}
+    @php
+      $iconSprite = local_asset('assets/frontend/icons.svg');
+      $socials = collect($siteGeneral['socials'] ?? [])->filter(fn ($s) => !empty($s['url']) && isset($socialPlatforms[$s['platform'] ?? '']));
+    @endphp
     <!-- Footer -->
     <footer id="ss-footer" class="site-footer">
       <div class="container-fluid">
@@ -231,89 +294,98 @@
           <div class="footer-col company">
             <div class="mb-3">
               <a href="/" aria-label="Go to Homepage">
-                <img src="{{ asset('assets/frontend/svg/isearch-solution-logo.svg') }}" alt="iSearch Solution logo" class="footer-logo" width="220" height="40" loading="lazy" decoding="async" />
+                <img src="{{ \App\Services\SiteLayout::imageUrl($siteGeneral['logo'] ?? '') }}" alt="{{ $siteGeneral['logo_alt'] ?? '' }}" class="footer-logo" width="220" height="40" loading="lazy" decoding="async" />
               </a>
             </div>
             <ul class="contact-list">
+              @if(!empty($siteFooter['phone']))
               <li>
-                <a href="tel:+442039962018" class="nav-link">
-                  <svg class="icon--cc"><use href="{{ asset('assets/icons.svg') }}#call-02-stroke-rounded"></use></svg>
-                  <span>+44 20 3996 2018</span>
+                <a href="{{ $siteFooter['phone_link'] ?: '#' }}" class="nav-link">
+                  <svg class="icon--cc"><use href="{{ $iconSprite }}#call-02-stroke-rounded"></use></svg>
+                  <span>{{ $siteFooter['phone'] }}</span>
                 </a>
               </li>
+              @endif
+              @if(!empty($siteFooter['phone_2']))
               <li>
-                <a href="mailto:sales@isearchsolution.com" class="nav-link">
-                  <svg class="icon--cc"><use href="{{ asset('assets/icons.svg') }}#mail-01-stroke-rounded"></use></svg>
-                  <span>sales@isearchsolution.com</span>
+                <a href="{{ $siteFooter['phone_2_link'] ?: '#' }}" class="nav-link">
+                  <svg class="icon--cc"><use href="{{ $iconSprite }}#call-02-stroke-rounded"></use></svg>
+                  <span>{{ $siteFooter['phone_2'] }}</span>
                 </a>
               </li>
+              @endif
+              @if(!empty($siteFooter['email']))
+              <li>
+                <a href="mailto:{{ $siteFooter['email'] }}" class="nav-link">
+                  <svg class="icon--cc"><use href="{{ $iconSprite }}#mail-01-stroke-rounded"></use></svg>
+                  <span>{{ $siteFooter['email'] }}</span>
+                </a>
+              </li>
+              @endif
+              @if(!empty($siteFooter['company_name']))
               <li>
                 <span class="nav-link">
-                  <svg class="icon--cc"><use href="{{ asset('assets/icons.svg') }}#office-stroke-rounded"></use></svg>
-                  <span>iSearch Solution Pvt. Ltd</span>
+                  <svg class="icon--cc"><use href="{{ $iconSprite }}#office-stroke-rounded"></use></svg>
+                  <span>{{ $siteFooter['company_name'] }}</span>
                 </span>
               </li>
+              @endif
+              @if(!empty($siteFooter['address']))
               <li>
                 <address>
-                  <svg class="icon--cc"><use href="{{ asset('assets/icons.svg') }}#location-01-stroke-rounded"></use></svg>
-                  <span>P11, Mayur Vihar Phase 1,<br />New Delhi - 110091, INDIA</span>
+                  <svg class="icon--cc"><use href="{{ $iconSprite }}#location-01-stroke-rounded"></use></svg>
+                  <span>{!! nl2br(e($siteFooter['address'])) !!}</span>
                 </address>
               </li>
+              @endif
             </ul>
           </div>
 
           <!-- Column 2: Quick Links -->
           <div class="footer-col">
-            <strong>Quick links</strong>
+            <strong>{{ $siteFooter['quick_links_title'] ?? '' }}</strong>
             <ul>
-              <li><a href="/">Home</a></li>
-              <li><a href="/corporate/who-we-are.html">About us</a></li>
-              <li><a href="/resources/seo-case-studies.html">Case Studies</a></li>
-              <li><a href="/blog">Blogs</a></li>
-              <li><a href="/corporate/careers.html">Careers</a></li>
-              <li><a href="/corporate/contact.html">Contact Us</a></li>
+              @foreach($siteFooter['quick_links'] ?? [] as $footerLink)
+              <li><a href="{{ $footerLink['url'] ?: '#' }}">{{ $footerLink['label'] ?? '' }}</a></li>
+              @endforeach
             </ul>
           </div>
 
           <!-- Column 3: Solutions -->
           <div class="footer-col">
-            <strong>Our Solutions</strong>
+            <strong>{{ $siteFooter['solutions_title'] ?? '' }}</strong>
             <ul class="two-ul-list">
-              <li><a href="/search-engine-optimization/seo-services.html">SEO Services</a></li>
-              <li><a href="/online-reputation-management/">ORM</a></li>
-              <li><a href="/ai-solutions/ai-seo-services.html">AI SEO Services</a></li>
-              <li><a href="/social-media/social-media-optimization.html">SMO</a></li>
-              <li><a href="/ai-solutions/aeo-services.html">AEO Services</a></li>
-              <li><a href="/search-engine-marketing/">SEM</a></li>
-              <li><a href="/ai-solutions/geo-services.html">GEO Services</a></li>
-              <li><a href="/software-solutions/">Software Solutions</a></li>
-              <li><a href="/website-development/cms-solutions.html">CMS Solutions</a></li>
-              <li><a href="/website-development/payment-gateway-integration-services.html">Payment Gateway</a></li>
-              <li><a href="/analytics/web-analytics.html">Web Analytics</a></li>
-              <li><a href="/web-hosting/web-hosting.html">Web Hosting</a></li>
-              <li><a href="/site-map.html">Site Map</a></li>
+              @foreach($siteFooter['solutions'] ?? [] as $footerLink)
+              <li><a href="{{ $footerLink['url'] ?: '#' }}">{{ $footerLink['label'] ?? '' }}</a></li>
+              @endforeach
             </ul>
           </div>
 
           <!-- Column 4: Social Media -->
           <div class="footer-col social">
-            <strong>Social Media</strong>
+            <strong>{{ $siteFooter['social_title'] ?? '' }}</strong>
             <div class="social-icons">
-              <a href="https://in.linkedin.com/company/isearch-solution" target="_blank" class="in" aria-label="Follow iSearch Solution on LinkedIn">
-                <svg class="icon--cc"><use href="{{ asset('assets/icons.svg') }}#linkedin-02-stroke-rounded"></use></svg>
+              @foreach($socials as $social)
+                @php $platform = $socialPlatforms[$social['platform']]; @endphp
+              <a href="{{ $social['url'] }}" target="_blank" class="{{ $platform['class'] }}" aria-label="Follow us on {{ $platform['label'] }}">
+                <svg class="icon--cc"><use href="{{ $iconSprite }}#{{ $platform['icon'] }}"></use></svg>
               </a>
-              <a href="https://www.instagram.com/isearchsolution/" target="_blank" class="ig" aria-label="Follow iSearch Solution on Instagram">
-                <svg class="icon--cc"><use href="{{ asset('assets/icons.svg') }}#instagram-stroke-rounded"></use></svg>
-              </a>
-              <a href="https://www.facebook.com/isearchsolution" target="_blank" class="fb" aria-label="Follow iSearch Solution on Facebook">
-                <svg class="icon--cc"><use href="{{ asset('assets/icons.svg') }}#facebook-02-stroke-rounded"></use></svg>
-              </a>
-              <a href="https://www.youtube.com/@isearchsolution" target="_blank" class="yt" aria-label="Follow iSearch Solution on Youtube">
-                <svg class="icon--cc"><use href="{{ asset('assets/icons.svg') }}#youtube-stroke-rounded"></use></svg>
-              </a>
-              <a href="https://x.com/isearchsolution" target="_blank" class="tw" aria-label="Follow iSearch Solution on Twitter">
-                <svg class="icon--cc"><use href="{{ asset('assets/icons.svg') }}#new-twitter-stroke-rounded"></use></svg>
-              </a>
+              @endforeach
+            </div>
+
+            <!-- Certifications & Accreditations -->
+            <div class="footer-certs-wrap">
+              <div class="footer-certs-row">
+                <div class="footer-cert-card" title="Google Partner Certified Agency">
+                  <svg class="footer-cert-svg" viewBox="0 0 100 56" aria-label="Google Partner certified agency" role="img"><use href="{{ $iconSprite }}#cert-google-partner"></use></svg>
+                </div>
+                <div class="footer-cert-card footer-cert-card--clutch" title="Clutch 4.8 Rating">
+                  <svg class="footer-cert-svg" viewBox="0 0 90 44" aria-label="Clutch Reviews 4.8 rated" role="img"><use href="{{ $iconSprite }}#cert-clutch"></use></svg>
+                </div>
+                <div class="footer-cert-card" title="ISO 9001:2015 Quality Certified">
+                  <svg class="footer-cert-svg" viewBox="0 0 472.41 472.41" aria-label="ISO 9001:2015 Certified" role="img"><use href="{{ $iconSprite }}#cert-iso"></use></svg>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -321,7 +393,7 @@
 
       <!-- Footer Bottom Copyright -->
       <div class="footer-bottom">
-        <p>&copy; 2010 - 2026 iSearch Solution Pvt. Ltd. All rights reserved</p>
+        <p>{{ str_replace('{year}', date('Y'), $siteFooter['copyright'] ?? '') }}</p>
       </div>
     </footer>
   

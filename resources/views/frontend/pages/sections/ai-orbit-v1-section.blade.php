@@ -331,7 +331,7 @@
                         <div class="ai-orbit-badge ai-orbit-badge--chatgpt">
                             <div class="ai-orbit-badge__inner">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false">
-                                    <use href="{{ asset('assets/frontend/media/icons/icons.svg#chatgpt-ai-badge') }}"></use>
+                                    <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#chatgpt-ai-badge') }}"></use>
                                 </svg>
                                 <span>ChatGPT</span>
                             </div>
@@ -341,7 +341,7 @@
                         <div class="ai-orbit-badge ai-orbit-badge--claude">
                             <div class="ai-orbit-badge__inner">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false">
-                                    <use href="{{ asset('assets/frontend/media/icons/icons.svg#claude-ai-badge') }}"></use>
+                                    <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#claude-ai-badge') }}"></use>
                                 </svg>
                                 <span>Claude</span>
                             </div>
@@ -351,7 +351,7 @@
                         <div class="ai-orbit-badge ai-orbit-badge--copilot">
                             <div class="ai-orbit-badge__inner">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false">
-                                    <use href="{{ asset('assets/frontend/media/icons/icons.svg#copilot-ai-badge') }}"></use>
+                                    <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#copilot-ai-badge') }}"></use>
                                 </svg>
                                 <span>Copilot</span>
                             </div>
@@ -364,7 +364,7 @@
                         <div class="ai-orbit-badge ai-orbit-badge--perplexity">
                             <div class="ai-orbit-badge__inner">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false">
-                                    <use href="{{ asset('assets/frontend/media/icons/icons.svg#perplexity-ai-badge') }}"></use>
+                                    <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#perplexity-ai-badge') }}"></use>
                                 </svg>
                                 <span>Perplexity</span>
                             </div>
@@ -374,7 +374,7 @@
                         <div class="ai-orbit-badge ai-orbit-badge--gemini">
                             <div class="ai-orbit-badge__inner">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false">
-                                    <use href="{{ asset('assets/frontend/media/icons/icons.svg#gemini-ai-badge') }}"></use>
+                                    <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#gemini-ai-badge') }}"></use>
                                 </svg>
                                 <span>Gemini</span>
                             </div>
@@ -384,7 +384,7 @@
                         <div class="ai-orbit-badge ai-orbit-badge--deepseek">
                             <div class="ai-orbit-badge__inner">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false">
-                                    <use href="{{ asset('assets/frontend/media/icons/icons.svg#geo-search-badge') }}"></use>
+                                    <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#geo-search-badge') }}"></use>
                                 </svg>
                                 <span>DeepSeek</span>
                             </div>
@@ -396,7 +396,7 @@
             <!-- Right Side: Content -->
             <div class="ai-orbit-content">
                 <div class="badge badge-purple" style="display:inline-block; padding:6px 14px; font-size:0.85rem; font-weight:600; background:rgba(147,51,234,0.1); color:#9333ea; border-radius:50px; margin-bottom:16px;">
-                    {{ $content['badge'] ?? 'Future-Ready Search' }}
+                    {!! $content['badge'] ?? 'Future-Ready Search' !!}
                 </div>
                 
                 <h2 class="section-title" id="ai-future-title" style="font-size:2.2rem; font-weight:700; color:#0b2447; margin-bottom:16px;">
@@ -404,29 +404,29 @@
                 </h2>
                 
                 <p class="lead-text" style="font-size:1.1rem; color:#475569; margin-bottom:20px;">
-                    {{ $content['lead_text'] ?? '95% of ChatGPT users still search on Google. Your customers are not leaving Google. They\'re adding AI to the way they search, research, compare, and make decisions. So, visibility across both traditional and AI-powered search is not a choice anymore.' }}
+                    {!! $content['lead_text'] ?? '95% of ChatGPT users still search on Google. Your customers are not leaving Google. They\'re adding AI to the way they search, research, compare, and make decisions. So, visibility across both traditional and AI-powered search is not a choice anymore.' !!}
                 </p>
                 
                 <p>
-                    {{ $content['paragraph_2'] ?? 'AI is also becoming part of Google itself. Google says AI Overviews now reach 2.5 billion monthly active users that show the future of search isn\'t a choice between Google and AI. Google is becoming an AI-powered search experience too.' }}
+                    {!! $content['paragraph_2'] ?? 'AI is also becoming part of Google itself. Google says AI Overviews now reach 2.5 billion monthly active users that show the future of search isn\'t a choice between Google and AI. Google is becoming an AI-powered search experience too.' !!}
                 </p>
 
                 <div class="ai-stat-callout">
-                    <div class="ai-stat-callout__number">{{ $content['stat_number'] ?? '80%' }}</div>
+                    <div class="ai-stat-callout__number">{!! $content['stat_number'] ?? '80%' !!}</div>
                     <div class="ai-stat-callout__text">
-                        <strong>{{ $content['stat_strong'] ?? 'of Consumers read AI summaries' }}</strong>
-                        <span>{{ $content['stat_span'] ?? 'for at least 40% of their searches.' }}</span>
+                        <strong>{!! $content['stat_strong'] ?? 'of Consumers read AI summaries' !!}</strong>
+                        <span>{!! $content['stat_span'] ?? 'for at least 40% of their searches.' !!}</span>
                     </div>
                 </div>
 
                 <p>
-                    {{ $content['paragraph_3'] ?? 'That means your brand needs to be visible not only in the links people click, but also in the answers they read before they click.' }}
+                    {!! $content['paragraph_3'] ?? 'That means your brand needs to be visible not only in the links people click, but also in the answers they read before they click.' !!}
                 </p>
 
                 <div class="ai-geo-summary">
                     <div class="ai-geo-summary__icon" aria-hidden="true">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" focusable="false">
-                            <use href="{{ asset('assets/frontend/media/icons/icons.svg#check-mark-simple') }}"></use>
+                            <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#check-mark-simple') }}"></use>
                         </svg>
                     </div>
                     <p>

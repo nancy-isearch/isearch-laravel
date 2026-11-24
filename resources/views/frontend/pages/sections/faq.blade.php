@@ -5,8 +5,8 @@
             <!-- Left Anchor Column -->
             <div class="col-lg-4 faq-aside">
                 <div class="sticky-top" style="top: 90px">
-                    <h2 id="faq-main-title" class="faq-display-title">{{ $content['faq_title'] ?? 'Frequently Asked Questions' }}</h2>
-                    <p class="faq-lead">{{ $content['faq_subtitle'] ?? '' }}</p>
+                    <h2 id="faq-main-title" class="faq-display-title">{!! $content['faq_title'] ?? 'Frequently Asked Questions' !!}</h2>
+                    <p class="faq-lead">{!! $content['faq_subtitle'] ?? '' !!}</p>
                     <button type="button" class="primary-btn openPopupBtn mb-4">Book Free Consultation</button>
                     <div class="faq-illustration-wrap">
                         <img src="{{ asset('assets/frontend/images/faq-image-43564.webp') }}"
@@ -33,7 +33,7 @@
                         <details name="faq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                             <summary>
                                 <span class="faq-badge">{{ sprintf('%02d', $counter++) }}</span>
-                                <span itemprop="name">{{ $faq['question'] ?? $faq['Question'] ?? '' }}</span>
+                                <h3 class="faq-question" itemprop="name">{!! $faq['question'] ?? $faq['Question'] ?? '' !!}</h3>
                                 <span class="faq-toggle-icon" aria-hidden="true">+</span>
                             </summary>
                             <div class="faq-body-panel" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
@@ -52,7 +52,7 @@
                                 <details name="faq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                                     <summary>
                                         <span class="faq-badge">{{ sprintf('%02d', $counter++) }}</span>
-                                        <span itemprop="name">{{ $faq['question'] ?? $faq['Question'] ?? '' }}</span>
+                                        <h3 class="faq-question" itemprop="name">{!! $faq['question'] ?? $faq['Question'] ?? '' !!}</h3>
                                         <span class="faq-toggle-icon" aria-hidden="true">+</span>
                                     </summary>
                                     <div class="faq-body-panel" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">

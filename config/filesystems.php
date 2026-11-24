@@ -33,14 +33,32 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // false: its signed /storage/{path} route would hide public uploads (see SiteController)
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],
 
-        'public' => [
+        // With the CDN on (ASSET_URL + AWS_BUCKET, see config/cdn.php) uploads go
+        // straight into the bucket under "<ASSET_URL path>/storage", exactly where
+        // asset('storage/...') points - no writable public/storage needed on the server
+        'public' => env('ASSET_URL') && env('AWS_BUCKET') ? [
+            'driver' => 's3',
+            'key' => env('AWS_ACCESS_KEY_ID'),
+            'secret' => env('AWS_SECRET_ACCESS_KEY'),
+            'region' => env('AWS_DEFAULT_REGION'),
+            'bucket' => env('AWS_BUCKET'),
+            'endpoint' => env('AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'root' => ltrim(trim((string) parse_url(env('ASSET_URL'), PHP_URL_PATH), '/').'/storage', '/'),
+            // Bucket base URL; the root above is added to every path
+            'url' => parse_url(env('ASSET_URL'), PHP_URL_SCHEME).'://'.parse_url(env('ASSET_URL'), PHP_URL_HOST),
+            'options' => ['CacheControl' => 'public, max-age=604800'],
+            'throw' => false,
+            'report' => false,
+        ] : [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            'root' => public_path('storage'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,

@@ -26,9 +26,9 @@
             
             @foreach($faqs as $index => $faq)
             <details name="faq">
-                <summary><span class="faq-number">{{ sprintf('%02d', $loop->iteration) }}</span> {{ $faq['question'] }} <span class="icon">+</span></summary>
+                <summary><span class="faq-number">{{ sprintf('%02d', $loop->iteration) }}</span> <h3 class="faq-question">{!! $faq['question'] !!}</h3> <span class="icon">+</span></summary>
                 <div class="content">
-                <p>{!! nl2br(e($faq['answer'])) !!}</p>
+                <p>{!! nl2br($faq['answer']) !!}</p>
                 </div>
             </details>
             @endforeach

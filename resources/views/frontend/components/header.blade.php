@@ -1213,56 +1213,141 @@ body:has(#menu-toggle:checked) {
     }
 
   }
+
+/* ---- AI Solutions dropdown + simple dropdown (Industries): same as the static site (main-style-v3) ---- */
+.site-header .ai-service-card > div:last-child { min-width: 0; flex: 1; }
+.site-header .ai-service-card__title, .site-header .ai-service-card__desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-header .ai-service-card--explore { background: rgba(7, 79, 174, 0.04); border: 1px dashed rgba(7, 79, 174, 0.3); }
+.site-header .ai-service-card--explore .ai-service-card__title { color: #074fae; }
+.site-header .ai-solutions-scrollable { max-height: 349px; height: 349px; overflow-y: scroll; overflow-x: hidden; padding-right: 8px; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+.site-header .ai-solutions-scrollable::-webkit-scrollbar { width: 6px; }
+.site-header .ai-solutions-scrollable::-webkit-scrollbar-track { background: transparent; }
+.site-header .ai-solutions-scrollable::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+.site-header .ai-solutions-scrollable::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+.site-header .ai-solutions-scrollable::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.site-header .ai-solutions-scrollable > .row { margin-right: 0; margin-left: 0; }
+.site-header .ai-promo-card { height: 349px; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
+.site-header .ai-promo-card .mega-promo-card__title { font-size: 18px; margin-bottom: 4px; }
+.site-header .ai-promo-card .mega-promo-card__desc { font-size: 13px; line-height: 1.45; }
+.site-header .ai-promo-card .promo-btn { padding: 10px 14px; font-size: 13.5px; }
+.site-header .ai-promo-card .mega-promo-card__note { font-size: 12px; }
+.site-header .mega-promo-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(36, 85, 232, 0.08); border: 1.5px solid rgba(36, 85, 232, 0.18); color: var(--color-primary); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 2px 8px; border-radius: 50px; margin-bottom: 6px; }
+.site-header .mega-promo-eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-primary); flex-shrink: 0; animation: megaPromoBlink 2s ease-in-out infinite; }
+@keyframes megaPromoBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.site-header .mega-promo-points { display: flex; flex-direction: column; }
+.site-header .mega-promo-points li { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #475569; }
+.site-header .mega-promo-points svg { stroke: #074fae; flex-shrink: 0; }
+
+.site-header .normal-dropdown { position: relative; }
+.site-header .normal-dropdown-menu { border-radius: 20px; border: 1px solid rgba(0, 0, 0, 0.06); background: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12); padding: 10px; min-width: 250px; margin: 0; max-height: 349px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+.site-header .normal-dropdown-menu::-webkit-scrollbar { width: 6px; }
+.site-header .normal-dropdown-menu::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+.site-header .normal-dropdown-item { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; text-decoration: none; color: #1e293b; font-size: 14px; font-weight: 500; transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease; }
+.site-header .normal-dropdown-item:hover { background: rgba(7, 79, 174, 0.06); color: var(--color-primary, #074fae); transform: translateX(3px); }
+.site-header .normal-dropdown-icon { width: 34px; height: 34px; min-width: 34px; border-radius: 9px; background: rgba(7, 79, 174, 0.06); color: var(--color-primary, #074fae); display: flex; align-items: center; justify-content: center; transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease; }
+.site-header .normal-dropdown-item:hover .normal-dropdown-icon { background: var(--color-primary, #074fae); color: #fff; transform: scale(1.05); }
+.site-header .normal-dropdown-icon svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.8; fill: none; display: block; }
+.site-header .normal-dropdown-label { font-size: 14px; font-weight: 500; line-height: 1.3; white-space: nowrap; }
+
+@media (min-width: 992px) {
+  .site-header .normal-dropdown:hover::after { content: ""; position: absolute; top: 100%; left: 0; width: 100%; min-width: 260px; height: 38px; background: transparent; z-index: 1049; }
+  .site-header .normal-dropdown .normal-dropdown-menu { display: none; position: absolute; top: 100%; left: 0; margin-top: 30px; z-index: 1050; }
+  .site-header .normal-dropdown:hover .normal-dropdown-menu { display: flex; flex-direction: column; gap: 3px; animation: megaMenuDropdown 0.25s ease forwards; }
+  .site-header .normal-dropdown:hover .dropdown-caret-icon { transform: rotate(180deg); }
+}
+
+@media (max-width: 991.98px) {
+  .site-header .normal-dropdown-menu { display: none; position: static; width: 100%; max-height: 0; overflow: hidden; padding: 0; margin: 0; box-shadow: none; background: transparent; border: none; border-radius: 0; animation: none; }
+  .site-header .mobile-accordion-checkbox:checked ~ .normal-dropdown-menu { display: flex; flex-direction: column; gap: 4px; max-height: none; overflow: visible; padding: 8px 0; }
+  .site-header .normal-dropdown-item { padding: 8px; }
+  .site-header .normal-dropdown-item:hover, .site-header .normal-dropdown-item:active { transform: none; }
+  .site-header .ai-solutions-scrollable { max-height: none; height: auto; overflow-y: visible; padding-right: 0; }
+  .site-header .ai-promo-card { display: none; }
+}
     </style>
 
+
+    {{-- Content comes from Admin > Header & Footer (config/site_layout.php); markup/classes unchanged --}}
+    @php
+      $iconSprite = local_asset('assets/frontend/icons.svg');
+      $logoUrl = \App\Services\SiteLayout::imageUrl($siteGeneral['logo'] ?? '');
+      $socials = collect($siteGeneral['socials'] ?? [])->filter(fn ($s) => !empty($s['url']) && isset($socialPlatforms[$s['platform'] ?? '']));
+
+      // Unique, CSS-safe keys for the services mega menu tabs
+      $usedKeys = [];
+      $serviceCategories = collect($siteHeader['services_categories'] ?? [])->values()->map(function ($cat, $i) use (&$usedKeys) {
+          $key = \Illuminate\Support\Str::slug($cat['key'] ?? '') ?: (\Illuminate\Support\Str::slug($cat['label'] ?? '') ?: 'cat' . $i);
+          if (in_array($key, $usedKeys, true)) {
+              $key .= '-' . $i;
+          }
+          $usedKeys[] = $key;
+          $cat['key'] = $key;
+          $cat['theme'] = in_array($cat['theme'] ?? '', ['seo', 'social', 'ppc', 'webdev', 'design'], true) ? $cat['theme'] : 'seo';
+          $cat['groups'] = collect($cat['groups'] ?? [])->filter(fn ($g) => !empty($g['links']))->values()->all();
+          $cat['count'] = collect($cat['groups'])->sum(fn ($g) => count($g['links']));
+          return $cat;
+      });
+      $themeDot = ['seo' => 'var(--color-primary)', 'social' => 'var(--cat-social)', 'ppc' => 'var(--cat-ppc)', 'webdev' => 'var(--cat-webdev)', 'design' => 'var(--cat-design)'];
+      $dropSeen = [];
+      $visibilityClass = ['mobile' => 'd-lg-none', 'desktop' => 'd-none d-lg-block', 'all' => ''];
+    @endphp
+
+    {{-- Tab show/hide + dot colours for each services category (CSS below only knows the original 5 ids) --}}
+    <style>
+      @foreach($serviceCategories as $cat)
+      .site-header #cat-{{ $cat['key'] }}:checked ~ .category-nav-sidebar label[for="cat-{{ $cat['key'] }}"] { background: #fff; border-color: #e5e9f4; }
+      .site-header #cat-{{ $cat['key'] }}:checked ~ .category-nav-sidebar label[for="cat-{{ $cat['key'] }}"] .category-nav-label { color: var(--color-primary); }
+      .site-header #cat-{{ $cat['key'] }}:checked ~ .category-nav-sidebar label[for="cat-{{ $cat['key'] }}"] .category-nav-count { background: var(--color-primary-light); color: var(--color-primary); }
+      .site-header #cat-{{ $cat['key'] }}:checked ~ .mega-menu-panels #panel-{{ $cat['key'] }} { display: block; }
+      .site-header #panel-{{ $cat['key'] }} .service-card-dot { background: {{ $themeDot[$cat['theme']] }}; }
+      @endforeach
+    </style>
 
     <!-- menu toggle checkbox and backdrop -->
     <input type="checkbox" id="menu-toggle" class="visually-hidden-toggle" />
     <label for="menu-toggle" class="nav-drawer-backdrop"></label>
 
-    <!-- Topbar (Non-Sticky) -->
+    <!-- Topbar (Non-Sticky) - on/off in Admin > Header & Footer -->
+    @if(($siteHeader['topbar_visible'] ?? 'show') === 'show')
     <div id="ss-topbar" class="site-topbar">
       <div class="container-fluid site-topbar__container d-flex justify-content-between align-items-center">
         <div class="site-topbar__left d-flex align-items-center">
-          <a href="tel:+442039962018" class="topbar-item">
-            <svg class="topbar-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#call-02-stroke-rounded"></use></svg>
-            <span>+44 20 3996 2018</span>
+          @if(!empty($siteHeader['topbar_phone']))
+          <a href="{{ $siteHeader['topbar_phone_link'] ?: '#' }}" class="topbar-item">
+            <svg class="topbar-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ $iconSprite }}#call-02-stroke-rounded"></use></svg>
+            <span>{{ $siteHeader['topbar_phone'] }}</span>
           </a>
+          @endif
+          @if(!empty($siteHeader['topbar_phone']) && !empty($siteHeader['topbar_email']))
           <span class="topbar-divider"></span>
-          <a href="mailto:sales@isearchsolution.com" class="topbar-item">
-            <svg class="topbar-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#mail-01-stroke-rounded"></use></svg>
-            <span>sales@isearchsolution.com</span>
+          @endif
+          @if(!empty($siteHeader['topbar_email']))
+          <a href="mailto:{{ $siteHeader['topbar_email'] }}" class="topbar-item">
+            <svg class="topbar-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ $iconSprite }}#mail-01-stroke-rounded"></use></svg>
+            <span>{{ $siteHeader['topbar_email'] }}</span>
           </a>
+          @endif
         </div>
         <div class="site-topbar__right d-flex align-items-center gap-3">
-          <a href="https://in.linkedin.com/company/isearch-solution" target="_blank" class="topbar-social-link" aria-label="LinkedIn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#linkedin-02-stroke-rounded"></use></svg>
+          @foreach($socials as $social)
+          <a href="{{ $social['url'] }}" target="_blank" class="topbar-social-link" aria-label="{{ $socialPlatforms[$social['platform']]['label'] }}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ $iconSprite }}#{{ $socialPlatforms[$social['platform']]['icon'] }}"></use></svg>
           </a>
-          <a href="https://www.instagram.com/isearchsolution/" target="_blank" class="topbar-social-link" aria-label="Instagram">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#instagram-stroke-rounded"></use></svg>
-          </a>
-          <a href="https://x.com/isearchsolution" target="_blank" class="topbar-social-link" aria-label="Twitter">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#new-twitter-stroke-rounded"></use></svg>
-          </a>
-          <a href="https://www.facebook.com/isearchsolution" target="_blank" class="topbar-social-link" aria-label="Facebook">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#facebook-02-stroke-rounded"></use></svg>
-          </a>
-          <a href="https://www.youtube.com/@isearchsolution" target="_blank" class="topbar-social-link" aria-label="YouTube">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#youtube-header-stroke-rounded"></use></svg>
-          </a>
+          @endforeach
         </div>
       </div>
     </div>
+    @endif
 
     <!-- navbar -->
     <header id="ss-navbar" class="site-header">
       <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
           <a class="navbar-brand navbar-brand-logo" href="/" aria-label="Go to Homepage">
-            <img src="{{ asset('assets/frontend/svg/isearch-solution-logo.svg') }}" alt="iSearch solution logo" width="220" height="40" />
+            <img src="{{ $logoUrl }}" alt="{{ $siteGeneral['logo_alt'] ?? '' }}" width="220" height="40" />
           </a>
           <label for="menu-toggle" class="navbar-toggler navbar-menu-toggler" aria-label="Open navigation menu">
-            <svg class="navbar-toggler-icon"><use href="{{ asset('assets/icons.svg') }}#menu-01-stroke-rounded"></use></svg>
+            <svg class="navbar-toggler-icon"><use href="{{ $iconSprite }}#menu-01-stroke-rounded"></use></svg>
           </label>
           <div class="site-navbar-drawer" id="ssNavbarMenu">
             <!-- Mobile Menu Header -->
@@ -1270,364 +1355,100 @@ body:has(#menu-toggle:checked) {
               <span class="mobile-drawer-title">Menu</span>
               <label for="menu-toggle" class="mobile-drawer-close" aria-label="Close menu">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <use href="{{ asset('assets/icons.svg') }}#cancel-01-stroke-rounded"></use>
+                  <use href="{{ $iconSprite }}#cancel-01-stroke-rounded"></use>
                 </svg>
               </label>
             </div>
 
             <!-- Main Menu List -->
             <ul class="navbar-nav navbar-nav-menu">
-              <!-- Home Link (Mobile Only) -->
-              <li class="nav-item d-lg-none">
-                <a class="nav-link" href="/" aria-label="Go to Homepage">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/corporate/who-we-are.html">About Us</a>
-              </li>
-              <li class="nav-item dropdown mega-dropdown">
+              @foreach($siteHeader['nav_items'] ?? [] as $navItem)
+                @php
+                  $navType = $navItem['type'] ?? 'link';
+                  $navClass = $visibilityClass[$navItem['visibility'] ?? 'all'] ?? '';
+                  $dropId = null;
+                  if (in_array($navType, ['services_mega', 'ai_mega'], true)) {
+                      $dropBase = 'drop-' . ($navType === 'services_mega' ? 'services' : 'ai');
+                      $dropSeen[$dropBase] = ($dropSeen[$dropBase] ?? 0) + 1;
+                      $dropId = $dropBase . ($dropSeen[$dropBase] > 1 ? '-' . $dropSeen[$dropBase] : '');
+                  }
+                @endphp
+
+                @if($navType === 'services_mega')
+              <li class="nav-item dropdown mega-dropdown {{ $navClass }}">
                 <!-- Checkbox for mobile accordion toggle -->
-                <input type="checkbox" id="drop-services" class="mobile-accordion-checkbox visually-hidden-toggle d-lg-none" />
+                <input type="checkbox" id="{{ $dropId }}" class="mobile-accordion-checkbox visually-hidden-toggle d-lg-none" />
                 <!-- Label for mobile click toggle -->
-                <label for="drop-services" class="nav-link mobile-accordion-toggle d-lg-none">
-                  Services <span class="dropdown-caret-icon"><svg width="10" height="5" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#caret-down-stroke-rounded"></use></svg></span>
+                <label for="{{ $dropId }}" class="nav-link mobile-accordion-toggle d-lg-none">
+                  {{ $navItem['label'] }} <span class="dropdown-caret-icon"><svg width="10" height="5" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span>
                 </label>
                 <!-- Anchor link for desktop hover -->
-                <a class="nav-link d-none d-lg-inline-block" href="/our-services.html">
-                  Services <span class="dropdown-caret-icon"><svg width="10" height="5" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#caret-down-stroke-rounded"></use></svg></span>
+                <a class="nav-link d-none d-lg-inline-block" href="{{ $navItem['url'] ?: '#' }}">
+                  {{ $navItem['label'] }} <span class="dropdown-caret-icon"><svg width="10" height="5" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span>
                 </a>
                 <div class="dropdown-menu mega-dropdown-menu">
                   <div class="container mega-dropdown-card p-0">
                     <!-- Top bar -->
                     <div class="mega-menu-header">
                       <div class="mega-menu-search">
-                        <svg class="mega-menu-search__icon" viewBox="0 0 24 24"><use href="{{ asset('assets/icons.svg') }}#search-zoom-stroke-rounded"></use></svg>
-                        <input type="text" id="mm-search" class="mega-menu-search__input" placeholder="Search services..." autocomplete="off" />
+                        <svg class="mega-menu-search__icon" viewBox="0 0 24 24"><use href="{{ $iconSprite }}#search-01-stroke-rounded"></use></svg>
+                        <input type="text" id="mm-search" class="mega-menu-search__input" placeholder="{{ $siteHeader['services_search_placeholder'] ?? '' }}" autocomplete="off" />
                       </div>
-                      <a class="mega-menu-explore-btn" href="/our-services.html">View all services &rarr;</a>
+                      @if(!empty($siteHeader['services_explore_label']))
+                      <a class="mega-menu-explore-btn" href="{{ $siteHeader['services_explore_url'] ?: '#' }}">{{ $siteHeader['services_explore_label'] }}</a>
+                      @endif
                     </div>
 
                     <!-- Body -->
                     <div class="mega-menu-body">
                       <!-- Tab Inputs -->
-                      <input type="radio" id="cat-seo" name="mega-menu-tabs" class="category-tab-radio" checked />
-                      <input type="radio" id="cat-social" name="mega-menu-tabs" class="category-tab-radio" />
-                      <input type="radio" id="cat-ppc" name="mega-menu-tabs" class="category-tab-radio" />
-                      <input type="radio" id="cat-webdev" name="mega-menu-tabs" class="category-tab-radio" />
-                      <input type="radio" id="cat-design" name="mega-menu-tabs" class="category-tab-radio" />
+                      @foreach($serviceCategories as $cat)
+                      <input type="radio" id="cat-{{ $cat['key'] }}" name="mega-menu-tabs" class="category-tab-radio" {{ $loop->first ? 'checked' : '' }} />
+                      @endforeach
 
                       <!-- Sidebar -->
                       <nav class="category-nav-sidebar" aria-label="Service categories">
-                        <label for="cat-seo" class="category-nav-btn" data-cat="seo">
+                        @foreach($serviceCategories as $cat)
+                        <label for="cat-{{ $cat['key'] }}" class="category-nav-btn" data-cat="{{ $cat['theme'] }}">
                           <div class="category-nav-icon">
-                            <svg viewBox="0 0 24 24"><use href="{{ asset('assets/icons.svg') }}#trending-up-stroke-rounded"></use></svg>
+                            <svg viewBox="0 0 24 24"><use href="{{ $iconSprite }}#{{ icon_id($cat['icon'] ?? '', 'seo-stroke-rounded') }}"></use></svg>
                           </div>
-                          <span class="category-nav-label">SEO</span><span class="category-nav-count">10</span>
+                          <span class="category-nav-label">{{ $cat['label'] ?? '' }}</span><span class="category-nav-count">{{ $cat['count'] }}</span>
                         </label>
-                        <label for="cat-social" class="category-nav-btn" data-cat="social">
-                          <div class="category-nav-icon">
-                            <svg viewBox="0 0 24 24"><use href="{{ asset('assets/icons.svg') }}#coffee-cup-stroke-rounded"></use></svg>
-                          </div>
-                          <span class="category-nav-label">Social Media</span><span class="category-nav-count">10</span>
-                        </label>
-                        <label for="cat-ppc" class="category-nav-btn" data-cat="ppc">
-                          <div class="category-nav-icon">
-                            <svg viewBox="0 0 24 24"><use href="{{ asset('assets/icons.svg') }}#monitor-trend-stroke-rounded"></use></svg>
-                          </div>
-                          <span class="category-nav-label">PPC & Ads</span><span class="category-nav-count">9</span>
-                        </label>
-                        <label for="cat-webdev" class="category-nav-btn" data-cat="webdev">
-                          <div class="category-nav-icon">
-                            <svg viewBox="0 0 24 24"><use href="{{ asset('assets/icons.svg') }}#code-bracket-stroke-rounded"></use></svg>
-                          </div>
-                          <span class="category-nav-label">Web Development</span><span class="category-nav-count">12</span>
-                        </label>
-                        <label for="cat-design" class="category-nav-btn" data-cat="design">
-                          <div class="category-nav-icon">
-                            <svg viewBox="0 0 24 24"><use href="{{ asset('assets/icons.svg') }}#layout-dashboard-stroke-rounded"></use></svg>
-                          </div>
-                          <span class="category-nav-label">UI/UX Design</span><span class="category-nav-count">7</span>
-                        </label>
+                        @endforeach
                       </nav>
 
                       <!-- Panels -->
                       <div class="mega-menu-panels">
                         <div class="mega-menu-search-results" id="mm-search-results"></div>
 
-                        <!-- SEO -->
-                        <div class="mega-menu-panel" id="panel-seo">
+                        @foreach($serviceCategories as $cat)
+                        <div class="mega-menu-panel" id="panel-{{ $cat['key'] }}">
                           <div class="mega-panel-header">
                             <div>
-                              <div class="mega-panel-title">Search Engine Optimization</div>
-                              <div class="mega-panel-desc">Improve rankings, drive organic traffic, and dominate search results.</div>
+                              <div class="mega-panel-title">{{ $cat['title'] ?? '' }}</div>
+                              <div class="mega-panel-desc">{{ $cat['description'] ?? '' }}</div>
                             </div>
                           </div>
+                          @foreach($cat['groups'] as $linkGroup)
+                            @if(!empty($linkGroup['title']))
                           <div class="service-subgroup">
-                            <div class="service-subgroup-title">Core Services</div>
+                            <div class="service-subgroup-title">{{ $linkGroup['title'] }}</div>
+                            @endif
                             <div class="service-link-grid">
-                              <a class="service-card-link" href="/search-engine-optimization/seo-services.html"
+                              @foreach($linkGroup['links'] as $serviceLink)
+                              <a class="service-card-link" href="{{ $serviceLink['url'] ?: '#' }}"
                                 ><div class="service-card-dot"></div>
-                                <span class="service-card-text">SEO Services</span></a
+                                <span class="service-card-text">{{ $serviceLink['label'] ?? '' }}</span>@if(!empty($serviceLink['badge']))<span class="service-card-badge">{{ $serviceLink['badge'] }}</span>@endif</a
                               >
-                              <a class="service-card-link" href="/search-engine-optimization/seo-consultancy.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">SEO Consultancy</span></a
-                              >
-                              <a class="service-card-link" href="/search-engine-optimization/technical-seo.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Technical SEO</span></a
-                              >
-                              <a class="service-card-link" href="/search-engine-optimization/on-page-seo.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">On-Page SEO</span></a
-                              >
-                              <a class="service-card-link" href="/search-engine-optimization/off-page-seo.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Off-Page SEO</span></a
-                              >
-                              <a class="service-card-link" href="/search-engine-optimization/local-seo.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Local SEO</span><span class="service-card-badge">Popular</span></a
-                              >
+                              @endforeach
                             </div>
+                            @if(!empty($linkGroup['title']))
                           </div>
-                          <div class="service-subgroup">
-                            <div class="service-subgroup-title">Packages & Research</div>
-                            <div class="service-link-grid">
-                              <a class="service-card-link" href="/search-engine-optimization/seo-packages.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">SEO Packages</span></a
-                              >
-                              <a class="service-card-link" href="/search-engine-optimization/seo-audit.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">SEO Audit</span></a
-                              >
-                              <a class="service-card-link" href="/search-engine-optimization/keyword-research.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Keyword Research</span></a
-                              >
-                              <a class="service-card-link" href="/search-engine-optimization/link-building.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Link Building</span></a
-                              >
-                            </div>
-                          </div>
+                            @endif
+                          @endforeach
                         </div>
-
-                        <!-- Social Media -->
-                        <div class="mega-menu-panel" id="panel-social">
-                          <div class="mega-panel-header">
-                            <div>
-                              <div class="mega-panel-title">Social Media Marketing</div>
-                              <div class="mega-panel-desc">Build brand authority and community across every platform.</div>
-                            </div>
-                          </div>
-                          <div class="service-subgroup">
-                            <div class="service-subgroup-title">Organic Growth</div>
-                            <div class="service-link-grid">
-                              <a class="service-card-link" href="/social-media/social-media-optimization.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">SMO</span></a
-                              >
-                              <a class="service-card-link" href="/social-media/smo-strategy.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">SMO Strategy</span></a
-                              >
-                              <a class="service-card-link" href="/social-media/instagram-marketing.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Instagram Marketing</span></a
-                              >
-                              <a class="service-card-link" href="/social-media/smo-linkedIn.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">LinkedIn Marketing</span></a
-                              >
-                              <a class="service-card-link" href="/social-media/twitter-marketing.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Twitter/X Marketing</span></a
-                              >
-                              <a class="service-card-link" href="/social-media/youtube-marketing.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">YouTube Marketing</span></a
-                              >
-                            </div>
-                          </div>
-                          <div class="service-subgroup">
-                            <div class="service-subgroup-title">Paid Campaigns</div>
-                            <div class="service-link-grid">
-                              <a class="service-card-link" href="/search-engine-marketing/facebook-ad-campaign.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Facebook Marketing</span><span class="service-card-badge">Hot</span></a
-                              >
-                              <a class="service-card-link" href="/social-media/facebook-ads.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Facebook Ads</span></a
-                              >
-                              <a class="service-card-link" href="/social-media/influencer-marketing.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Influencer Marketing</span></a
-                              >
-                              <a class="service-card-link" href="/social-media/community-management.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Community Management</span></a
-                              >
-                            </div>
-                          </div>
-                        </div>
-
-                        <!-- PPC -->
-                        <div class="mega-menu-panel" id="panel-ppc">
-                          <div class="mega-panel-header">
-                            <div>
-                              <div class="mega-panel-title">PPC & Paid Advertising</div>
-                              <div class="mega-panel-desc">Performance campaigns with measurable ROI on every rupee spent.</div>
-                            </div>
-                          </div>
-                          <div class="service-link-grid">
-                            <a class="service-card-link" href="/search-engine-marketing/google-ads.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">Google Ads</span><span class="service-card-badge">Popular</span></a
-                            >
-                            <a class="service-card-link" href="/search-engine-marketing/pay_per_click_management.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">PPC Management</span></a
-                            >
-                            <a class="service-card-link" href="/search-engine-marketing/remarketing.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">Remarketing</span></a
-                            >
-                            <a class="service-card-link" href="/search-engine-marketing/display-advertising.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">Display Advertising</span></a
-                            >
-                            <a class="service-card-link" href="/search-engine-marketing/shopping-ads.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">Shopping Ads</span></a
-                            >
-                            <a class="service-card-link" href="/search-engine-marketing/video-ads.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">Video Ads</span></a
-                            >
-                            <a class="service-card-link" href="/search-engine-marketing/email-marketing.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">Email Marketing</span></a
-                            >
-                            <a class="service-card-link" href="/search-engine-marketing/landing-page-design.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">Landing Page Design</span></a
-                            >
-                            <a class="service-card-link" href="/search-engine-marketing/conversion-tracking.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">Conversion Tracking</span></a
-                            >
-                          </div>
-                        </div>
-
-                        <!-- Web Dev -->
-                        <div class="mega-menu-panel" id="panel-webdev">
-                          <div class="mega-panel-header">
-                            <div>
-                              <div class="mega-panel-title">Web Development</div>
-                              <div class="mega-panel-desc">Scalable, fast, and beautiful websites built to convert visitors.</div>
-                            </div>
-                          </div>
-                          <div class="service-subgroup">
-                            <div class="service-subgroup-title">Design & Frontend</div>
-                            <div class="service-link-grid">
-                              <a class="service-card-link" href="/web-design/website-design.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Website Design</span></a
-                              >
-                              <a class="service-card-link" href="/web-design/psd-to-html.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">PSD to HTML</span></a
-                              >
-                              <a class="service-card-link" href="/web-design/responsive-design.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Responsive Design</span></a
-                              >
-                              <a class="service-card-link" href="/web-design/landing-page.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Landing Page Dev</span></a
-                              >
-                            </div>
-                          </div>
-                          <div class="service-subgroup">
-                            <div class="service-subgroup-title">Backend & Platforms</div>
-                            <div class="service-link-grid">
-                              <a class="service-card-link" href="/website-development/cms-solutions.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">CMS Development</span></a
-                              >
-                              <a class="service-card-link" href="/website-development/wordpress-development.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">WordPress Dev</span><span class="service-card-badge">Popular</span></a
-                              >
-                              <a class="service-card-link" href="/website-development/ecommerce-website-development.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">eCommerce Dev</span></a
-                              >
-                              <a class="service-card-link" href="/website-development/payment-gateway-integration-services.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Payment Integration</span></a
-                              >
-                              <a class="service-card-link" href="/website-development/web-maintenance.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Web Maintenance</span></a
-                              >
-                              <a class="service-card-link" href="/website-development/speed-optimization.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Speed Optimization</span></a
-                              >
-                              <a class="service-card-link" href="/website-development/api-integration.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">API Integration</span></a
-                              >
-                              <a class="service-card-link" href="/website-development/custom-web-apps.html"
-                                ><div class="service-card-dot"></div>
-                                <span class="service-card-text">Custom Web Apps</span></a
-                              >
-                            </div>
-                          </div>
-                        </div>
-
-                        <!-- Design -->
-                        <div class="mega-menu-panel" id="panel-design">
-                          <div class="mega-panel-header">
-                            <div>
-                              <div class="mega-panel-title">UI/UX Design</div>
-                              <div class="mega-panel-desc">Interfaces that feel effortless and keep users coming back.</div>
-                            </div>
-                          </div>
-                          <div class="service-link-grid">
-                            <a class="service-card-link" href="/web-design/ui-design.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">UI Design</span></a
-                            >
-                            <a class="service-card-link" href="/web-design/ux-design.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">UX Design</span></a
-                            >
-                            <a class="service-card-link" href="/web-design/wireframing.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">Wireframing</span></a
-                            >
-                            <a class="service-card-link" href="/web-design/prototyping.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">Prototyping</span></a
-                            >
-                            <a class="service-card-link" href="/web-design/user-research.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">User Research</span></a
-                            >
-                            <a class="service-card-link" href="/web-design/logo-design.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">Logo Design</span><span class="service-card-badge">New</span></a
-                            >
-                            <a class="service-card-link" href="/web-design/brand-identity.html"
-                              ><div class="service-card-dot"></div>
-                              <span class="service-card-text">Brand Identity</span></a
-                            >
-                          </div>
-                        </div>
+                        @endforeach
                       </div>
                       <!-- /mm-panels -->
                     </div>
@@ -1636,95 +1457,92 @@ body:has(#menu-toggle:checked) {
                     <!-- Footer -->
                     <div class="mega-menu-footer">
                       <div class="mega-menu-tag-list">
-                        <a class="mega-menu-tag" href="/search-engine-optimization/seo-packages.html">SEO Packages</a>
-                        <a class="mega-menu-tag" href="/free-audit.html">Free Audit</a>
-                        <a class="mega-menu-tag" href="/case-studies.html">Case Studies</a>
-                        <a class="mega-menu-tag" href="/get-quote.html">Get a Quote</a>
-                        <a class="mega-menu-tag" href="/pricing.html">Pricing</a>
+                        @foreach($siteHeader['services_tags'] ?? [] as $tag)
+                        <a class="mega-menu-tag" href="{{ $tag['url'] ?: '#' }}">{{ $tag['label'] ?? '' }}</a>
+                        @endforeach
                       </div>
-                      <span class="mega-menu-footer-note">80+ services &bull; 10 categories</span>
+                      <span class="mega-menu-footer-note">{{ $siteHeader['services_footer_note'] ?? '' }}</span>
                     </div>
                   </div>
                 </div>
               </li>
-              <li class="nav-item dropdown mega-dropdown">
+
+                @elseif($navType === 'ai_mega')
+              <li class="nav-item dropdown mega-dropdown {{ $navClass }}">
                 <!-- Checkbox for mobile accordion toggle -->
-                <input type="checkbox" id="drop-ai" class="mobile-accordion-checkbox visually-hidden-toggle d-lg-none" />
+                <input type="checkbox" id="{{ $dropId }}" class="mobile-accordion-checkbox visually-hidden-toggle d-lg-none" />
                 <!-- Label for mobile click toggle -->
-                <label for="drop-ai" class="nav-link mobile-accordion-toggle d-lg-none">
-                  AI Solutions <span class="dropdown-caret-icon"><svg width="10" height="5" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#caret-down-stroke-rounded"></use></svg></span>
+                <label for="{{ $dropId }}" class="nav-link mobile-accordion-toggle d-lg-none">
+                  {{ $navItem['label'] }} <span class="dropdown-caret-icon"><svg width="10" height="5" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span>
                 </label>
                 <!-- Anchor link for desktop hover -->
-                <a class="nav-link d-none d-lg-inline-block" href="#">
-                  AI Solutions <span class="dropdown-caret-icon"><svg width="10" height="5" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#caret-down-stroke-rounded"></use></svg></span>
+                <a class="nav-link d-none d-lg-inline-block" href="{{ $navItem['url'] ?: '#' }}">
+                  {{ $navItem['label'] }} <span class="dropdown-caret-icon"><svg width="10" height="5" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span>
                 </a>
                 <div class="dropdown-menu mega-dropdown-menu">
                   <div class="container mega-dropdown-card">
                     <div class="row g-4">
                       <div class="col-12 ai-solutions-header">
                         <div>
-                          <div class="mega-heading-title">Our AI Solutions</div>
-                          <div class="mega-heading-subtitle">Full-stack digital growth solutions for brands that want results.</div>
+                          <div class="mega-heading-title">{{ $siteHeader['ai_title'] ?? '' }}</div>
+                          <div class="mega-heading-subtitle">{{ $siteHeader['ai_subtitle'] ?? '' }}</div>
                         </div>
-                        <a href="/our-services.html" class="btn btn-secondary"> Explore all Solutions </a>
+                        @if(!empty($siteHeader['ai_explore_label']))
+                        <a href="{{ $siteHeader['ai_explore_url'] ?: '#' }}" class="btn btn-secondary"> {{ $siteHeader['ai_explore_label'] }} </a>
+                        @endif
                       </div>
                       <div class="col-12">
-                        <div class="row">
+                        <div class="row g-4">
                           <div class="col-lg-8">
-                            <div class="row g-1 g-lg-3 mt-1 mt-lg-0">
-                              <div class="col-md-6">
-                                <a class="ai-service-card" href="/ai-solutions/ai-seo-services.html">
+                            <div class="ai-solutions-scrollable">
+                              <div class="row g-2 g-lg-3 mt-1 mt-lg-0">
+                              @foreach($siteHeader['ai_cards'] ?? [] as $aiCard)
+                              <div class="col-md-6 mt-lg-0">
+                                <a class="ai-service-card {{ $loop->last && \Illuminate\Support\Str::startsWith($aiCard['title'] ?? '', 'Explore') ? 'ai-service-card--explore' : '' }}" href="{{ $aiCard['url'] ?: '#' }}">
                                   <div class="ai-service-card__icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#chart-increase-stroke-rounded"></use></svg>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="{{ $iconSprite }}#{{ icon_id($aiCard['icon'] ?? '', 'artificial-intelligence-04-stroke-rounded') }}"></use></svg>
                                   </div>
                                   <div>
-                                    <div class="ai-service-card__title">AI SEO Services</div>
-                                    <div class="ai-service-card__desc">Scale rankings with smart organic growth.</div>
+                                    <div class="ai-service-card__title">{{ $aiCard['title'] ?? '' }}</div>
+                                    <div class="ai-service-card__desc">{{ $aiCard['description'] ?? '' }}</div>
                                   </div>
                                 </a>
                               </div>
-                              <div class="col-md-6">
-                                <a class="ai-service-card" href="/ai-solutions/aeo-services.html">
-                                  <div class="ai-service-card__icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#bubble-chat-spark-01-stroke-rounded"></use></svg>
-                                  </div>
-                                  <div>
-                                    <div class="ai-service-card__title">AEO Services</div>
-                                    <div class="ai-service-card__desc">Dominate voice search and conversational answers.</div>
-                                  </div>
-                                </a>
-                              </div>
-                              <div class="col-md-6">
-                                <a class="ai-service-card" href="/ai-solutions/geo-services.html">
-                                  <div class="ai-service-card__icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#global-search-stroke-rounded"></use></svg>
-                                  </div>
-                                  <div>
-                                    <div class="ai-service-card__title">GEO Services</div>
-                                    <div class="ai-service-card__desc">Optimise visibility for generative AI results.</div>
-                                  </div>
-                                </a>
-                              </div>
-                              <div class="col-md-6">
-                                <a class="ai-service-card" href="/ai-solutions/llm-seo-services.html">
-                                  <div class="ai-service-card__icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#ai-brain-01-stroke-rounded"></use></svg>
-                                  </div>
-                                  <div>
-                                    <div class="ai-service-card__title">LLM SEO Services</div>
-                                    <div class="ai-service-card__desc">Rank on ChatGPT, Gemini, and AI platforms.</div>
-                                  </div>
-                                </a>
+                              @endforeach
                               </div>
                             </div>
                           </div>
-                          <div class="col-lg-4">
-                            <div class="mega-promo-card mt-3">
-                              <div class="mega-promo-card__title">Need a quick plan?</div>
-                              <div class="mega-promo-card__desc">Get a free website + SEO audit. Well send a clear action plan.</div>
-                              <a href="/corporate/contact.html" class="promo-btn promo-btn--primary w-100 mt-3"> Get In Touch </a>
-                              <a href="https://calendly.com/bdm-isearchsolution/30-minute-meeting-clone?month=2026-04" target="_blank" class="promo-btn promo-btn--outline w-100 mt-2"> Book a Call </a>
-                              <div class="mega-promo-card__note mt-3"> Avg. response time: under 2 hours</div>
+                          <div class="col-lg-4 ps-lg-0">
+                            <div class="mega-promo-card ai-promo-card">
+                              <div>
+                                @if(!empty($siteHeader['ai_promo_eyebrow']))
+                                <span class="mega-promo-eyebrow">{{ $siteHeader['ai_promo_eyebrow'] }}</span>
+                                @endif
+                                <div class="mega-promo-card__title">{{ $siteHeader['ai_promo_title'] ?? '' }}</div>
+                                <div class="mega-promo-card__desc">{{ $siteHeader['ai_promo_description'] ?? '' }}</div>
+                                @php $promoPoints = collect($siteHeader['ai_promo_points'] ?? [])->pluck('text')->filter(); @endphp
+                                @if($promoPoints->isNotEmpty())
+                                <ul class="mega-promo-points list-unstyled my-2 p-0">
+                                  @foreach($promoPoints as $point)
+                                  <li>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ $iconSprite }}#tick-01-stroke-rounded"></use></svg>
+                                    <span>{{ $point }}</span>
+                                  </li>
+                                  @endforeach
+                                </ul>
+                                @endif
+                              </div>
+                              <div>
+                                @if(!empty($siteHeader['ai_promo_primary_label']))
+                                <a href="{{ $siteHeader['ai_promo_primary_url'] ?: '#' }}" class="promo-btn promo-btn--primary w-100 mt-2"> {{ $siteHeader['ai_promo_primary_label'] }} </a>
+                                @endif
+                                @if(!empty($siteHeader['ai_promo_secondary_label']))
+                                <a href="{{ $siteHeader['ai_promo_secondary_url'] ?: '#' }}" target="_blank" class="promo-btn promo-btn--outline w-100 mt-2"> {{ $siteHeader['ai_promo_secondary_label'] }} </a>
+                                @endif
+                                @if(!empty($siteHeader['ai_promo_note']))
+                                <div class="mega-promo-card__note mt-2 text-center"> {{ $siteHeader['ai_promo_note'] }}</div>
+                                @endif
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -1733,41 +1551,62 @@ body:has(#menu-toggle:checked) {
                   </div>
                 </div>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/packages.html">Packages</a>
+
+                @elseif($navType === 'dropdown' && !empty($navItem['children']))
+                  @php
+                    $dropBase = 'drop-' . (\Illuminate\Support\Str::slug($navItem['label'] ?? '') ?: 'menu');
+                    $dropSeen[$dropBase] = ($dropSeen[$dropBase] ?? 0) + 1;
+                    $dropId = $dropBase . ($dropSeen[$dropBase] > 1 ? '-' . $dropSeen[$dropBase] : '');
+                  @endphp
+              <li class="nav-item dropdown normal-dropdown {{ $navClass }}">
+                <!-- Checkbox for mobile accordion toggle -->
+                <input type="checkbox" id="{{ $dropId }}" class="mobile-accordion-checkbox visually-hidden-toggle d-lg-none" />
+                <!-- Label for mobile click toggle -->
+                <label for="{{ $dropId }}" class="nav-link mobile-accordion-toggle d-lg-none">
+                  {{ $navItem['label'] }} <span class="dropdown-caret-icon"><svg width="10" height="5" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span>
+                </label>
+                <!-- Anchor link for desktop hover -->
+                <a class="nav-link d-none d-lg-inline-block" href="{{ $navItem['url'] ?: '#' }}">
+                  {{ $navItem['label'] }} <span class="dropdown-caret-icon"><svg width="10" height="5" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span>
+                </a>
+                <div class="dropdown-menu normal-dropdown-menu">
+                  @foreach($navItem['children'] as $child)
+                  <a class="normal-dropdown-item" href="{{ $child['url'] ?: '#' }}">
+                    @if(!empty($child['icon']))
+                    <span class="normal-dropdown-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="{{ $iconSprite }}#{{ icon_id($child['icon']) }}"></use></svg></span>
+                    @endif
+                    <span class="normal-dropdown-label">{{ $child['label'] ?? '' }}</span>
+                  </a>
+                  @endforeach
+                </div>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/case-study.html">Case Study</a>
+
+                @else
+              <li class="nav-item {{ $navClass }}">
+                <a class="nav-link" href="{{ $navItem['url'] ?: '#' }}">{{ $navItem['label'] ?? '' }}</a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="/industries.html">Industries</a>
-              </li>
+                @endif
+              @endforeach
             </ul>
             <!-- Mobile Contact Button & Socials -->
             <div class="d-lg-none mt-4 text-center">
-              <a href="https://calendly.com/bdm-isearchsolution/30-minute-meeting-clone" class="btn btn-secondary d-block mx-auto w-100" target="_blank" rel="nofollow">Get Proposal</a>
+              @if(!empty($siteHeader['mobile_cta_label']))
+              <a href="{{ $siteHeader['mobile_cta_url'] ?: '#' }}" class="btn btn-primary text-decoration-none">{{ $siteHeader['mobile_cta_label'] }}</a>
+              @endif
               <div class="mobile-drawer-socials d-flex justify-content-center align-items-center gap-3 mt-3 pt-3">
-                <a href="https://in.linkedin.com/company/isearch-solution" target="_blank" aria-label="LinkedIn" class="mobile-social-link">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#linkedin-02-stroke-rounded"></use></svg>
+                @foreach($socials as $social)
+                <a href="{{ $social['url'] }}" target="_blank" aria-label="{{ $socialPlatforms[$social['platform']]['label'] }}" class="mobile-social-link">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ $iconSprite }}#{{ $socialPlatforms[$social['platform']]['icon'] }}"></use></svg>
                 </a>
-                <a href="https://www.instagram.com/isearchsolution/" target="_blank" aria-label="Instagram" class="mobile-social-link">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#instagram-stroke-rounded"></use></svg>
-                </a>
-                <a href="https://x.com/isearchsolution" target="_blank" aria-label="Twitter" class="mobile-social-link">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#new-twitter-stroke-rounded"></use></svg>
-                </a>
-                <a href="https://www.facebook.com/isearchsolution/" target="_blank" aria-label="Facebook" class="mobile-social-link">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#facebook-02-stroke-rounded"></use></svg>
-                </a>
-                <a href="https://www.youtube.com/@isearchsolution" target="_blank" aria-label="YouTube" class="mobile-social-link">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="{{ asset('assets/icons.svg') }}#youtube-stroke-rounded"></use></svg>
-                </a>
+                @endforeach
               </div>
             </div>
           </div>
           <!-- Desktop Contact Button -->
           <div class="d-none d-lg-flex align-items-center">
-            <a href="https://calendly.com/bdm-isearchsolution/30-minute-meeting-clone" class="btn btn-primary text-decoration-none" target="_blank" rel="nofollow">Book A Call</a>
+            @if(!empty($siteHeader['cta_label']))
+            <a href="{{ $siteHeader['cta_url'] ?: '#' }}" class="btn btn-primary text-decoration-none">{{ $siteHeader['cta_label'] }}</a>
+            @endif
           </div>
         </div>
       </nav>
@@ -1780,7 +1619,7 @@ body:has(#menu-toggle:checked) {
       document.querySelectorAll(".mega-menu-panel .service-card-link").forEach((a) => {
         const panelEl = a.closest(".mega-menu-panel");
         const panelId = panelEl ? panelEl.id.replace("panel-", "") : "";
-        const catEl = document.querySelector(`[data-cat="${panelId}"] .category-nav-label`);
+        const catEl = document.querySelector(`label[for="cat-${panelId}"] .category-nav-label`);
         const dotEl = a.querySelector(".service-card-dot");
         const dotColor = dotEl ? (window.getComputedStyle(dotEl).backgroundColor || "rgb(7, 79, 174)") : "rgb(7, 79, 174)";
         
@@ -1791,6 +1630,9 @@ body:has(#menu-toggle:checked) {
           color: dotColor,
         });
       });
+
+      const escapeHtml = (s) =>
+        String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[c]);
 
       const searchInput = document.getElementById("mm-search");
       const searchResults = document.getElementById("mm-search-results");
@@ -1811,10 +1653,10 @@ body:has(#menu-toggle:checked) {
             ? matches
                 .map(
                   (m) =>
-                    `<a class="search-result-item" href="${m.href}"><div class="search-result-item__dot" style="background:${m.color}"></div><span class="search-result-label">${m.text}</span><span class="search-result-category">${m.cat}</span></a>`
+                    `<a class="search-result-item" href="${escapeHtml(m.href)}"><div class="search-result-item__dot" style="background:${escapeHtml(m.color)}"></div><span class="search-result-label">${escapeHtml(m.text)}</span><span class="search-result-category">${escapeHtml(m.cat)}</span></a>`
                 )
                 .join("")
-            : `<div class="search-result-empty">No services found for "${this.value}"</div>`;
+            : `<div class="search-result-empty">No services found for "${escapeHtml(this.value)}"</div>`;
         });
       }
 

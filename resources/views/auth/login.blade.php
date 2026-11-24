@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="shortcut icon" href="{{ asset('assets/svg/favicon-16x16.png') }}" type="image/x-icon" />
+  <link rel="shortcut icon" href="{{ asset('assets/frontend/svg/favIcon.svg') }}" type="image/svg+xml" />
   <title>Sign In</title>
 
   <!-- ========== All CSS files linkup ========= -->
@@ -43,10 +43,10 @@
               <div class="form-wrapper">
                 <div class="text-center mb-5">
                       <img
-                        src="{{ asset('assets/svg/brand-logo.png') }}"
-                        alt="Relaxing Ganesh handcrafted wooden idol"
-                        loading="lazy"
-                        width="150" />
+                        src="{{ asset('assets/frontend/svg/isearch-solution-logo.svg') }}"
+                        alt="iSearch Solution logo"
+                        width="240" height="37"
+                        style="max-width:100%; height:auto;" />
                     </div>
                 <form method="POST" action="{{ route('login') }}">
                   @csrf

@@ -16,8 +16,48 @@ class DashboardController extends Controller
 
     public function index()
     {
+        $today = Carbon::today();
 
-        return view('admin.modules.Dashboard.dashboard', []);
+        $pages = [
+            'total'    => \App\Models\Page::count(),
+            'active'   => \App\Models\Page::where('is_active', true)->count(),
+        ];
+
+        $enquiries = [
+            'total'     => Enquiry::count(),
+            'today'     => Enquiry::whereDate('created_at', $today)->count(),
+            'month'     => Enquiry::where('created_at', '>=', $today->copy()->startOfMonth())->count(),
+            'pending'   => Enquiry::where('status', 'pending')->count(),
+            'progress'  => Enquiry::where('status', 'in-progress')->count(),
+            'completed' => Enquiry::where('status', 'completed')->count(),
+        ];
+
+        $counts = [
+            'sections'     => \App\Models\SectionTemplate::count(),
+            'templates'    => \App\Models\Template::count(),
+            'testimonials' => \App\Models\Testimonial::count(),
+            'clients'      => \App\Models\Client::count(),
+        ];
+
+        // Enquiries per day for the last 30 days (missing days = 0)
+        $from = $today->copy()->subDays(29);
+        $perDay = Enquiry::where('created_at', '>=', $from)
+            ->selectRaw('DATE(created_at) as d, COUNT(*) as total')
+            ->groupBy('d')
+            ->pluck('total', 'd');
+
+        $chart = ['labels' => [], 'data' => []];
+        foreach (CarbonPeriod::create($from, $today) as $date) {
+            $chart['labels'][] = $date->format('d M');
+            $chart['data'][]   = (int) ($perDay[$date->format('Y-m-d')] ?? 0);
+        }
+
+        $recentEnquiries = Enquiry::latest()->take(6)->get(['id', 'name', 'email', 'service', 'status', 'created_at']);
+        $recentPages     = \App\Models\Page::latest('updated_at')->take(6)->get(['id', 'name', 'slug', 'is_active', 'updated_at']);
+
+        return view('admin.modules.Dashboard.dashboard', compact(
+            'pages', 'enquiries', 'counts', 'chart', 'recentEnquiries', 'recentPages'
+        ));
     }
 
     public function getChartData(Request $request)

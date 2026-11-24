@@ -20,7 +20,17 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             SectionTemplateSeeder::class,
             FaqSectionFieldSeeder::class,
-            CitySeoSectionsSeeder::class
+            CitySeoSectionsSeeder::class,
+            HtmlComponentSectionsSeeder::class,
+            HtmlComponentSectionsV2Seeder::class,
+            HtmlComponentSectionsV3Seeder::class,
+            HtmlComponentSectionsV4Seeder::class,
+            HtmlComponentSectionsV5Seeder::class,
+            SitemapPageSeeder::class,
+            CareersPageSeeder::class, // after SitemapPageSeeder: reuses its Breadcrumb & CTA Banner sections
+            HtmlComponentSectionsV6Seeder::class,
+            HtmlComponentSectionsV7Seeder::class,
+            MediaPageSeeder::class, // last: reuses sections from the seeders above
         ]);
     }
 }

@@ -265,13 +265,13 @@
     <div class="container-fluid">
         <div class="clean-section-head clean-section-head--center" style="text-align:center; margin-bottom: 40px;">
             <div class="badge badge-primary" style="display:inline-block; padding: 6px 14px; font-size: 0.85rem; font-weight: 600; background: rgba(7,79,174,0.1); color: #074fae; border-radius: 50px; margin-bottom: 16px;">
-                {{ $content['badge'] ?? 'SEO Agency UK' }}
+                {!! $content['badge'] ?? 'SEO Agency UK' !!}
             </div>
             <h2 class="section-title" id="services-title" style="font-size:2.2rem; font-weight:700; color:#0b2447; margin-bottom:16px;">
                 {!! $content['heading'] ?? 'Our SEO Solutions Built to Turn <span style="color:#074fae">Searches into Customers</span>' !!}
             </h2>
             <p class="section-desc" style="color:#475569; font-size:1.05rem; max-width:800px; margin: 0 auto;">
-                {{ $content['description'] ?? 'Don’t just look for rankings on Google searches; understand what people are searching for on AI tools and share your presence using our Answer Engine Optimisation in the UK.' }}
+                {!! $content['description'] ?? 'Don’t just look for rankings on Google searches; understand what people are searching for on AI tools and share your presence using our Answer Engine Optimisation in the UK.' !!}
             </p>
         </div>
 
@@ -285,20 +285,20 @@
                                     ? asset('storage/' . $service['image']) 
                                     : asset($service['image'] ?? 'assets/frontend/images/ai-search-engine-optimization-image.webp');
                     @endphp
-                    <img src="{{ $imageSrc }}" alt="{{ $service['title'] ?? '' }}" class="clean-service-card__img" loading="lazy" width="380" height="200" />
+                    <img src="{{ $imageSrc }}" alt="{{ strip_tags($service['title'] ?? '') }}" class="clean-service-card__img" loading="lazy" width="380" height="200" />
                 </div>
                 <div class="clean-service-card__icon-badge" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <use href="{{ asset('assets/frontend/media/icons/icons.svg#' . ($service['icon'] ?? 'artificial-intelligence-04-stroke-rounded')) }}"></use>
+                        <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#' . ($service['icon'] ?? 'artificial-intelligence-04-stroke-rounded')) }}"></use>
                     </svg>
                 </div>
                 <div class="clean-service-card__body">
-                    <h3 class="card-title" style="font-size:1.25rem; font-weight:600; margin-bottom:12px; color:#0b2447; transition:color 0.3s;">{{ $service['title'] ?? '' }}</h3>
-                    <p class="card-desc" style="color:#475569; font-size:0.95rem; line-height:1.5; margin-bottom:16px;">{{ $service['description'] ?? '' }}</p>
-                    <a href="{{ $service['link_url'] ?? '#' }}" class="clean-link-arrow" aria-label="Explore {{ $service['title'] ?? '' }}">
-                        {{ $service['link_text'] ?? 'Explore' }} 
+                    <h3 class="card-title" style="font-size:1.25rem; font-weight:600; margin-bottom:12px; color:#0b2447; transition:color 0.3s;">{!! $service['title'] ?? '' !!}</h3>
+                    <p class="card-desc" style="color:#475569; font-size:0.95rem; line-height:1.5; margin-bottom:16px;">{!! $service['description'] ?? '' !!}</p>
+                    <a href="{{ $service['link_url'] ?? '#' }}" class="clean-link-arrow" aria-label="Explore {{ strip_tags($service['title'] ?? '') }}">
+                        {!! $service['link_text'] ?? 'Explore' !!} 
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
-                            <use href="{{ asset('assets/frontend/media/icons/icons.svg#arrow-right-sm-stroke-rounded') }}"></use>
+                            <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#arrow-right-sm-stroke-rounded') }}"></use>
                         </svg>
                     </a>
                 </div>
@@ -310,12 +310,12 @@
         <div class="clean-cities-strip" aria-label="UK Service Coverage Locations">
             <strong>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#074fae" stroke-width="2" aria-hidden="true" focusable="false">
-                    <use href="{{ asset('assets/frontend/media/icons/icons.svg#map-pin-stroke-rounded') }}"></use>
+                    <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#map-pin-stroke-rounded') }}"></use>
                 </svg>
-                {{ $content['hubs_label'] ?? 'Serving Regional & National UK Hubs:' }}
+                {!! $content['hubs_label'] ?? 'Serving Regional & National UK Hubs:' !!}
             </strong>
             @foreach($hubs as $hub)
-            <span class="city-badge">{{ $hub['name'] ?? '' }}</span>
+            <span class="city-badge">{!! $hub['name'] ?? '' !!}</span>
             @endforeach
         </div>
     </div>

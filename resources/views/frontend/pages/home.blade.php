@@ -1,4 +1,6 @@
 ﻿@extends('frontend.layouts.app')
+{{-- Static live-site header for now; delete this line to use the dynamic header --}}
+@section('static_header', true)
 @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/compress-css/pages/homePage-style-v2.min.css') }}" />
 @endpush
@@ -7,9 +9,11 @@
         <!-- hero banner section -->
         <section class="home-banner py-0">
             <div class="h-100 position-relative text-white">
-                <div class="swiper h-100 banner-slider">
-                    <div class="swiper-wrapper">
-                        <div class="swiper-slide">
+                {{-- Single static banner (client request): no slider. position + z-index
+                     keep the image (z-index -2) above the page background, like .swiper-wrapper did --}}
+                <div class="h-100 position-relative" style="z-index: 1">
+                    <div class="h-100">
+                        <div class="h-100">
                             <picture class="banner-img-wrapper">
                                 <source media="(max-width: 520px)"
                                     srcset="{{ asset('assets/frontend/images/banner-img/mobile/ai-seo-page-mb-banner.webp') }}" width="520"
@@ -24,7 +28,7 @@
                                     srcset="{{ asset('assets/frontend/images/banner-img/ai-seo-page-banner.webp') }}" width="1920"
                                     height="520" />
                                 <img src="{{ asset('assets/frontend/images/banner-img/ai-seo-page-banner.webp') }}"
-                                    alt="A white humanoid robot with glowing orange eyes typing on a laptop in an office."
+                                    alt="Digital Marketing AI Powered Solutions"
                                     width="1920" height="520" loading="eager" fetchpriority="high" />
                             </picture>
                             <div class="container-fluid p-0 h-100">
@@ -32,8 +36,8 @@
                                     <div class="col-12 col-md-8 offset-md-1">
                                         <span class="eye">AI Powered Solutions</span>
                                         <h1 class="display-3 fw-bold fade-up">
-                                            Turn Data Into <br />
-                                            <span class="d-block fw-normal">Smart Decisions</span>
+                                            Digital Marketing <br />
+                                            <span class="d-block fw-normal">for the AI Era</span>
                                         </h1>
                                         <div class="row g-2 g-md-4 align-items-center mt-sm-2">
                                             <div class="col-auto order-1 order-sm-0">
@@ -57,212 +61,16 @@
                                                         <svg class="icon--cc"
                                                             style="--cc-icon-size: 22px; --cc-icon-color: #fff">
                                                             <use
-                                                                href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-02-stroke-rounded" />
+                                                                href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-right-02-stroke-rounded" />
                                                         </svg>
                                                     </div>
                                                 </a>
                                             </div>
                                             <p
                                                 class="col-12 col-sm-8 col-lg-6 mb-0 fade-up animation-delay-1 order-0 order-sm-1 line-clamp-3">
-                                                Through advanced AI technology, we transform raw data into meaningful
-                                                insights and automated solutions. At iSearchSolution, our AI-driven systems
-                                                help businesses improve
-                                                efficiency, personalize customer experiences, and make smarter decisions for
-                                                sustainable growth.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <picture class="banner-img-wrapper">
-                                <source media="(max-width: 520px)"
-                                    srcset="{{ asset('assets/frontend/images/banner-img/mobile/seo-experts-mb-banner.webp') }}" width="520"
-                                    height="460" />
-                                <source media="(max-width: 768px)"
-                                    srcset="{{ asset('assets/frontend/images/banner-img/tab/seo-experts-tb-banner.webp') }}" width="768"
-                                    height="520" />
-                                <source media="(max-width: 1600px)"
-                                    srcset="{{ asset('assets/frontend/images/banner-img/laptop/seo-experts-lb-banner.webp') }}" width="1600"
-                                    height="520" />
-                                <source media="(min-width: 769px)"
-                                    srcset="{{ asset('assets/frontend/images/banner-img/seo-experts-banner.webp') }}" width="1920"
-                                    height="520" />
-                                <img src="{{ asset('assets/frontend/images/banner-img/seo-experts-banner.webp') }}" alt=""
-                                    width="1920" height="520" loading="lazy" />
-                            </picture>
-                            <div class="container-fluid p-0 h-100">
-                                <div class="row mx-0 align-items-center h-100">
-                                    <div class="col-12 col-md-8 offset-md-1">
-                                        <span class="eye">SEO Experts</span>
-                                        <h2 class="display-3 fw-bold fade-up">
-                                            Where Strategy <br />
-                                            <span class="d-block fw-normal">Meets Actions.</span>
-                                        </h2>
-                                        <div class="row g-2 g-md-4 align-items-center mt-sm-2">
-                                            <div class="col-auto order-1 order-sm-0">
-                                                <a href="/search-engine-optimization/seo-services.html"
-                                                    aria-label="Go To SEO Services Page"
-                                                    class="svg-wrapper fade-in animation-delay-1">
-                                                    <svg class="rotating-badge" viewBox="0 0 200 200" role="presentation">
-                                                        <defs>
-                                                            <path id="circlePath"
-                                                                d="M 100,100 m -75,0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" />
-                                                        </defs>
-                                                        <g class="rotating-text">
-                                                            <text font-size="20" font-weight="600" letter-spacing="6"
-                                                                fill="#fff">
-                                                                <textPath href="#circlePath">Explore more • Explore more •
-                                                                </textPath>
-                                                            </text>
-                                                        </g>
-                                                    </svg>
-                                                    <div class="svg-icon-wrapper">
-                                                        <svg class="icon--cc"
-                                                            style="--cc-icon-size: 22px; --cc-icon-color: #fff">
-                                                            <use
-                                                                href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-02-stroke-rounded" />
-                                                        </svg>
-                                                    </div>
-                                                </a>
-                                            </div>
-                                            <p
-                                                class="col-12 col-sm-8 col-lg-6 mb-0 fade-up animation-delay-1 order-0 order-sm-1 line-clamp-3">
-                                                At iSearchSolution, we don't just create strategies; we make sincere efforts
-                                                to turn them into measurable results. With content excellence and technical
-                                                precision, we
-                                                increase traffic and improve the user experience.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <picture class="banner-img-wrapper">
-                                <source media="(max-width: 520px)"
-                                    srcset="{{ asset('assets/frontend/images/banner-img/mobile/ui-ux-experts-mb-banner.webp') }}"
-                                    width="520" height="460" />
-                                <source media="(max-width: 768px)"
-                                    srcset="{{ asset('assets/frontend/images/banner-img/tab/ui-ux-experts-tb-banner.webp') }}" width="768"
-                                    height="520" />
-                                <source media="(max-width: 1600px)"
-                                    srcset="{{ asset('assets/frontend/images/banner-img/laptop/ui-ux-experts-lb-banner.webp') }}"
-                                    width="1600" height="520" />
-                                <source media="(min-width: 769px)"
-                                    srcset="{{ asset('assets/frontend/images/banner-img/ui-ux-experts-banner.webp') }}" width="1920"
-                                    height="520" />
-                                <img src="{{ asset('assets/frontend/images/banner-img/ui-ux-experts-banner.webp') }}" alt=""
-                                    width="1920" height="520" loading="lazy" />
-                            </picture>
-                            <div class="container-fluid p-0 h-100">
-                                <div class="row mx-0 align-items-center h-100">
-                                    <div class="col-12 col-md-8 offset-md-1">
-                                        <span class="eye">UI/UX Experts</span>
-                                        <h2 class="display-3 fw-bold mt-2 fade-up">
-                                            Minimal Design. <br />
-                                            <span class="d-block fw-normal">Maximum Impact</span>
-                                        </h2>
-                                        <div class="row g-2 g-md-4 align-items-center mt-sm-2">
-                                            <div class="col-auto order-1 order-sm-0">
-                                                <a href="/web-design/website-design.html"
-                                                    aria-label="Go To Website Design Page"
-                                                    class="svg-wrapper fade-in animation-delay-1">
-                                                    <svg class="rotating-badge" viewBox="0 0 200 200"
-                                                        role="presentation">
-                                                        <defs>
-                                                            <path id="circlePath"
-                                                                d="M 100,100 m -75,0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" />
-                                                        </defs>
-                                                        <g class="rotating-text">
-                                                            <text font-size="20" font-weight="600" letter-spacing="6"
-                                                                fill="#fff">
-                                                                <textPath href="#circlePath">Explore more • Explore more •
-                                                                </textPath>
-                                                            </text>
-                                                        </g>
-                                                    </svg>
-                                                    <div class="svg-icon-wrapper">
-                                                        <svg class="icon--cc"
-                                                            style="--cc-icon-size: 22px; --cc-icon-color: #fff">
-                                                            <use
-                                                                href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-02-stroke-rounded" />
-                                                        </svg>
-                                                    </div>
-                                                </a>
-                                            </div>
-                                            <p
-                                                class="col-12 col-sm-8 col-lg-6 mb-0 fade-up animation-delay-1 order-0 order-sm-1 line-clamp-3">
-                                                We shape your ideas for impactful digital experiences that drive higher
-                                                conversions and build lasting brand credibility. By balancing simplicity,
-                                                usability, and visual
-                                                clarity, we create a lasting impression.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <picture class="banner-img-wrapper">
-                                <source media="(max-width: 520px)"
-                                    srcset="{{ asset('assets/frontend/images/banner-img/mobile/social-experts-mb-banner.webp') }}"
-                                    width="520" height="460" />
-                                <source media="(max-width: 768px)"
-                                    srcset="{{ asset('assets/frontend/images/banner-img/tab/social-experts-tb-banner.webp') }}"
-                                    width="768" height="520" />
-                                <source media="(max-width: 1600px)"
-                                    srcset="{{ asset('assets/frontend/images/banner-img/laptop/social-experts-lb-banner.webp') }}"
-                                    width="1600" height="520" />
-                                <source media="(min-width: 769px)"
-                                    srcset="{{ asset('assets/frontend/images/banner-img/social-experts-banner.webp') }}" width="1920"
-                                    height="520" />
-                                <img src="{{ asset('assets/frontend/images/banner-img/social-experts-banner.webp') }}" alt=""
-                                    width="1920" height="520" loading="lazy" />
-                            </picture>
-                            <div class="container-fluid p-0 h-100">
-                                <div class="row mx-0 align-items-center h-100">
-                                    <div class="col-12 col-md-8 offset-md-1">
-                                        <span class="eye">Social Experts</span>
-                                        <h2 class="display-3 fw-bold mt-2 fade-up">
-                                            Turn Likes <br />
-                                            <span class="d-block fw-normal">into Leads</span>
-                                        </h2>
-                                        <div class="row g-2 g-md-4 align-items-center mt-sm-2">
-                                            <div class="col-auto order-1 order-sm-0">
-                                                <a href="/social-media/social-media-optimization.html"
-                                                    aria-label="Go To SMO Services Page"
-                                                    class="svg-wrapper fade-in animation-delay-1">
-                                                    <svg class="rotating-badge" viewBox="0 0 200 200"
-                                                        role="presentation">
-                                                        <defs>
-                                                            <path id="circlePath"
-                                                                d="M 100,100 m -75,0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" />
-                                                        </defs>
-                                                        <g class="rotating-text">
-                                                            <text font-size="20" font-weight="600" letter-spacing="6"
-                                                                fill="#fff">
-                                                                <textPath href="#circlePath">Explore more • Explore more •
-                                                                </textPath>
-                                                            </text>
-                                                        </g>
-                                                    </svg>
-                                                    <div class="svg-icon-wrapper">
-                                                        <svg class="icon--cc"
-                                                            style="--cc-icon-size: 22px; --cc-icon-color: #fff">
-                                                            <use
-                                                                href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-02-stroke-rounded" />
-                                                        </svg>
-                                                    </div>
-                                                </a>
-                                            </div>
-                                            <p
-                                                class="col-12 col-sm-8 col-lg-6 mb-0 fade-up animation-delay-1 order-0 order-sm-1 line-clamp-3">
-                                                Through social media strategies, we turn passive scrolling into engagement,
-                                                trust, and action. At iSearchSolution, we build loyal customers, boost
-                                                engagement, and drive real
-                                                business growth.
+                                                Power up your digital identity for today's AI era with us. By blending
+                                                advanced AI technology with content optimisation, we provide online
+                                                visibility and growth in the zero-click age.
                                             </p>
                                         </div>
                                     </div>
@@ -271,20 +79,6 @@
                         </div>
                     </div>
                 </div>
-                <button type="button" class="banner-btn banner-btn-left d-none d-md-flex" id="banner-btn-left">
-                    <div class="banner-btn-icon">
-                        <svg class="icon--cc">
-                            <use href="{{ asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded" />
-                        </svg>
-                    </div>
-                </button>
-                <button type="button" class="banner-btn banner-btn-right d-none d-md-flex" id="banner-btn-right">
-                    <div class="banner-btn-icon">
-                        <svg class="icon--cc">
-                            <use href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded" />
-                        </svg>
-                    </div>
-                </button>
             </div>
         </section>
         <!-- partners section -->
@@ -841,7 +635,7 @@
                                             <div class="mb-3">
                                                 <svg class="icon--cc" aria-hidden="true"
                                                     style="--cc-icon-size: 32px; --cc-icon-color: #989898">
-                                                    <use href="{{ asset('assets/frontend/icons.svg') }}#blog-qoutes"></use>
+                                                    <use href="{{ local_asset('assets/frontend/icons.svg') }}#blog-qoutes"></use>
                                                 </svg>
                                             </div>
                                             <p>
@@ -860,7 +654,7 @@
                                                 </div>
                                                 <svg class="icon--cc" style="width: 110px; height: 40px"
                                                     aria-label="flapone logo">
-                                                    <use href="{{ asset('assets/frontend/icons.svg') }}#flapone-logo"></use>
+                                                    <use href="{{ local_asset('assets/frontend/icons.svg') }}#flapone-logo"></use>
                                                 </svg>
                                             </div>
                                         </div>
@@ -871,7 +665,7 @@
                                             <div class="mb-3">
                                                 <svg class="icon--cc" aria-hidden="true"
                                                     style="--cc-icon-size: 32px; --cc-icon-color: #989898">
-                                                    <use href="{{ asset('assets/frontend/icons.svg') }}#blog-qoutes"></use>
+                                                    <use href="{{ local_asset('assets/frontend/icons.svg') }}#blog-qoutes"></use>
                                                 </svg>
                                             </div>
                                             <p>
@@ -890,7 +684,7 @@
                                                 </div>
                                                 <svg class="icon--cc" style="width: 40px; height: 40px"
                                                     aria-label="APML logo">
-                                                    <use href="{{ asset('assets/frontend/icons.svg') }}#apml-logo"></use>
+                                                    <use href="{{ local_asset('assets/frontend/icons.svg') }}#apml-logo"></use>
                                                 </svg>
                                             </div>
                                         </div>
@@ -901,7 +695,7 @@
                                             <div class="mb-3">
                                                 <svg class="icon--cc" aria-hidden="true"
                                                     style="--cc-icon-size: 32px; --cc-icon-color: #989898">
-                                                    <use href="{{ asset('assets/frontend/icons.svg') }}#blog-qoutes"></use>
+                                                    <use href="{{ local_asset('assets/frontend/icons.svg') }}#blog-qoutes"></use>
                                                 </svg>
                                             </div>
                                             <p>
@@ -920,7 +714,7 @@
                                                 </div>
                                                 <svg class="icon--cc" style="width: 110px; height: 40px"
                                                     aria-label="Tailored Tours Logo">
-                                                    <use href="{{ asset('assets/frontend/icons.svg') }}#tailored-tours-logo"></use>
+                                                    <use href="{{ local_asset('assets/frontend/icons.svg') }}#tailored-tours-logo"></use>
                                                 </svg>
                                             </div>
                                         </div>
@@ -931,7 +725,7 @@
                                             <div class="mb-3">
                                                 <svg class="icon--cc" aria-hidden="true"
                                                     style="--cc-icon-size: 32px; --cc-icon-color: #989898">
-                                                    <use href="{{ asset('assets/frontend/icons.svg') }}#blog-qoutes"></use>
+                                                    <use href="{{ local_asset('assets/frontend/icons.svg') }}#blog-qoutes"></use>
                                                 </svg>
                                             </div>
                                             <p>
@@ -949,7 +743,7 @@
                                                 </div>
                                                 <svg class="icon--cc" style="width: 110px; height: 40px"
                                                     aria-label="Saya Logo">
-                                                    <use href="{{ asset('assets/frontend/icons.svg') }}#saya-logo"></use>
+                                                    <use href="{{ local_asset('assets/frontend/icons.svg') }}#saya-logo"></use>
                                                 </svg>
                                             </div>
                                         </div>
@@ -962,12 +756,12 @@
                                 <div class="ucc-control-group ucc-group-1">
                                     <span class="ucc-nav-btn ucc-is-disabled">
                                         <svg class="icon--cc">
-                                            <use href="{{ asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded"></use>
+                                            <use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded"></use>
                                         </svg>
                                     </span>
                                     <label for="ucc-t-slide-2" class="ucc-nav-btn">
                                         <svg class="icon--cc">
-                                            <use href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use>
+                                            <use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use>
                                         </svg>
                                     </label>
                                 </div>
@@ -975,12 +769,12 @@
                                 <div class="ucc-control-group ucc-group-2">
                                     <label for="ucc-t-slide-1" class="ucc-nav-btn">
                                         <svg class="icon--cc">
-                                            <use href="{{ asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded"></use>
+                                            <use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded"></use>
                                         </svg>
                                     </label>
                                     <label for="ucc-t-slide-3" class="ucc-nav-btn">
                                         <svg class="icon--cc">
-                                            <use href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use>
+                                            <use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use>
                                         </svg>
                                     </label>
                                 </div>
@@ -988,12 +782,12 @@
                                 <div class="ucc-control-group ucc-group-3">
                                     <label for="ucc-t-slide-2" class="ucc-nav-btn">
                                         <svg class="icon--cc">
-                                            <use href="{{ asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded"></use>
+                                            <use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded"></use>
                                         </svg>
                                     </label>
                                     <label for="ucc-t-slide-4" class="ucc-nav-btn">
                                         <svg class="icon--cc">
-                                            <use href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use>
+                                            <use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use>
                                         </svg>
                                     </label>
                                 </div>
@@ -1001,12 +795,12 @@
                                 <div class="ucc-control-group ucc-group-4">
                                     <label for="ucc-t-slide-3" class="ucc-nav-btn">
                                         <svg class="icon--cc">
-                                            <use href="{{ asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded"></use>
+                                            <use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-left-01-stroke-rounded"></use>
                                         </svg>
                                     </label>
                                     <span class="ucc-nav-btn ucc-is-disabled">
                                         <svg class="icon--cc">
-                                            <use href="{{ asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use>
+                                            <use href="{{ local_asset('assets/frontend/icons.svg') }}#arrow-right-01-stroke-rounded"></use>
                                         </svg>
                                     </span>
                                 </div>
@@ -1185,8 +979,7 @@
                     <div class="col-lg-7 d-flex align-items-center">
                         <div class="faq-container">
                             <details name="faq">
-                                <summary><span class="faq-number">01</span> How can iSearchSolution help my business grow?
-                                    <span class="icon">+</span></summary>
+                                <summary><span class="faq-number">01</span> <h3 class="faq-question">How can iSearchSolution help my business grow?</h3> <span class="icon">+</span></summary>
                                 <div class="content">
                                     <p>
                                         iSearchSolution helps businesses grow by improving their online visibility, search
@@ -1198,8 +991,7 @@
                                 </div>
                             </details>
                             <details name="faq">
-                                <summary><span class="faq-number">02</span> What makes iSearchSolution different from other
-                                    SEO agencies? <span class="icon">+</span></summary>
+                                <summary><span class="faq-number">02</span> <h3 class="faq-question">What makes iSearchSolution different from other SEO agencies?</h3> <span class="icon">+</span></summary>
                                 <div class="content">
                                     <p>
                                         Unlike traditional SEO agencies, we focus on AI-first SEO and search authority
@@ -1211,8 +1003,7 @@
                                 </div>
                             </details>
                             <details name="faq">
-                                <summary><span class="faq-number">03</span> How does SEO help a business succeed online?
-                                    <span class="icon">+</span></summary>
+                                <summary><span class="faq-number">03</span> <h3 class="faq-question">How does SEO help a business succeed online?</h3> <span class="icon">+</span></summary>
                                 <div class="content">
                                     <p>
                                         SEO helps businesses establish a strong online presence by making their website more
@@ -1224,8 +1015,7 @@
                                 </div>
                             </details>
                             <details name="faq">
-                                <summary><span class="faq-number">04</span> Do old or already popular websites still need
-                                    SEO experts? <span class="icon">+</span></summary>
+                                <summary><span class="faq-number">04</span> <h3 class="faq-question">Do old or already popular websites still need SEO experts?</h3> <span class="icon">+</span></summary>
                                 <div class="content">
                                     <p>
                                         Yes. Even established or popular websites need continuous SEO management. Search
@@ -1237,8 +1027,7 @@
                                 </div>
                             </details>
                             <details name="faq">
-                                <summary><span class="faq-number">05</span> How long does it take to see results from SEO?
-                                    <span class="icon">+</span></summary>
+                                <summary><span class="faq-number">05</span> <h3 class="faq-question">How long does it take to see results from SEO?</h3> <span class="icon">+</span></summary>
                                 <div class="content">
                                     <p>
                                         SEO is a long-term growth strategy. While some technical improvements can yield
@@ -1254,8 +1043,7 @@
                             <div class="more-item">
                                 <!-- 06 -->
                                 <details name="faq">
-                                    <summary><span class="faq-number">06</span> What SEO services does iSearchSolution
-                                        provide? <span class="icon">+</span></summary>
+                                    <summary><span class="faq-number">06</span> <h3 class="faq-question">What SEO services does iSearchSolution provide?</h3> <span class="icon">+</span></summary>
                                     <div class="content">
                                         <p>We offer a comprehensive range of SEO services, including:</p>
                                         <ul>
@@ -1272,8 +1060,7 @@
 
                                 <!-- 07 -->
                                 <details name="faq">
-                                    <summary><span class="faq-number">07</span> How do you measure SEO success? <span
-                                            class="icon">+</span></summary>
+                                    <summary><span class="faq-number">07</span> <h3 class="faq-question">How do you measure SEO success?</h3> <span class="icon">+</span></summary>
                                     <div class="content">
                                         <p>We do not rely solely on vanity metrics like rankings. We measure success
                                             through:</p>
@@ -1288,8 +1075,7 @@
 
                                 <!-- 08 -->
                                 <details name="faq">
-                                    <summary><span class="faq-number">08</span> Do you provide services beyond SEO? <span
-                                            class="icon">+</span></summary>
+                                    <summary><span class="faq-number">08</span> <h3 class="faq-question">Do you provide services beyond SEO?</h3> <span class="icon">+</span></summary>
                                     <div class="content">
                                         <p>These services support and enhance overall digital growth:</p>
                                         <ul>
@@ -1305,8 +1091,7 @@
 
                                 <!-- 09 -->
                                 <details name="faq">
-                                    <summary><span class="faq-number">09</span> Is SEO suitable for small businesses and
-                                        startups? <span class="icon">+</span></summary>
+                                    <summary><span class="faq-number">09</span> <h3 class="faq-question">Is SEO suitable for small businesses and startups?</h3> <span class="icon">+</span></summary>
                                     <div class="content">
                                         <p>
                                             Absolutely. SEO is especially valuable for startups and small businesses because
@@ -1319,8 +1104,7 @@
 
                                 <!-- 10 -->
                                 <details name="faq">
-                                    <summary><span class="faq-number">10</span> How does SEO improve ROI compared to paid
-                                        advertising? <span class="icon">+</span></summary>
+                                    <summary><span class="faq-number">10</span> <h3 class="faq-question">How does SEO improve ROI compared to paid advertising?</h3> <span class="icon">+</span></summary>
                                     <div class="content">
                                         <p>
                                             SEO delivers sustained traffic and leads without paying for every click. While
@@ -1334,8 +1118,7 @@
 
                                 <!-- 11 -->
                                 <details name="faq">
-                                    <summary><span class="faq-number">11</span> Will SEO help my website convert more
-                                        visitors into customers? <span class="icon">+</span></summary>
+                                    <summary><span class="faq-number">11</span> <h3 class="faq-question">Will SEO help my website convert more visitors into customers?</h3> <span class="icon">+</span></summary>
                                     <div class="content">
                                         <p>
                                             Yes. Effective SEO goes beyond traffic. We optimise site structure, content
@@ -1348,8 +1131,7 @@
 
                                 <!-- 12 -->
                                 <details name="faq">
-                                    <summary><span class="faq-number">12</span> How do I get started with iSearchSolution?
-                                        <span class="icon">+</span></summary>
+                                    <summary><span class="faq-number">12</span> <h3 class="faq-question">How do I get started with iSearchSolution?</h3> <span class="icon">+</span></summary>
                                     <div class="content">
                                         <p>
                                             Getting started is simple. You can book a <strong>free consultation on SEO or AI
