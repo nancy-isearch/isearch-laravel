@@ -84,30 +84,33 @@
 @push('styles')
 <style>
     .section-cat-chip {
-        border: 1px solid #cbd5e1;
-        background: #fff;
-        color: #334155;
-        border-radius: 20px;
-        padding: 4px 12px;
-        font-size: 13px;
-        font-weight: 500;
+        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        color: #1E293B;
+        border-radius: 999px;
+        padding: 5px 13px;
+        font-size: 12.5px;
+        font-weight: 600;
+        transition: all 0.18s ease;
     }
     .section-cat-chip:hover {
-        border-color: #074fae;
-        color: #074fae;
+        border-color: #60A5FA;
+        color: #2563EB;
+        background: #E6F0FF;
     }
     .section-cat-chip.active {
-        background: #074fae;
-        border-color: #074fae;
-        color: #fff;
+        background: #60A5FA;
+        border-color: #60A5FA;
+        color: #FFFFFF;
+        box-shadow: 0 3px 10px rgba(96, 165, 250, 0.25);
     }
     .section-cat-chip .chip-count {
-        opacity: 0.7;
-        font-size: 12px;
+        opacity: 0.75;
+        font-size: 11.5px;
     }
     .section-cat-chip .chip-selected {
-        background: #16a34a;
-        color: #fff;
+        background: #f97316;
+        color: #ffffff;
         font-size: 10px;
         margin-left: 4px;
     }

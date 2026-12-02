@@ -4,82 +4,105 @@
     order, which becomes their sort_order.
 --}}
 @if($errors->any())
-    <div class="alert alert-danger">
+    <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
         <ul class="mb-0">
             @foreach($errors->all() as $error)
                 <li>{{ $error }}</li>
             @endforeach
         </ul>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 @endif
 
-<div class="card-style mb-30">
-    <h4 class="mb-25">Section Details</h4>
-    <div class="row">
-        <div class="col-md-6 mb-3">
-            <label>Name <span class="text-danger">*</span></label>
-            <input type="text" name="name" id="sectionName" class="form-control" required value="{{ old('name', $sectionTemplate->name) }}">
-        </div>
-        <div class="col-md-6 mb-3">
-            <label>Slug {{ $sectionTemplate->exists ? '' : '(Optional)' }}</label>
-            <input type="text" name="slug" id="sectionSlug" class="form-control" value="{{ old('slug', $sectionTemplate->slug) }}" placeholder="auto from name">
-            <small class="text-muted">Frontend view: <code>frontend/pages/sections/<span id="slugPreview">{{ old('slug', $sectionTemplate->slug) ?: '...' }}</span>.blade.php</code></small>
-        </div>
-        <div class="col-12 mb-1">
-            @php
-                $selectedCategories = old('categories', $sectionTemplate->exists ? $sectionTemplate->categoryNames() : []);
-                $catBadges = \App\Models\SectionCategory::badgeClasses();
-            @endphp
-            <label class="d-block mb-2">Categories <small class="text-muted">(pick one or more; none = auto-detect from name)</small></label>
-            <div class="d-flex flex-wrap gap-2 section-category-picks">
-                @foreach($categories as $key => $catName)
-                    <input type="checkbox" class="btn-check" name="categories[]" value="{{ $key }}"
-                           id="cat-{{ \Illuminate\Support\Str::slug($key) }}" autocomplete="off"
-                           @checked(in_array($key, $selectedCategories, true))>
-                    <label class="btn btn-sm btn-outline-secondary rounded-pill" for="cat-{{ \Illuminate\Support\Str::slug($key) }}">
-                        <span class="badge {{ $catBadges[$key] ?? 'bg-secondary text-white' }} me-1">&nbsp;</span>{{ $catName }}
-                    </label>
-                @endforeach
+<div class="af-card">
+    <div class="af-card__head">
+        <h4 class="af-card__title">Section Details</h4>
+    </div>
+    <div class="af-card__body">
+        <div class="row">
+            <div class="col-md-6 af-field">
+                <label for="sectionName">Name <span class="text-danger">*</span></label>
+                <input type="text"
+                       name="name"
+                       id="sectionName"
+                       class="form-control @error('name') is-invalid @enderror"
+                       data-af-label="Name"
+                       required
+                       placeholder="e.g. Hero - Modern Banner"
+                       value="{{ old('name', $sectionTemplate->name) }}">
+                @error('name')
+                    <div class="af-error">{{ $message }}</div>
+                @enderror
             </div>
-            <small class="text-muted d-block mt-2">The section is listed under every picked category in the page builder.</small>
-
-            {{-- Main category: the badge and the dropdown group in the page builder. Options follow the ticked categories (JS below). --}}
-            <div class="d-flex align-items-center gap-2 mt-3">
-                <label for="primaryCategory" class="mb-0 text-nowrap">Main Category</label>
-                <select name="primary_category" id="primaryCategory" class="form-select form-select-sm w-auto"
-                        data-selected="{{ old('primary_category', $sectionTemplate->exists ? $sectionTemplate->category : '') }}">
-                    <option value="">Auto</option>
+            <div class="col-md-6 af-field">
+                <label for="sectionSlug">Slug {{ $sectionTemplate->exists ? '' : '(Optional)' }}</label>
+                <input type="text"
+                       name="slug"
+                       id="sectionSlug"
+                       class="form-control @error('slug') is-invalid @enderror"
+                       data-af-label="Slug"
+                       value="{{ old('slug', $sectionTemplate->slug) }}"
+                       placeholder="auto from name">
+                <small class="text-muted d-block mt-1">Frontend view: <code>frontend/pages/sections/<span id="slugPreview">{{ old('slug', $sectionTemplate->slug) ?: '...' }}</span>.blade.php</code></small>
+                @error('slug')
+                    <div class="af-error">{{ $message }}</div>
+                @enderror
+            </div>
+            <div class="col-12 af-field">
+                @php
+                    $selectedCategories = old('categories', $sectionTemplate->exists ? $sectionTemplate->categoryNames() : []);
+                    $catBadges = \App\Models\SectionCategory::badgeClasses();
+                @endphp
+                <label class="d-block mb-2">Categories <small class="text-muted fw-normal">(pick one or more; none = auto-detect from name)</small></label>
+                <div class="d-flex flex-wrap gap-2 section-category-picks">
                     @foreach($categories as $key => $catName)
-                        @if(in_array($key, $selectedCategories, true))
-                            <option value="{{ $key }}" @selected(old('primary_category', $sectionTemplate->exists ? $sectionTemplate->category : '') === $key)>{{ $catName }}</option>
-                        @endif
+                        <input type="checkbox" class="btn-check" name="categories[]" value="{{ $key }}"
+                               id="cat-{{ \Illuminate\Support\Str::slug($key) }}" autocomplete="off"
+                               @checked(in_array($key, $selectedCategories, true))>
+                        <label class="btn btn-sm btn-outline-secondary rounded-pill" for="cat-{{ \Illuminate\Support\Str::slug($key) }}">
+                            <span class="badge {{ $catBadges[$key] ?? 'bg-secondary text-white' }} me-1">&nbsp;</span>{{ $catName }}
+                        </label>
                     @endforeach
-                </select>
-                <small class="text-muted">Shown as the section's badge. Auto = the first ticked category other than Common.</small>
+                </div>
+                <small class="text-muted d-block mt-2">The section is listed under every picked category in the page builder.</small>
+
+                {{-- Main category: the badge and the dropdown group in the page builder. Options follow the ticked categories (JS below). --}}
+                <div class="d-flex align-items-center gap-2 mt-3">
+                    <label for="primaryCategory" class="mb-0 text-nowrap">Main Category</label>
+                    <select name="primary_category" id="primaryCategory" class="form-select form-select-sm w-auto"
+                            data-selected="{{ old('primary_category', $sectionTemplate->exists ? $sectionTemplate->category : '') }}">
+                        <option value="">Auto</option>
+                        @foreach($categories as $key => $catName)
+                            @if(in_array($key, $selectedCategories, true))
+                                <option value="{{ $key }}" @selected(old('primary_category', $sectionTemplate->exists ? $sectionTemplate->category : '') === $key)>{{ $catName }}</option>
+                            @endif
+                        @endforeach
+                    </select>
+                    <small class="text-muted">Shown as the section's badge. Auto = the first ticked category other than Common.</small>
+                </div>
             </div>
         </div>
-    </div>
-</div>
 
-<div class="card-style mb-30">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <div>
-            <h4 class="mb-1">Fields</h4>
-            <small class="text-muted">These inputs appear for this section on the page builder. The key is how the section's Blade view reads the value, e.g. <code>$content['title']</code>.</small>
+        <div class="af-divider-head d-flex justify-content-between align-items-center">
+            <span>Fields</span>
+            <button type="button" class="at-btn at-btn--blue ms-auto" id="addFieldBtn">+ Add Field</button>
         </div>
-        <button type="button" class="btn btn-outline-primary" id="addFieldBtn">+ Add Field</button>
-    </div>
-    @if($sectionTemplate->exists)
-        <div class="alert alert-warning py-2 small mb-3">
-            Changing or removing a field key hides the content already saved under that key on existing pages.
-        </div>
-    @endif
-    <div id="fieldsContainer"></div>
-    <p class="text-muted mb-0 {{ count(old('fields', $fields)) ? 'd-none' : '' }}" id="noFieldsMsg">No fields yet. Click "+ Add Field".</p>
-</div>
+        <p class="text-muted small mb-3">These inputs appear for this section on the page builder. The key is how the section's Blade view reads the value, e.g. <code>$content['title']</code>.</p>
 
-<div class="mb-30">
-    <button type="submit" class="btn btn-primary btn-lg w-100">{{ $sectionTemplate->exists ? 'Update Section' : 'Save Section' }}</button>
+        @if($sectionTemplate->exists)
+            <div class="alert alert-warning py-2 small mb-3">
+                Changing or removing a field key hides the content already saved under that key on existing pages.
+            </div>
+        @endif
+
+        <div id="fieldsContainer"></div>
+        <p class="text-muted mb-0 {{ count(old('fields', $fields)) ? 'd-none' : '' }}" id="noFieldsMsg">No fields yet. Click "+ Add Field".</p>
+
+        <div class="af-actions-inline">
+            <button type="submit" class="at-btn at-btn--primary">{{ $sectionTemplate->exists ? 'Update' : 'Submit' }}</button>
+            <a href="{{ route('section-templates.index') }}" class="at-btn at-btn--outline">Back</a>
+        </div>
+    </div>
 </div>
 
 @push('scripts')
@@ -101,9 +124,17 @@
             select.add(option);
         });
         select.dataset.selected = picked.some((box) => box.value === current) ? current : '';
+        if (window.jQuery && jQuery.fn.select2) {
+            jQuery(select).trigger('change.select2');
+        }
     }
 
-    select.addEventListener('change', () => { select.dataset.selected = select.value; });
+    if (window.jQuery && jQuery.fn.select2) {
+        jQuery(select).select2({ width: '220px', minimumResultsForSearch: 0 });
+        jQuery(select).on('change', () => { select.dataset.selected = select.value; });
+    } else {
+        select.addEventListener('change', () => { select.dataset.selected = select.value; });
+    }
     boxes.forEach((box) => box.addEventListener('change', refresh));
 })();
 
@@ -270,6 +301,24 @@
     slugInput.addEventListener('input', updateSlugPreview);
 
     initialFields.forEach(field => addField(field));
+    if (window.jQuery && jQuery.fn.select2) {
+        function initFieldSelect2(scope) {
+            jQuery(scope || '#fieldsContainer').find('select').each(function () {
+                var $s = jQuery(this);
+                if (!$s.hasClass('select2-hidden-accessible')) {
+                    $s.select2({ width: '100%', minimumResultsForSearch: 0 });
+                    $s.on('select2:select', function () {
+                        this.dispatchEvent(new Event('change', { bubbles: true }));
+                    });
+                }
+            });
+        }
+        initFieldSelect2('#fieldsContainer');
+        var fc = document.getElementById('fieldsContainer');
+        if (fc && typeof MutationObserver !== 'undefined') {
+            new MutationObserver(function () { initFieldSelect2(fc); }).observe(fc, { childList: true, subtree: true });
+        }
+    }
 })();
 </script>
 @endpush

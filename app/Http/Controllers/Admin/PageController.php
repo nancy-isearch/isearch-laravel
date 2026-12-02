@@ -6,15 +6,27 @@ use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Models\PageSection;
 use App\Models\SectionTemplate;
+use App\Support\AdminFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 
 class PageController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $pages = Page::latest()->paginate(20);
+        $query = Page::query()
+            ->when($request->filled('search'), function ($q) use ($request) {
+                $term = '%' . $request->search . '%';
+                $q->where(fn ($sub) => $sub->where('name', 'like', $term)->orWhere('slug', 'like', $term));
+            })
+            ->when($request->filled('status'), function ($q) use ($request) {
+                $q->where('is_active', $request->status === 'active' ? 1 : 0);
+            });
+
+        AdminFilter::applyDateRange($query, $request);
+
+        $pages = $query->latest()->paginate(AdminFilter::perPage($request, 10))->withQueryString();
         return view('admin.pages.index', compact('pages'));
     }
 

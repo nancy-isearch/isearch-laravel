@@ -1,41 +1,57 @@
 <style>
-  /* ==========================================================================
-     Tab System Section (Healthcare / Industries Details Tabs)
-     ========================================================================== */
-  .tab-system-wrapper {
-    border-block: 1px solid var(--border-light);
-    overflow: visible;
-  }
+  
+/* ==========================================================================
+   Tab System Section
+   ========================================================================== */
 
-  .tab-system {
+.tab-system-wrapper {
+    border-block: 1px solid var(--border-light);
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.tab-system {
     display: grid;
-    grid-template-columns: 32% 1fr;
+    grid-template-columns: 32% minmax(0, 1fr);
     gap: 40px;
     align-items: start;
-  }
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
 
-  .tab-aside {
+.tab-aside {
     position: -webkit-sticky;
     position: sticky;
     top: 110px;
     z-index: 10;
     display: flex;
     flex-direction: column;
+    min-width: 0;
     background: var(--bg-secondary);
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-light);
-  }
+}
 
-  .tab-wrapper {
+.tab-wrapper {
     display: flex;
     flex-direction: column;
     gap: 12px;
     padding: 16px 16px 8px;
-  }
+    min-width: 0;
+}
 
-  .tab-system__label {
+.tab-system__input {
+    display: none;
+}
+
+.tab-system__label {
     display: block;
     width: 100%;
+    box-sizing: border-box;
     padding: 14px 18px;
     background: var(--color-white);
     border-radius: var(--radius-md);
@@ -49,126 +65,190 @@
     transition: var(--transition-smooth);
     user-select: none;
     margin: 0;
-  }
+}
 
-  .tab-system__label:hover,
-  .tab-system__input:hover + .tab-system__label {
+.tab-system__label:hover,
+.tab-system__input:hover + .tab-system__label {
     background: var(--color-primary);
     color: var(--color-white);
     border-color: var(--color-primary);
-  }
+}
 
-  .tab-system__input:checked + .tab-system__label {
+.tab-system__input:checked + .tab-system__label {
     background: var(--color-primary);
     color: var(--color-white);
     border-color: transparent;
     font-weight: 600;
-  }
+}
 
-  .tab-aside-footer {
+.tab-aside-footer {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     padding: 10px 20px 24px;
-  }
+}
 
-  .tab-aside-footer img {
+.tab-aside-footer img {
     max-width: 120px;
     height: auto;
     display: block;
     margin-bottom: 14px;
-  }
+}
 
-  .tab-aside-footer .btn {
+.tab-aside-footer .btn {
     margin-top: 4px;
-  }
+}
 
-  .tab-aside-footer p {
+.tab-aside-footer p {
     font-size: 13px;
     line-height: 1.5;
     margin-bottom: 0;
-  }
+}
 
-  .tab-system__content-wrapper {
+.tab-system__content-wrapper {
     position: relative;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
     min-height: 480px;
-  }
+    box-sizing: border-box;
+}
 
-  .tab-system__panel {
+.tab-system__panel {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
     opacity: 0;
     visibility: hidden;
     transform: translateY(15px);
     pointer-events: none;
     z-index: 1;
     transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
-  }
+}
 
-  /* CSS Radio Tab Switching Support */
-  .tab-system__panel.active {
+.tab-system__panel.active {
     position: relative;
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
     pointer-events: auto;
     z-index: 2;
-  }
+}
 
-  .tab-content-article h2 {
+.tab-content-article {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+}
+
+.tab-content-article h2 {
     font-size: clamp(1.6rem, 2.4vw, 2.15rem);
     line-height: 1.3;
     color: var(--text-dark);
     margin-bottom: 20px;
-  }
+}
 
-  .tab-content-article h3.tab-ss-title {
+.tab-content-article h3 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.tab-content-article h3.tab-ss-title {
     font-size: 1.15rem;
     color: var(--text-dark);
     margin-bottom: 12px;
-  }
+}
 
-  .tab-content-article p {
+.tab-content-article p {
     font-size: 1rem;
     line-height: 1.75;
     color: var(--text-body);
     margin-bottom: 16px;
-  }
+}
 
-  .tab-content-article ul {
+.tab-content-article ul,
+.tab-content-article ol {
     padding-left: 1.25rem;
     margin-block: 10px 20px;
-  }
+}
 
-  .tab-content-article ul li {
+.tab-content-article ul li,
+.tab-content-article ol li {
     font-size: 0.95rem;
     line-height: 1.7;
-  }
+    margin-bottom: 6px;
+}
 
-  @media (max-width: 991px) {
+.tab-content-article table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.tab-content-article table th,
+.tab-content-article table td {
+    padding: 10px;
+    border: 1px solid var(--border-light);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+}
+
+/* Tablet and mobile */
+@media (max-width: 991px) {
     .tab-system {
-      grid-template-columns: 1fr;
-      gap: 24px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        min-width: 0;
+        max-width: 100%;
     }
 
     .tab-aside {
-      position: static;
-      top: auto;
-      margin-bottom: 24px;
+        position: static;
+        top: auto;
+        margin-bottom: 24px;
     }
 
     .tab-aside-footer img {
-      display: none;
+        display: none;
     }
 
     .tab-system__content-wrapper {
-      min-height: auto;
+        min-height: auto;
     }
-  }
+
+    .tab-system__panel {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 575px) {
+    .tab-wrapper {
+        padding: 12px 12px 8px;
+    }
+
+    .tab-system__label {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .tab-content-article table {
+        display: block;
+        overflow-x: auto;
+    }
+}
 </style>
 
 <!-- seo-tab-section -->

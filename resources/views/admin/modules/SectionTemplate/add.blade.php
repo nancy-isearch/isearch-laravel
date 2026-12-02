@@ -1,24 +1,19 @@
 @extends('admin.layouts.app')
 
+@section('page-title', 'Add Section')
+
 @section('content')
-<section class="section">
+<section class="section af-section">
     <div class="container-fluid">
-        <div class="title-wrapper pt-30">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <div class="title">
-                        <h2>Add Section</h2>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="breadcrumb-wrapper">
-                        <a href="{{ route('section-templates.index') }}" class="btn btn-primary">Back</a>
-                    </div>
-                </div>
+        <div class="af-header">
+            <div>
+                <h2 class="af-header__title">Add Section</h2>
+                <p class="af-header__sub">Create a reusable CMS section template and its fields</p>
             </div>
+            <a href="{{ route('section-templates.index') }}" class="at-btn at-btn--outline">Back</a>
         </div>
 
-        <form action="{{ route('section-templates.store') }}" method="POST">
+        <form action="{{ route('section-templates.store') }}" method="POST" data-af-validate>
             @csrf
             @include('admin.modules.SectionTemplate._form')
         </form>

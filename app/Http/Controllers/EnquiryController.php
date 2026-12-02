@@ -9,6 +9,7 @@ use App\Http\Requests\EnquiryRequest;
 use App\Services\EnquiryService;
 use App\Models\Enquiry;
 use App\Models\Page;
+use App\Support\AdminFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -61,7 +62,10 @@ class EnquiryController extends Controller
         if ($request->ajax()) {
             $data = Enquiry::select('*')
                 ->when($request->filled('form'), fn ($q) => $q->where('source_form', $request->input('form')))
-                ->orderBy('id', 'desc');
+                ->when($request->filled('status'), fn ($q) => $q->where('status', $request->input('status')));
+
+            AdminFilter::applyDateRange($data, $request);
+            $data->orderBy('id', 'desc');
 
             // Counts for the stat cards (all enquiries, not just the visible page)
             $stats = Enquiry::selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
@@ -107,14 +111,16 @@ class EnquiryController extends Controller
                     'completed' => (int) ($stats['completed'] ?? 0),
                 ])
                 ->addColumn('actions', function($row){
-                    $viewBtn = '<button data-id="'.$row->id.'" class="enq-btn enq-btn--ghost viewBtn btn-sm me-2"><i class="lni lni-eye"></i> View</button>';
-                    
-                    $statusSelect = '<select class="form-select form-select-sm statusChange d-inline-block w-auto" data-id="'.$row->id.'">
+                    $viewBtn = '<button type="button" data-id="'.$row->id.'" class="at-icon-btn at-icon-btn--view viewBtn" title="View Enquiry">
+                        <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>';
+
+                    $statusSelect = '<select class="form-select form-select-sm statusChange" data-id="'.$row->id.'">
                         <option value="pending" '.($row->status == 'pending' ? 'selected' : '').'>Pending</option>
                         <option value="in-progress" '.($row->status == 'in-progress' ? 'selected' : '').'>In Progress</option>
                         <option value="completed" '.($row->status == 'completed' ? 'selected' : '').'>Completed</option>
                     </select>';
-                    return '<div class="d-flex gap-2">'.$viewBtn . $statusSelect.'</div>';
+                    return '<div class="at-actions">'.$viewBtn . $statusSelect.'</div>';
                 })
                 ->editColumn('created_at', function($row){
                     return $row->created_at->format('Y-m-d H:i');

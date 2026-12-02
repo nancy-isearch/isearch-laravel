@@ -1,64 +1,133 @@
 @extends('admin.layouts.app')
 
+@section('page-title', 'Header & Footer')
+
 @push('styles')
 <style>
-    .sl-field { margin-bottom: 14px; }
-    .sl-field > label { font-weight: 600; font-size: 14px; margin-bottom: 4px; display: block; }
-    .sl-help { font-size: 12px; color: #6b7280; margin-top: 3px; }
-    .sl-items { display: flex; flex-direction: column; gap: 8px; }
-    .sl-item { border: 1px solid #dfe3ea; border-radius: 8px; background: #fff; }
-    .sl-item .sl-item { background: #f8fafc; }
-    .sl-item-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: pointer; user-select: none; }
-    .sl-item-head .sl-item-title { flex: 1; font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sl-item-head .sl-caret { transition: transform .15s; color: #6b7280; }
-    .sl-item.is-open > .sl-item-head .sl-caret { transform: rotate(90deg); }
-    .sl-item-body { padding: 10px 12px 2px; border-top: 1px solid #eef1f5; display: none; }
+    .af-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 5px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        margin-bottom: 16px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .af-tabs__link {
+        padding: 8px 16px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #475569;
+        text-decoration: none !important;
+        transition: all 0.16s ease;
+    }
+    .af-tabs__link:hover {
+        background: #F8FAFC;
+        color: #1E293B;
+    }
+    .af-tabs__link.active {
+        background: #E6F0FF;
+        color: #2563EB;
+        font-weight: 700;
+    }
+
+    .sl-field { margin-bottom: 16px; }
+    .sl-field > label { font-weight: 700; font-size: 12.5px; color: #1E293B; margin-bottom: 6px; display: block; }
+    .sl-field .form-control,
+    .sl-field .form-select {
+        border-radius: 9px;
+        border: 1px solid #E2E8F0;
+        font-size: 13.5px;
+        padding: 9px 12px;
+        color: #1E293B;
+    }
+    .sl-field .form-control:focus,
+    .sl-field .form-select:focus {
+        border-color: #60A5FA;
+        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.16);
+        outline: none;
+    }
+    .sl-help { font-size: 11.5px; color: #64748B; margin-top: 4px; }
+    .sl-items { display: flex; flex-direction: column; gap: 10px; }
+    .sl-item { border: 1px solid #E2E8F0; border-radius: 11px; background: #FFFFFF; overflow: hidden; }
+    .sl-item .sl-item { background: #F8FAFC; }
+    .sl-item-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; user-select: none; background: #F8FAFC; }
+    .sl-item-head .sl-item-title { flex: 1; font-weight: 700; font-size: 13.5px; color: #1E293B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sl-item-head .sl-caret { transition: transform .15s; color: #64748B; font-size: 11px; }
+    .sl-item.is-open > .sl-item-head { border-bottom: 1px solid #E2E8F0; }
+    .sl-item.is-open > .sl-item-head .sl-caret { transform: rotate(90deg); color: #2563EB; }
+    .sl-item-body { padding: 14px 16px 4px; background: #FFFFFF; display: none; }
     .sl-item.is-open > .sl-item-body { display: block; }
-    .sl-icon-preview { width: 22px; height: 22px; color: #074fae; flex-shrink: 0; }
-    .sl-image-preview { max-height: 48px; max-width: 240px; background: #f1f5f9; padding: 4px; border-radius: 4px; }
-    .sl-count { font-size: 12px; color: #6b7280; font-weight: 400; }
+    .sl-icon-box {
+        width: 39px; height: 39px; border-radius: 9px;
+        border: 1px solid #E2E8F0; background: #F8FAFC;
+        display: inline-flex; align-items: center; justify-content: center;
+        flex-shrink: 0; color: #2563EB;
+    }
+    .sl-icon-preview { width: 20px; height: 20px; color: #2563EB; flex-shrink: 0; }
+    .sl-image-preview { max-height: 52px; max-width: 240px; background: #F8FAFC; padding: 6px; border: 1px solid #E2E8F0; border-radius: 8px; }
+    .sl-count { font-size: 12px; color: #64748B; font-weight: 600; }
+
+    /* Match common 36x36 moving & cross pills */
+    .sl-item-head .btn-group { display: inline-flex; align-items: center; gap: 6px; }
+    .sl-item-head .btn-group > .btn {
+        width: 34px; height: 34px; padding: 0; border-radius: 9px !important;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 13px; font-weight: 700; margin-left: 0 !important;
+    }
+    .sl-item-head .btn-outline-secondary { background: #FFFFFF; border-color: #E2E8F0; color: #475569; }
+    .sl-item-head .btn-outline-secondary:hover { background: #E6F0FF; color: #2563EB; border-color: #60A5FA; }
+    .sl-item-head .btn-outline-danger { background: #FEE2E2; border-color: rgba(220, 38, 38, 0.22); color: #DC2626; }
+    .sl-item-head .btn-outline-danger:hover { background: #DC2626; color: #FFFFFF; }
+    .sl-add-btn {
+        background: #E6F0FF !important; border: 1px solid rgba(59, 130, 246, 0.25) !important;
+        color: #2563EB !important; border-radius: 8px !important; font-weight: 600 !important;
+        font-size: 12.5px !important; padding: 6px 14px !important;
+    }
+    .sl-add-btn:hover { background: #60A5FA !important; border-color: #60A5FA !important; color: #FFFFFF !important; }
 </style>
 @endpush
 
 @section('content')
-<section class="section">
+<section class="section af-section">
     <div class="container-fluid">
-        <div class="title-wrapper pt-30">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <div class="title">
-                        <h2>Header &amp; Footer</h2>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="breadcrumb-wrapper">
-                        <a href="{{ url('/') }}" target="_blank" class="btn btn-outline-primary">View Site</a>
-                    </div>
-                </div>
+        <div class="af-header">
+            <div>
+                <h2 class="af-header__title">Header &amp; Footer</h2>
+                <p class="af-header__sub">Manage global brand logo, social links, navigation menu, and footer content</p>
             </div>
+            <a href="{{ url('/') }}" target="_blank" rel="noopener" class="at-btn at-btn--outline">View Site</a>
         </div>
 
-        <ul class="nav nav-tabs mb-3">
+        <div class="af-tabs" role="tablist">
             @foreach($groups as $key => $label)
-                <li class="nav-item">
-                    <a class="nav-link {{ $key === $group ? 'active' : '' }}" href="{{ route('site-layout.edit', $key) }}">{{ $label }}</a>
-                </li>
+                <a class="af-tabs__link {{ $key === $group ? 'active' : '' }}" href="{{ route('site-layout.edit', $key) }}">{{ $label }}</a>
             @endforeach
-        </ul>
+        </div>
 
         @if(session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
+            <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
         @endif
         @if(session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
+            <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
         @endif
         @if($errors->any())
-            <div class="alert alert-danger">
+            <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
                 <ul class="mb-0">
                     @foreach($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
                 </ul>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
 
@@ -67,20 +136,35 @@
             @method('PUT')
             <input type="hidden" name="data" id="siteLayoutData">
 
-            <div class="card-style mb-30">
-                <p class="text-muted small mb-3">The design stays the same; only this content changes. Click an item to expand it.</p>
-                <div id="siteLayoutEditor"></div>
-            </div>
+            <div class="af-card">
+                <div class="af-card__head">
+                    <h4 class="af-card__title">{{ $groups[$group] }} Settings</h4>
+                </div>
+                <div class="af-card__body">
+                    <p class="text-muted small mb-3">The design stays the same; only this content changes. Click an item to expand it.</p>
+                    <div id="siteLayoutEditor"></div>
 
-            <div class="d-flex gap-2 mb-30">
-                <button type="submit" class="btn btn-primary btn-lg flex-grow-1">Save {{ $groups[$group] }}</button>
+                    <div class="af-actions-inline justify-content-between flex-wrap">
+                        <div class="d-flex align-items-center gap-2">
+                            <button type="submit" class="at-btn at-btn--primary">Update {{ $groups[$group] }}</button>
+                        </div>
+                        <button type="button"
+                                class="at-btn"
+                                style="background:#FEE2E2; color:#DC2626; border:1px solid rgba(220,38,38,0.22);"
+                                onclick="document.getElementById('siteLayoutResetForm').requestSubmit ? document.getElementById('siteLayoutResetForm').requestSubmit() : document.getElementById('siteLayoutResetForm').submit();">
+                            Reset to Defaults
+                        </button>
+                    </div>
+                </div>
             </div>
         </form>
 
-        <form action="{{ route('site-layout.reset', $group) }}" method="POST" class="mb-30"
+        <form id="siteLayoutResetForm"
+              action="{{ route('site-layout.reset', $group) }}"
+              method="POST"
+              class="d-none"
               onsubmit="return confirm('Reset {{ $groups[$group] }} to the original content? Your changes will be lost.');">
             @csrf
-            <button type="submit" class="btn btn-outline-danger btn-sm">Reset {{ $groups[$group] }} to defaults</button>
         </form>
     </div>
 </section>
@@ -157,7 +241,8 @@
             const sync = () => use.setAttribute('href', input.value ? iconSprite + '#' + input.value : '');
             input.addEventListener('input', sync);
             sync();
-            wrap.appendChild(el('div', { class: 'd-flex align-items-center gap-2' }, [svg, input]));
+            const iconBox = el('div', { class: 'sl-icon-box', title: 'Icon preview' }, [svg]);
+            wrap.appendChild(el('div', { class: 'd-flex align-items-center gap-2' }, [iconBox, input]));
             wrap.appendChild(help(field) || el('div', { class: 'sl-help', text: 'Icon id from icons.svg' }));
             return wrap;
         } else {
@@ -204,7 +289,15 @@
         up.addEventListener('click', () => item.previousElementSibling && item.parentNode.insertBefore(item, item.previousElementSibling));
         down.addEventListener('click', () => item.nextElementSibling && item.parentNode.insertBefore(item.nextElementSibling, item));
         remove.addEventListener('click', () => {
-            if (confirm('Remove "' + title.textContent + '"?')) item.remove();
+            var labelText = title.textContent;
+            if (typeof alertify !== 'undefined') {
+                alertify.confirm('Confirm Remove', 'Remove "' + labelText + '"?',
+                    function () { item.remove(); },
+                    function () {}
+                ).set({ labels: { ok: 'Yes, Remove', cancel: 'Cancel' }, defaultFocus: 'cancel', movable: false, transition: 'zoom' });
+            } else if (confirm('Remove "' + labelText + '"?')) {
+                item.remove();
+            }
         });
 
         // Keep the title in sync with the field it is based on
@@ -229,7 +322,7 @@
         const items = el('div', { class: 'sl-items' });
         list.forEach((data, i) => items.appendChild(renderItem(field, data, i)));
 
-        const add = el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary mt-2', text: '+ Add ' + field.label.replace(/s$/, '') });
+        const add = el('button', { type: 'button', class: 'btn btn-sm sl-add-btn mt-2', text: '+ Add ' + field.label.replace(/s$/, '') });
         add.addEventListener('click', () => {
             const item = renderItem(field, {}, items.children.length);
             item.classList.add('is-open');
@@ -281,6 +374,24 @@
     form.addEventListener('submit', () => {
         document.getElementById('siteLayoutData').value = JSON.stringify(collect(root, schema, ''));
     });
+
+    if (window.jQuery && jQuery.fn.select2) {
+        function initLayoutSelect2(scope) {
+            jQuery(scope || editor).find('select.sl-input').each(function () {
+                var $s = jQuery(this);
+                if (!$s.hasClass('select2-hidden-accessible')) {
+                    $s.select2({ width: '100%', minimumResultsForSearch: 0 });
+                    $s.on('select2:select', function () {
+                        this.dispatchEvent(new Event('change', { bubbles: true }));
+                    });
+                }
+            });
+        }
+        initLayoutSelect2(editor);
+        if (typeof MutationObserver !== 'undefined') {
+            new MutationObserver(function () { initLayoutSelect2(editor); }).observe(editor, { childList: true, subtree: true });
+        }
+    }
 })();
 </script>
 @endpush

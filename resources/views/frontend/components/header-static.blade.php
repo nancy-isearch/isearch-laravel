@@ -181,7 +181,7 @@ label.navbar-toggler,label.btn-close,label.mobile-drop{cursor:pointer;user-selec
         </ul>
       </div>
       <div class="d-none d-lg-flex align-items-center">
-        <a href="/corporate/contact.html" class="primary-btn text-decoration-none">Contact Us</a>
+        <a href="/corporate/contact.html" class="primary-btn text-decoration-none">Get a Quote</a>
       </div>
     </div>
   </nav>

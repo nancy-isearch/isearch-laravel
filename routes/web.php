@@ -69,6 +69,10 @@ Route::middleware(['auth', \App\Http\Middleware\SyncUploadsToCdn::class])->prefi
     Route::get('enquiries/{id}', [EnquiryController::class, 'show'])->name('enquiries.show');
     Route::get('enquiries/{id}/resume', [EnquiryController::class, 'resume'])->name('enquiries.resume');
     Route::post('enquiry/{id}/status', [EnquiryController::class, 'updateStatus'])->name('enquiries.status');
+    
+    Route::any('{any}', function () {
+        return response()->view('admin.errors.404', [], 404);
+    })->where('any', '.*')->name('admin.fallback');
 });
 
 // Catch-all: page from the `pages` table if one matches, otherwise the

@@ -5,14 +5,21 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Template;
 use App\Models\SectionTemplate;
+use App\Support\AdminFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class TemplateController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $templates = Template::latest()->paginate(20);
+        $query = Template::query()
+            ->when($request->filled('search'), fn ($q) => $q->where('name', 'like', '%' . $request->search . '%'))
+            ->when($request->filled('status'), fn ($q) => $q->where('is_active', $request->status === 'active' ? 1 : 0));
+
+        AdminFilter::applyDateRange($query, $request);
+
+        $templates = $query->latest()->paginate(AdminFilter::perPage($request, 10))->withQueryString();
         return view('admin.templates.index', compact('templates'));
     }
 

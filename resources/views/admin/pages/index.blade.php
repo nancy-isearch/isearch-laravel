@@ -1,75 +1,99 @@
 @extends('admin.layouts.app')
 
 @section('content')
-<section class="section">
+<section class="section at-section">
     <div class="container-fluid">
-        <div class="title-wrapper pt-30">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <div class="title">
-                        <h2>Pages</h2>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="breadcrumb-wrapper">
-                        <a href="{{ route('pages.create') }}" class="btn btn-primary">+ Add New Page</a>
-                    </div>
-                </div>
+
+        @include('admin.components.table.header', [
+            'title' => 'Pages',
+            'count' => $pages->total(),
+            'addUrl' => route('pages.create'),
+            'addLabel' => 'Add Page',
+            'filterActive' => request()->hasAny(['search', 'status', 'date_range']),
+        ])
+
+        @include('admin.components.table.filter', [
+            'mode' => 'server',
+            'action' => route('pages.index'),
+            'searchPlaceholder' => 'Search by page name or slug...',
+            'selects' => [
+                [
+                    'name' => 'status',
+                    'label' => 'Status',
+                    'options' => ['active' => 'Active', 'inactive' => 'Inactive'],
+                ],
+            ],
+        ])
+
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
-        </div>
+        @endif
 
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="card-style mb-30">
-                    <div class="table-wrapper table-responsive">
-                        @if(session('success'))
-                            <div class="alert alert-success">{{ session('success') }}</div>
-                        @endif
-
-                        <table class="table" style="width:100%">
-                            <thead>
+        <div class="at-card">
+            <div class="at-card__body">
+                <div class="at-table-wrap">
+                    <table class="at-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 65px;">Sr. No.</th>
+                                <th>Page Name</th>
+                                <th>Slug</th>
+                                <th>Created Date</th>
+                                <th>Status</th>
+                                <th class="text-end" style="width: 140px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($pages as $index => $page)
                                 <tr>
-                                    <th><h6>#</h6></th>
-                                    <th><h6>Name</h6></th>
-                                    <th><h6>Slug</h6></th>
-                                    <th><h6>Status</h6></th>
-                                    <th><h6>Actions</h6></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($pages as $index => $page)
-                                    <tr>
-                                        <td>{{ $pages->firstItem() + $index }}</td>
-                                        <td><p>{{ $page->name }}</p></td>
-                                        <td>{{ $page->slug }}</td>
-                                        <td>
-                                            <span class="badge {{ $page->is_active ? 'bg-success' : 'bg-danger' }}">
-                                                {{ $page->is_active ? 'Active' : 'Inactive' }}
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <button type="button" class="btn btn-sm btn-secondary" onclick="copyPage({{ $page->id }}, '{{ addslashes($page->name) }}')">Copy</button>
-                                            <a href="{{ route('pages.edit', $page->id) }}" class="btn btn-sm btn-info text-white">Edit</a>
-                                            <form action="{{ route('pages.destroy', $page->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure?');">
+                                    <td>{{ $pages->firstItem() + $index }}</td>
+                                    <td class="fw-semibold">{{ $page->name }}</td>
+                                    <td><code>{{ $page->slug }}</code></td>
+                                    <td>{{ $page->created_at ? $page->created_at->format('d-M-Y') : '—' }}</td>
+                                    <td>
+                                        <span class="at-status {{ $page->is_active ? 'at-status--active' : 'at-status--inactive' }}">
+                                            {{ $page->is_active ? 'Active' : 'Inactive' }}
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="at-actions">
+                                            <button type="button"
+                                                    class="at-icon-btn at-icon-btn--copy"
+                                                    title="Copy Page"
+                                                    onclick="copyPage({{ $page->id }}, '{{ addslashes($page->name) }}')">
+                                                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                            </button>
+                                            <a href="{{ route('pages.edit', $page->id) }}"
+                                               class="at-icon-btn at-icon-btn--edit"
+                                               title="Edit Page">
+                                                <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                            </a>
+                                            <form action="{{ route('pages.destroy', $page->id) }}"
+                                                  method="POST"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('Are you sure you want to delete this page?');">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                                <button type="submit" class="at-icon-btn at-icon-btn--delete" title="Delete Page">
+                                                    <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                                </button>
                                             </form>
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="5" class="text-center">No pages found.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                        
-                        <div class="mt-3">
-                            {{ $pages->links() }}
-                        </div>
-                    </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="at-empty">No pages found.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
                 </div>
+
+                @include('admin.components.table.pagination', ['paginator' => $pages])
             </div>
         </div>
     </div>
@@ -106,27 +130,20 @@
 
     <script>
     function copyPage(pageId, pageName) {
-        // Set the form action URL
         let form = document.getElementById('copyPageForm');
         form.action = '{{ url("admin/pages") }}/' + pageId + '/copy';
-        
-        // Update Modal Title
         document.getElementById('originalPageName').textContent = pageName;
-        
-        // Pre-fill inputs
+
         let nameInput = document.getElementById('copyInputName');
         let slugInput = document.getElementById('copyInputSlug');
-        
         let newName = pageName + ' Copy';
         nameInput.value = newName;
         slugInput.value = newName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-        
-        // Open the Bootstrap Modal
+
         var myModal = new bootstrap.Modal(document.getElementById('copyPageModal'));
         myModal.show();
     }
 
-    // Auto-update slug when typing the name in the modal
     document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('copyInputName').addEventListener('input', function() {
             document.getElementById('copyInputSlug').value = this.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');

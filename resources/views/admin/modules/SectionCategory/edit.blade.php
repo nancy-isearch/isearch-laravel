@@ -1,24 +1,19 @@
 @extends('admin.layouts.app')
 
+@section('page-title', 'Edit Section Category')
+
 @section('content')
-<section class="section">
+<section class="section af-section">
     <div class="container-fluid">
-        <div class="title-wrapper pt-30">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <div class="title">
-                        <h2>Edit Section Category</h2>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="breadcrumb-wrapper">
-                        <a href="{{ route('section-categories.index') }}" class="btn btn-primary">Back</a>
-                    </div>
-                </div>
+        <div class="af-header">
+            <div>
+                <h2 class="af-header__title">Edit Section Category</h2>
+                <p class="af-header__sub">Update category name, badge colour, and display order</p>
             </div>
+            <a href="{{ route('section-categories.index') }}" class="at-btn at-btn--outline">Back</a>
         </div>
 
-        <form action="{{ route('section-categories.update', $category) }}" method="POST">
+        <form action="{{ route('section-categories.update', $category) }}" method="POST" data-af-validate>
             @csrf
             @method('PUT')
             @include('admin.modules.SectionCategory._form')

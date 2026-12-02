@@ -1,94 +1,102 @@
 @extends('admin.layouts.app')
 
 @section('content')
-<section class="section">
+<section class="section at-section">
     <div class="container-fluid">
-        <div class="title-wrapper pt-30">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <div class="title">
-                        <h2>Section Categories</h2>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="breadcrumb-wrapper d-flex gap-2 justify-content-end">
-                        <a href="{{ route('section-templates.index') }}" class="btn btn-outline-primary">Back to Sections</a>
-                        <a href="{{ route('section-categories.create') }}" class="btn btn-primary">+ Add New Category</a>
-                    </div>
-                </div>
+
+        @include('admin.components.table.header', [
+            'title' => 'Section Categories',
+            'count' => $categories->count(),
+            'addUrl' => route('section-categories.create'),
+            'addLabel' => 'Add Category',
+        ])
+
+        @include('admin.components.table.filter', [
+            'mode' => 'client',
+            'searchPlaceholder' => 'Search category name...',
+            'showDateRange' => false,
+        ])
+
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
-        </div>
+        @endif
+        @if(session('error'))
+            <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
 
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="card-style mb-30">
-                    @if(session('success'))
-                        <div class="alert alert-success">{{ session('success') }}</div>
-                    @endif
-                    @if(session('error'))
-                        <div class="alert alert-danger">{{ session('error') }}</div>
-                    @endif
-
-                    <p class="text-muted mb-3">
-                        Categories group sections in the page builder's section picker.
-                        <strong>Common</strong> sections show under every category;
-                        <strong>General</strong> is where sections go when their category is deleted.
-                    </p>
-
-                    <div class="table-wrapper table-responsive">
-                        <table class="table" style="width:100%">
-                            <thead>
+        <div class="at-card">
+            <div class="at-card__body">
+                <div class="at-table-wrap">
+                    <table class="at-table" data-at-datatable>
+                        <thead>
+                            <tr>
+                                <th style="width: 65px;">Sr. No.</th>
+                                <th>Name</th>
+                                <th>Badge</th>
+                                <th>Sections</th>
+                                <th>Order</th>
+                                <th class="text-end" style="width: 120px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($categories as $index => $category)
                                 <tr>
-                                    <th><h6>#</h6></th>
-                                    <th><h6>Name</h6></th>
-                                    <th><h6>Badge</h6></th>
-                                    <th><h6>Sections</h6></th>
-                                    <th><h6>Order</h6></th>
-                                    <th><h6>Actions</h6></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($categories as $index => $category)
-                                    <tr>
-                                        <td>{{ $index + 1 }}</td>
-                                        <td>
-                                            <p class="fw-bold mb-0">{{ $category->name }}</p>
-                                            @if($category->isProtected())
-                                                <small class="text-muted">Built-in</small>
-                                            @endif
-                                        </td>
-                                        <td>
-                                            <span class="badge {{ $category->badgeClass() }} px-2 py-1">{{ $category->name }}</span>
-                                        </td>
-                                        <td>
-                                            <a href="{{ route('section-templates.index', ['category' => $category->name]) }}">
-                                                {{ $category->section_templates_count }} section(s)
+                                    <td>{{ $index + 1 }}</td>
+                                    <td>
+                                        <span class="fw-semibold d-block">{{ $category->name }}</span>
+                                        @if($category->isProtected())
+                                            <small class="text-muted">Built-in</small>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        <span class="badge {{ $category->badgeClass() }} px-2 py-1">{{ $category->name }}</span>
+                                    </td>
+                                    <td>
+                                        <a href="{{ route('section-templates.index', ['category' => $category->name]) }}" class="text-decoration-none fw-semibold">
+                                            {{ $category->section_templates_count }} section(s)
+                                        </a>
+                                    </td>
+                                    <td>{{ $category->sort_order }}</td>
+                                    <td class="text-end">
+                                        <div class="at-actions">
+                                            <a href="{{ route('section-categories.edit', $category) }}"
+                                               class="at-icon-btn at-icon-btn--edit"
+                                               title="Edit Category">
+                                                <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                                             </a>
-                                        </td>
-                                        <td>{{ $category->sort_order }}</td>
-                                        <td>
-                                            <div class="d-flex gap-1">
-                                                <a href="{{ route('section-categories.edit', $category) }}" class="btn btn-sm btn-info text-white">Edit</a>
-                                                <form action="{{ route('section-categories.destroy', $category) }}" method="POST"
+                                            @if($category->isProtected())
+                                                <button type="button"
+                                                        class="at-icon-btn at-icon-btn--delete opacity-50"
+                                                        title="Built-in category — cannot be deleted"
+                                                        data-at-blocked="This is a built-in category and cannot be deleted.">
+                                                    <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                                </button>
+                                            @else
+                                                <form action="{{ route('section-categories.destroy', $category) }}"
+                                                      method="POST"
+                                                      class="d-inline"
                                                       onsubmit="return confirm('Delete this category?{{ $category->section_templates_count ? ' Its ' . $category->section_templates_count . ' section(s) lose this category (sections with no other category move to General).' : '' }}');">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-sm btn-danger"
-                                                            @if($category->isProtected()) disabled title="Built-in category - can't be deleted" @endif>
-                                                        Delete
+                                                    <button type="submit"
+                                                            class="at-icon-btn at-icon-btn--delete"
+                                                            title="Delete Category">
+                                                        <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                                                     </button>
                                                 </form>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="6" class="text-center">No categories found.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
+                                            @endif
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>

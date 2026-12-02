@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\SectionCategory;
 use App\Models\SectionField;
 use App\Models\SectionTemplate;
+use App\Support\AdminFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -26,9 +27,12 @@ class SectionTemplateController extends Controller
             // A section shows under every category it is linked to
             ->when($request->filled('category'), fn ($query) => $query->where(fn ($q) => $q
                 ->whereHas('categories', fn ($c) => $c->where('name', $request->category))
-                ->orWhere('category', $request->category)))
-            ->latest()
-            ->paginate(15)
+                ->orWhere('category', $request->category)));
+
+        AdminFilter::applyDateRange($templates, $request);
+
+        $templates = $templates->latest()
+            ->paginate(AdminFilter::perPage($request, 10))
             ->withQueryString();
 
         $categories = SectionCategory::options();

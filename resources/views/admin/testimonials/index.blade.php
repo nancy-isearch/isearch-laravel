@@ -1,67 +1,87 @@
 @extends('admin.layouts.app')
 
 @section('content')
-<div class="container-fluid py-4">
-    <div class="row">
-        <div class="col-12">
-            <div class="card mb-4">
-                <div class="card-header pb-0 d-flex justify-content-between">
-                    <h6>Testimonials</h6>
-                    <a href="{{ route('testimonials.create') }}" class="btn btn-primary btn-sm">Add New</a>
-                </div>
-                <div class="card-body px-0 pt-0 pb-2">
-                    @if(session('success'))
-                        <div class="alert alert-success mx-3">{{ session('success') }}</div>
-                    @endif
-                    <div class="table-responsive p-0">
-                        <table class="table align-items-center mb-0">
-                            <thead>
+<section class="section at-section">
+    <div class="container-fluid">
+
+        @include('admin.components.table.header', [
+            'title' => 'Testimonials',
+            'count' => $testimonials->count(),
+            'addUrl' => route('testimonials.create'),
+            'addLabel' => 'Add Testimonial',
+        ])
+
+        @include('admin.components.table.filter', [
+            'mode' => 'client',
+            'searchPlaceholder' => 'Search name, designation or city...',
+        ])
+
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        <div class="at-card">
+            <div class="at-card__body">
+                <div class="at-table-wrap">
+                    <table class="at-table" data-at-datatable data-date-col="4">
+                        <thead>
+                            <tr>
+                                <th style="width: 65px;">Sr. No.</th>
+                                <th>Name</th>
+                                <th>Designation</th>
+                                <th>Location</th>
+                                <th>Created Date</th>
+                                <th class="text-end" style="width: 110px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($testimonials as $index => $testimonial)
                                 <tr>
-                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Name</th>
-                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Designation</th>
-                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">City/Country</th>
-                                    <th class="text-secondary opacity-7">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($testimonials as $testimonial)
-                                <tr>
+                                    <td>{{ $index + 1 }}</td>
                                     <td>
-                                        <div class="d-flex px-2 py-1">
+                                        <div class="d-flex align-items-center gap-2">
                                             @if($testimonial->logo)
-                                            <div>
-                                                <img src="{{ asset('storage/' . $testimonial->logo) }}" class="avatar avatar-sm me-3" alt="logo" style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%;">
-                                            </div>
+                                                <img src="{{ asset('storage/' . $testimonial->logo) }}"
+                                                     alt="{{ $testimonial->name }}"
+                                                     style="width: 36px; height: 36px; object-fit: cover; border-radius: 50%; border: 1px solid rgba(61,90,46,0.14);">
                                             @endif
-                                            <div class="d-flex flex-column justify-content-center">
-                                                <h6 class="mb-0 text-sm">{{ $testimonial->name }}</h6>
-                                            </div>
+                                            <span class="fw-semibold">{{ $testimonial->name }}</span>
                                         </div>
                                     </td>
-                                    <td>
-                                        <p class="text-xs font-weight-bold mb-0">{{ $testimonial->designation }}</p>
+                                    <td>{{ $testimonial->designation ?: '—' }}</td>
+                                    <td>{{ trim(($testimonial->city ?? '') . ($testimonial->country ? ', ' . $testimonial->country : ''), ', ') ?: '—' }}</td>
+                                    <td data-date="{{ $testimonial->created_at ? $testimonial->created_at->format('Y-m-d') : '' }}">
+                                        {{ $testimonial->created_at ? $testimonial->created_at->format('d-M-Y') : '—' }}
                                     </td>
-                                    <td>
-                                        <p class="text-xs font-weight-bold mb-0">{{ $testimonial->city }} {{ $testimonial->country ? ', ' . $testimonial->country : '' }}</p>
-                                    </td>
-                                    <td class="align-middle">
-                                        <a href="{{ route('testimonials.edit', $testimonial->id) }}" class="text-secondary font-weight-bold text-xs" data-toggle="tooltip" data-original-title="Edit user">
-                                            Edit
-                                        </a>
-                                        <form action="{{ route('testimonials.destroy', $testimonial->id) }}" method="POST" class="d-inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-link text-danger text-gradient px-3 mb-0" onclick="return confirm('Are you sure?')">Delete</button>
-                                        </form>
+                                    <td class="text-end">
+                                        <div class="at-actions">
+                                            <a href="{{ route('testimonials.edit', $testimonial->id) }}"
+                                               class="at-icon-btn at-icon-btn--edit"
+                                               title="Edit Testimonial">
+                                                <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                            </a>
+                                            <form action="{{ route('testimonials.destroy', $testimonial->id) }}"
+                                                  method="POST"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('Are you sure?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="at-icon-btn at-icon-btn--delete" title="Delete Testimonial">
+                                                    <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 @endsection

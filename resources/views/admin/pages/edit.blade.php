@@ -1,152 +1,138 @@
 @extends('admin.layouts.app')
 
-@push('styles')
-<style>
-    /* Select2 multi-select box height fix */
-    .select2,
-    .select2-container,
-    .select2-container--default {
-        width: 100% !important;
-        max-width: 100% !important;
-        display: block !important;
-    }
-    .select2-container--default .select2-selection--multiple {
-        min-height: 120px !important;
-        padding: 6px 8px !important;
-        border: 1px solid #ced4da !important;
-        border-radius: 6px !important;
-    }
-    .select2-container--default .select2-selection--multiple .select2-selection__rendered {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-        padding: 0 !important;
-    }
-    .select2-container--default .select2-selection--multiple .select2-selection__choice {
-        background-color: #074fae;
-        color: #fff;
-        border: none;
-        border-radius: 4px;
-        padding: 3px 10px;
-        font-size: 13px;
-        margin: 0 !important;
-        cursor: grab;
-    }
-    .select2-container--default .select2-selection--multiple .select2-selection__choice:active {
-        cursor: grabbing;
-    }
-    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
-        color: #fff;
-        margin-right: 5px;
-    }
-    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
-        color: #ffcccc;
-        background: transparent;
-    }
-    .select2-results__group {
-        font-size: 11px !important;
-        font-weight: 700 !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.5px !important;
-        color: #074fae !important;
-        background-color: #f1f5f9 !important;
-        padding: 6px 12px !important;
-        margin-top: 6px !important;
-        border-radius: 4px !important;
-    }
-</style>
-@endpush
+@section('page-title', 'Edit Page')
 
 @section('content')
-<section class="section">
+<section class="section af-section">
     <div class="container-fluid">
-        <div class="title-wrapper pt-30">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <div class="title">
-                        <h2>Edit Page</h2>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="breadcrumb-wrapper">
-                        <a href="{{ route('pages.index') }}" class="btn btn-primary">Back</a>
-                    </div>
-                </div>
+        <div class="af-header">
+            <div>
+                <h2 class="af-header__title">Edit Page</h2>
+                <p class="af-header__sub">Update page metadata, URL slug, and section content</p>
             </div>
+            <a href="{{ route('pages.index') }}" class="at-btn at-btn--outline">
+                <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>Back to Pages</span>
+            </a>
         </div>
 
         @if(session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
+            <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
         @endif
 
-        <form action="{{ route('pages.update', $page->id) }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('pages.update', $page->id) }}" method="POST" enctype="multipart/form-data" data-af-validate>
             @csrf
             @method('PUT')
-            <div class="row">
-                <!-- Page Details -->
-                <div class="col-lg-12">
-                    @if($errors->any())
-                        <div class="alert alert-danger">
-                            <ul class="mb-0">
-                                @foreach($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
+
+            @if($errors->any())
+                <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+                    <strong>Please fix the highlighted errors below:</strong>
+                    <ul class="mb-0 mt-1">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+
+            <div class="af-card">
+                <div class="af-card__head">
+                    <h4 class="af-card__title">Basic Information</h4>
+                </div>
+                <div class="af-card__body">
+                    <div class="row">
+                        <div class="col-md-6 af-field">
+                            <label for="pageName">Page Name <span class="text-danger">*</span></label>
+                            <input type="text"
+                                   id="pageName"
+                                   name="name"
+                                   class="form-control @error('name') is-invalid @enderror"
+                                   data-af-label="Page Name"
+                                   required
+                                   value="{{ old('name', $page->name) }}">
+                            @error('name')
+                                <div class="af-error">{{ $message }}</div>
+                            @enderror
                         </div>
-                    @endif
-                    <div class="card-style mb-30">
-                        <h4 class="mb-25">Basic Information</h4>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label>Page Name <span class="text-danger">*</span></label>
-                                <input type="text" name="name" class="form-control" required value="{{ old('name', $page->name) }}">
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label>Slug <span class="text-danger">*</span></label>
-                                <input type="text" name="slug" class="form-control" required value="{{ old('slug', $page->slug) }}">
-                                <small class="text-muted">End with <code>/</code> (e.g. <code>industries/</code>) to open the page as a folder URL: <code>/industries/</code></small>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label>Meta Title</label>
-                                <input type="text" name="meta_title" class="form-control" value="{{ old('meta_title', $page->meta_title) }}">
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label>Meta Description</label>
-                                <textarea name="meta_description" class="form-control" rows="2">{{ old('meta_description', $page->meta_description) }}</textarea>
-                            </div>
-                            <div class="col-md-12 mb-3">
-                                <label>Schema (JSON)</label>
-                                <textarea name="schema" class="form-control" rows="3">{{ old('schema', $page->schema) }}</textarea>
-                            </div>
-                            <div class="col-md-12 mb-3">
-                                @include('admin.pages.partials.section-selector')
-                            </div>
-                            <div class="col-md-12 mb-3">
-                                <div class="form-check mt-2">
-                                    <input type="checkbox" name="is_active" class="form-check-input" id="isActive" value="1" {{ old('is_active', $page->is_active) ? 'checked' : '' }}>
-                                    <label class="form-check-label" for="isActive">Is Active?</label>
-                                </div>
+
+                        <div class="col-md-6 af-field">
+                            <label for="pageSlug">Slug <span class="text-danger">*</span></label>
+                            <input type="text"
+                                   id="pageSlug"
+                                   name="slug"
+                                   class="form-control @error('slug') is-invalid @enderror"
+                                   data-af-label="Slug"
+                                   required
+                                   value="{{ old('slug', $page->slug) }}">
+                            <small class="text-muted d-block mt-1">End with <code>/</code> (e.g. <code>industries/</code>) to open the page as a folder URL: <code>/industries/</code></small>
+                            @error('slug')
+                                <div class="af-error">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6 af-field">
+                            <label for="metaTitle">Meta Title</label>
+                            <input type="text"
+                                   id="metaTitle"
+                                   name="meta_title"
+                                   class="form-control @error('meta_title') is-invalid @enderror"
+                                   data-af-label="Meta Title"
+                                   value="{{ old('meta_title', $page->meta_title) }}">
+                            @error('meta_title')
+                                <div class="af-error">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6 af-field">
+                            <label for="metaDescription">Meta Description</label>
+                            <textarea id="metaDescription"
+                                      name="meta_description"
+                                      class="form-control @error('meta_description') is-invalid @enderror"
+                                      data-af-label="Meta Description"
+                                      rows="2">{{ old('meta_description', $page->meta_description) }}</textarea>
+                            @error('meta_description')
+                                <div class="af-error">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-12 af-field">
+                            <label for="pageSchema">Schema (JSON)</label>
+                            <textarea id="pageSchema"
+                                      name="schema"
+                                      class="form-control @error('schema') is-invalid @enderror"
+                                      data-af-label="Schema (JSON)"
+                                      data-af-json
+                                      rows="3">{{ old('schema', $page->schema) }}</textarea>
+                            @error('schema')
+                                <div class="af-error">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-12 af-field">
+                            @include('admin.pages.partials.section-selector')
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="af-switch-wrap form-check form-switch">
+                                <input type="checkbox" name="is_active" class="form-check-input" id="isActive" value="1" {{ old('is_active', $page->is_active) ? 'checked' : '' }}>
+                                <label class="form-check-label" for="isActive">Is Active? (Publish on website)</label>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Page Sections Builder -->
-                <div class="col-lg-12">
-                    <div class="card-style mb-30">
-                        <div class="d-flex justify-content-between align-items-center mb-25">
-                            <h4 class="mb-0">Page Sections</h4>
-                        </div>
-
-                        <div id="sectionsContainer">
-                            <!-- Dynamic sections will be appended here -->
-                        </div>
-
+                    <div class="af-divider-head">Selected Sections Content</div>
+                    <div id="sectionsContainer">
+                        <!-- Dynamic sections will be appended here -->
                     </div>
-                </div>
 
-                <div class="col-lg-12 mb-30">
-                    <button type="submit" class="btn btn-primary btn-lg w-100">Update Page</button>
+                    <div class="af-actions-inline">
+                        <button type="submit" class="at-btn at-btn--primary">Update</button>
+                        <a href="{{ route('pages.index') }}" class="at-btn at-btn--outline">Back</a>
+                    </div>
                 </div>
             </div>
         </form>
