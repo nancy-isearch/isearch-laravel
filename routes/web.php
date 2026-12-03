@@ -32,11 +32,15 @@ Route::post('/enquiry', [EnquiryController::class, 'store'])
 Route::post('/enquiry/static', [StaticEnquiryController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('enquiry.static');
+Route::post('/isearchenquiry.aspx', [StaticEnquiryController::class, 'store'])
+    ->middleware('throttle:10,1');
 
 // "Request a call back" form of the WordPress blog sidebar (replaces callback.aspx)
 Route::post('/enquiry/callback', [StaticEnquiryController::class, 'callback'])
     ->middleware('throttle:10,1')
     ->name('enquiry.callback');
+Route::post('/callback.aspx', [StaticEnquiryController::class, 'callback'])
+    ->middleware('throttle:10,1');
 
 Route::middleware(['auth', \App\Http\Middleware\SyncUploadsToCdn::class])->prefix('admin')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index']);

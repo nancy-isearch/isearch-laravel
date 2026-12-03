@@ -153,5 +153,121 @@
                 });
             });
         });
+
+        /* ── Global Lucide Icon Picker ([data-icon-picker]) ── */
+        if (window.initLucideIconPickers) {
+            window.initLucideIconPickers(document);
+        }
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
     });
+
+    function toPascalCase(name) {
+        return String(name || '')
+            .split('-')
+            .filter(Boolean)
+            .map(function (part) { return part.charAt(0).toUpperCase() + part.slice(1); })
+            .join('');
+    }
+
+    function toKebabCase(name) {
+        return String(name || '')
+            .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+            .replace(/([A-Za-z])([0-9])/g, '$1-$2')
+            .replace(/([0-9])([A-Za-z])/g, '$1-$2')
+            .toLowerCase();
+    }
+
+    var _allLucideIconsCache = null;
+    function getAllLucideIcons() {
+        if (_allLucideIconsCache) return _allLucideIconsCache;
+        var merged = {};
+        var curated = window.ADMIN_ICONS || {};
+        Object.keys(curated).forEach(function (k) {
+            merged[k] = curated[k] + ' (' + k + ')';
+        });
+        if (window.lucide && window.lucide.icons) {
+            Object.keys(window.lucide.icons).forEach(function (pascalKey) {
+                var kebab = toKebabCase(pascalKey);
+                if (!merged[kebab]) {
+                    var nice = kebab.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+                    merged[kebab] = nice + ' (' + kebab + ')';
+                }
+            });
+        }
+        _allLucideIconsCache = merged;
+        return merged;
+    }
+
+    window.lucideSvgHtml = function (iconName, size) {
+        size = size || 16;
+        var name = String(iconName || '').trim();
+        if (!name) return '';
+        if (window.lucide && window.lucide.icons) {
+            var def = window.lucide.icons[toPascalCase(name)] || window.lucide.icons[name];
+            if (def && window.lucide.createElement) {
+                var svgEl = window.lucide.createElement(def);
+                svgEl.setAttribute('width', size);
+                svgEl.setAttribute('height', size);
+                svgEl.setAttribute('stroke-width', '2');
+                return svgEl.outerHTML;
+            }
+        }
+        return '<span class="d-inline-block rounded-circle" style="width:' + size + 'px;height:' + size + 'px;background:#E2E8F0;"></span>';
+    };
+
+    window.initLucideIconPickers = function (root) {
+        if (!window.jQuery || !window.jQuery.fn || !window.jQuery.fn.select2) return;
+        var $ = window.jQuery;
+        var container = root || document;
+        var allIcons = getAllLucideIcons();
+
+        container.querySelectorAll('select[data-icon-picker]').forEach(function (selectEl) {
+            var $sel = $(selectEl);
+            if ($sel.hasClass('select2-hidden-accessible')) return;
+
+            var currentVal = selectEl.getAttribute('data-value') || $sel.val() || '';
+            var existing = {};
+            Array.prototype.forEach.call(selectEl.options, function (opt) {
+                if (opt.value) existing[opt.value] = true;
+            });
+
+            if (!selectEl.querySelector('option[value=""]')) {
+                selectEl.add(new Option('-- Select Icon --', ''), 0);
+            }
+            Object.keys(allIcons).forEach(function (key) {
+                if (!existing[key]) {
+                    selectEl.add(new Option(allIcons[key], key, false, key === currentVal));
+                    existing[key] = true;
+                }
+            });
+            if (currentVal && !existing[currentVal]) {
+                selectEl.add(new Option(currentVal + ' (custom)', currentVal, true, true));
+            }
+
+            if (currentVal) {
+                $sel.val(currentVal);
+            }
+
+            var renderOption = function (state) {
+                if (!state.id) return state.text;
+                var iconHtml = window.lucideSvgHtml(state.id, 16);
+                var $wrap = $('<span class="d-inline-flex align-items-center gap-2"></span>');
+                $wrap.append($('<span class="d-inline-flex align-items-center justify-content-center rounded-2 flex-shrink-0" style="width:24px;height:24px;background:#EFF6FF;color:#2563EB;"></span>').html(iconHtml));
+                $wrap.append($('<span></span>').text(state.text));
+                return $wrap;
+            };
+
+            $sel.select2({
+                width: '100%',
+                allowClear: true,
+                tags: true,
+                placeholder: '-- Select Icon --',
+                templateResult: renderOption,
+                templateSelection: renderOption,
+                dropdownCssClass: 'at-select2-dropdown'
+            });
+        });
+    };
 })();

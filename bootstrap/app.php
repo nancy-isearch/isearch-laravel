@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Middleware\AdminMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Spatie\Permission\Middlewares\RoleMiddleware;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -12,13 +14,13 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'role' => \Spatie\Permission\Middlewares\RoleMiddleware::class,
-            'admin' => \App\Http\Middleware\AdminMiddleware::class,
+            'role' => RoleMiddleware::class,
+            'admin' => AdminMiddleware::class,
         ]);
 
         // Old static HTML forms post here without a CSRF token (the controller
         // has its own spam checks and the route is rate limited)
-        $middleware->validateCsrfTokens(except: ['enquiry/static', 'enquiry/callback']);
+        $middleware->validateCsrfTokens(except: ['enquiry/static', 'enquiry/callback', 'isearchenquiry.aspx', 'callback.aspx']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

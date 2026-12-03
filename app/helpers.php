@@ -87,6 +87,31 @@ if (! function_exists('icon_id')) {
     }
 }
 
+if (! function_exists('render_icon')) {
+    /**
+     * Renders either a Lucide icon (`<i data-lucide="...">`) or, for legacy
+     * values present in icons.svg (`*-stroke-rounded`), an SVG <use> tag.
+     */
+    function render_icon(?string $raw, string $class = '', string $fallback = 'check-circle-2'): string
+    {
+        $value = trim(strip_tags((string) $raw));
+        if ($value === '') {
+            $value = $fallback;
+        }
+
+        // Legacy Hugeicons sprite compatibility
+        if (str_ends_with($value, '-stroke-rounded') || str_starts_with($value, '#')) {
+            $symbol = icon_id($value);
+            $cls = trim('cc--icon ' . $class);
+            return '<svg class="' . e($cls) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="' . e(local_asset('assets/frontend/icons.svg') . '#' . $symbol) . '"></use></svg>';
+        }
+
+        $name = preg_replace('/[^a-z0-9\-]/i', '', strtolower($value)) ?: $fallback;
+        $clsAttr = $class !== '' ? ' class="' . e($class) . '"' : '';
+        return '<i data-lucide="' . e($name) . '"' . $clsAttr . ' aria-hidden="true"></i>';
+    }
+}
+
 if (! function_exists('clean_html')) {
     /**
      * Tidies rendered page HTML for view-source: drops the blank lines and

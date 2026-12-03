@@ -113,8 +113,10 @@
         <script src="{{ asset('assets/frontend/js/lib/custom-bootstrap.min.js') }}" defer></script>
         <script src="{{ asset('assets/frontend/js/lib/custom-swiper.min.js') }}"></script>
         {{-- <script src="{{ asset('assets/frontend/js/compress-js/popup-form.min.js') }}" defer></script> --}}
-        <script src="{{ asset('assets/frontend/js/new-form-modal.js') }}" defer></script>
-        <script src="{{ asset('assets/frontend/js/enquiry-form.js') }}?v={{ @filemtime(public_path('assets/frontend/js/enquiry-form.js')) }}" defer></script>
+        <script src="{{ local_asset('assets/frontend/js/new-form-modal.js') }}?v={{ @filemtime(public_path('assets/frontend/js/new-form-modal.js')) ?: '20261203' }}" defer></script>
+        <script src="{{ local_asset('assets/frontend/js/enquiry-form.js') }}?v={{ @filemtime(public_path('assets/frontend/js/enquiry-form.js')) ?: '20261202' }}" defer></script>
+        <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+        <script>document.addEventListener('DOMContentLoaded',function(){if(window.lucide){window.lucide.createIcons();}});</script>
 
         <!-- Banner Swiper Init -->
         <!-- prettier-ignore -->

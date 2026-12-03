@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Mail\EnquiryReceived;
 use App\Models\Enquiry;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -26,6 +27,7 @@ class EnquiryService
     ];
 
     private const MAX_EXTRA_FIELDS = 30;
+
     private const MAX_EXTRA_LENGTH = 1000;
 
     /** "service" of the career forms: these are job applicants, not sales leads */
@@ -34,36 +36,76 @@ class EnquiryService
     /** Uploaded resumes, on the private "local" disk (only admins can download them) */
     public const RESUME_DIR = 'resumes';
 
+    private const SERVICE_LABELS = [
+        'seo' => 'Search Engine Optimization (SEO)',
+        'social-media' => 'Social Media',
+        'performance-marketing' => 'Paid Ads / Performance Marketing',
+        'orm' => 'Online Reputation Management (ORM)',
+        'web-design' => 'Web Design',
+        'web-application' => 'Web Application',
+        'mobile-app-development' => 'Mobile App Development',
+        'web-analytics' => 'Web Analytics',
+        'devops-services' => 'DevOps Services',
+        'software-solutions' => 'Software Solutions',
+        'website-development' => 'Website Development',
+        'other' => 'Other Service',
+        'other-service' => 'Other Service',
+    ];
+
     public function create(array $data)
     {
         $extra = $this->extraFields();
         if ($resume = request()->file('resume')) {
             $extra[Enquiry::RESUME_KEY] = $resume->storeAs(
-                self::RESUME_DIR . '/' . now()->format('Y/m'),
-                Str::random(32) . '.' . strtolower($resume->getClientOriginalExtension()),
+                self::RESUME_DIR.'/'.now()->format('Y/m'),
+                Str::random(32).'.'.strtolower($resume->getClientOriginalExtension()),
                 'local'
             );
         }
 
         return Enquiry::create([
-            'name'        => $data['name'],
-            'mobile'      => $data['mobile'],
-            'dial_code'   => $data['dial_code'] ?? null,
-            'email'       => $data['email'],
-            'url'         => $data['url'] ?? null,
-            'service'     => $data['service'] ?? 'General Enquiry',
+            'name' => $data['name'],
+            'mobile' => $data['mobile'],
+            'dial_code' => $data['dial_code'] ?? null,
+            'email' => $data['email'],
+            'url' => $data['url'] ?? null,
+            'service' => $this->normalizeService($data['service'] ?? null),
             'requirement' => $data['requirement'] ?? null,
-            'extra_data'  => $extra ?: null,
+            'extra_data' => $extra ?: null,
             // Captured server-side for every submission regardless of what
             // the form sends, so this can never be spoofed or missed.
-            'ip_address'  => request()->ip(),
-            'user_agent'  => Str::limit((string) request()->userAgent(), 250, ''),
+            'ip_address' => request()->ip(),
+            'user_agent' => Str::limit((string) request()->userAgent(), 250, ''),
             // Which form/section and which page the lead came from. Falls
             // back to the HTTP Referer header when a form didn't explicitly
             // send it, so this is populated even for older/third-party forms.
             'source_form' => $data['source_form'] ?? null,
-            'source_url'  => $data['source_url'] ?? request()->headers->get('referer'),
+            'source_url' => $data['source_url'] ?? request()->headers->get('referer'),
         ]);
+    }
+
+    private function normalizeService(?string $raw): string
+    {
+        $value = trim((string) $raw);
+        if ($value === '') {
+            return 'General Enquiry';
+        }
+
+        $parts = array_filter(array_map('trim', explode(',', $value)));
+        $mapped = array_map(function (string $item): string {
+            $lower = Str::lower($item);
+            if (isset(self::SERVICE_LABELS[$lower])) {
+                return self::SERVICE_LABELS[$lower];
+            }
+            // Convert any unknown lowercase slug (e.g. "custom-app") to Title Case
+            if ($item === $lower && str_contains($item, '-')) {
+                return Str::headline($item);
+            }
+
+            return $item;
+        }, $parts);
+
+        return $mapped ? implode(', ', $mapped) : 'General Enquiry';
     }
 
     /**
@@ -110,7 +152,7 @@ class EnquiryService
 
         $text = implode(' ', array_map('strval', $request->only('name', 'email', 'requirement', 'url')));
         foreach (config('enquiry.spam_keywords') as $keyword) {
-            if (preg_match('/(?<![A-Za-z0-9])' . preg_quote($keyword, '/') . '(?![A-Za-z0-9])/i', $text)) {
+            if (preg_match('/(?<![A-Za-z0-9])'.preg_quote($keyword, '/').'(?![A-Za-z0-9])/i', $text)) {
                 return "spam keyword \"{$keyword}\"";
             }
         }
@@ -147,7 +189,7 @@ class EnquiryService
     {
         $to = ($enquiry->service === self::JOB_APPLICATION ? config('enquiry.mail.careers_to') : null)
             ?: config('enquiry.mail.to');
-        if (!$to) {
+        if (! $to) {
             return;
         }
 
@@ -159,14 +201,14 @@ class EnquiryService
 
             Log::info('Enquiry mailed', ['id' => $enquiry->id, 'to' => $to]);
         } catch (Throwable $e) {
-            Log::error('Enquiry mail failed: ' . $e->getMessage(), ['id' => $enquiry->id]);
+            Log::error('Enquiry mail failed: '.$e->getMessage(), ['id' => $enquiry->id]);
         }
     }
 
     private function sendToCrm(Enquiry $enquiry): void
     {
         $token = config('enquiry.crm.token');
-        if (!$token) {
+        if (! $token) {
             return;
         }
 
@@ -174,22 +216,22 @@ class EnquiryService
             Http::timeout(10)
                 ->withHeaders(['X-Public-Token' => $token])
                 ->post(config('enquiry.crm.url'), [
-                    'name'           => $enquiry->name,
-                    'phone'          => $enquiry->mobile,
-                    'email'          => $enquiry->email,
-                    'company'        => 'Individual',
-                    'website'        => $enquiry->url,
-                    'source_id'      => 'Website',
-                    'status'         => 'New',
-                    'priority'       => 'Warm',
-                    'notes'          => $enquiry->requirement,
+                    'name' => $enquiry->name,
+                    'phone' => $enquiry->mobile,
+                    'email' => $enquiry->email,
+                    'company' => 'Individual',
+                    'website' => $enquiry->url,
+                    'source_id' => 'Website',
+                    'status' => 'New',
+                    'priority' => 'Warm',
+                    'notes' => $enquiry->requirement,
                     'pipeline_stage' => 'New',
                 ])
                 ->throw();
 
             Log::info('Enquiry pushed to CRM', ['id' => $enquiry->id]);
         } catch (Throwable $e) {
-            Log::error('Enquiry CRM push failed: ' . $e->getMessage(), ['id' => $enquiry->id]);
+            Log::error('Enquiry CRM push failed: '.$e->getMessage(), ['id' => $enquiry->id]);
         }
     }
 
@@ -209,10 +251,10 @@ class EnquiryService
             if (is_array($value)) {
                 $value = implode(', ', array_filter(array_map(
                     fn ($v) => is_scalar($v) ? trim((string) $v) : '',
-                    \Illuminate\Support\Arr::flatten($value)
+                    Arr::flatten($value)
                 ), fn ($v) => $v !== ''));
             }
-            if (!is_scalar($value) || trim((string) $value) === '') {
+            if (! is_scalar($value) || trim((string) $value) === '') {
                 continue;
             }
             $key = Str::limit(preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $key), 64, '');

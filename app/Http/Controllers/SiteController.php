@@ -164,14 +164,22 @@ class SiteController extends Controller
      */
     private function withFormCapture(string $html): string
     {
-        if (stripos($html, '<form') === false) {
-            return $html;
-        }
+        // Rewrite legacy .aspx form actions to Laravel endpoints on the current origin
+        $html = preg_replace(
+            '#(action\s*=\s*["\'])(?:https?://(?:www\.)?isearchsolution\.com)?/?isearchenquiry\.aspx([^"\']*["\'])#i',
+            '$1/enquiry/static$2',
+            $html
+        );
+        $html = preg_replace(
+            '#(action\s*=\s*["\'])(?:https?://(?:www\.)?isearchsolution\.com)?/?callback\.aspx([^"\']*["\'])#i',
+            '$1/enquiry/callback$2',
+            $html
+        );
 
         $meta = '<meta name="csrf-token" content="' . e(csrf_token()) . '" />';
         // ?v= changes whenever the file does, so browsers never keep an old copy
         $captureJs = 'assets/frontend/js/legacy-form-capture.js';
-        $script = '<script src="' . e(asset($captureJs) . '?v=' . @filemtime(public_path($captureJs))) . '"'
+        $script = '<script src="' . e(local_asset($captureJs) . '?v=' . @filemtime(public_path($captureJs))) . '"'
             . ' data-endpoint="' . e(url('/enquiry')) . '" defer></script>';
 
         if (stripos($html, 'name="csrf-token"') === false) {

@@ -1,9 +1,11 @@
 <style>
 .hero-uk-layout {
   position: relative;
+  z-index: 20;
   min-height: auto;
   padding: 60px 0;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   display: flex;
   align-items: center;
   background-position: center 20%;
@@ -165,7 +167,7 @@
   margin-bottom: 16px;
   color: #0f172a;
   letter-spacing: -0.02em;
-  font-style: italic;
+  font-style: normal;
 }
 
 .hero-uk-layout .hero-form-subtitle {
@@ -234,9 +236,218 @@
 
 .hero-uk-layout .hero-lead-form .form-input.is-invalid,
 .hero-uk-layout .hero-lead-form .form-select.is-invalid,
-.hero-uk-layout .hero-lead-form .form-textarea.is-invalid {
+.hero-uk-layout .hero-lead-form .form-textarea.is-invalid,
+.hero-uk-layout .hsc-multiselect__btn.is-invalid {
   border-color: #dc2626 !important;
   box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+
+.hero-uk-layout .hsc-multiselect {
+  position: relative;
+  width: 100%;
+}
+
+.hero-uk-layout .hsc-multiselect__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 12px !important;
+  background-image: none !important;
+  cursor: pointer;
+}
+
+.hero-uk-layout .hsc-multiselect.is-open .hsc-multiselect__btn {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.22);
+}
+
+.hero-uk-layout .hsc-multiselect__chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-uk-layout .hsc-multiselect__text.is-placeholder {
+  color: #94a3b8;
+  font-size: 0.88rem;
+}
+
+.hero-uk-layout .hsc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef4ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  max-width: 165px;
+}
+
+.hero-uk-layout .hsc-chip__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero-uk-layout .hsc-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 1px;
+  cursor: pointer;
+}
+
+.hero-uk-layout .hsc-chip__remove:hover {
+  color: #dc2626;
+}
+
+.hero-uk-layout .hsc-chip--more {
+  background: #074fae;
+  border-color: #074fae;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.hero-uk-layout .hsc-multiselect__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: #64748b;
+}
+
+.hero-uk-layout .hsc-multiselect__clear {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero-uk-layout .hsc-multiselect__clear.is-visible {
+  display: inline-flex;
+}
+
+.hero-uk-layout .hsc-multiselect__clear:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.hero-uk-layout .hsc-multiselect__chevron {
+  transition: transform 0.18s ease;
+}
+
+.hero-uk-layout .hsc-multiselect.is-open .hsc-multiselect__chevron {
+  transform: rotate(180deg);
+}
+
+.hero-uk-layout .hsc-multiselect__menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  display: none;
+}
+
+.hero-uk-layout .hsc-multiselect.is-open .hsc-multiselect__menu {
+  display: block;
+}
+
+.hero-uk-layout .hsc-multiselect__search-wrap {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+  position: relative;
+}
+
+.hero-uk-layout .hsc-multiselect__search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.hero-uk-layout .hsc-multiselect__search {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px 0 30px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #0f172a;
+  outline: none;
+}
+
+.hero-uk-layout .hsc-multiselect__search:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.18);
+}
+
+.hero-uk-layout .hsc-multiselect__list {
+  max-height: 216px;
+  overflow-y: auto;
+  padding: 4px 0 8px;
+}
+
+.hero-uk-layout .hsc-multiselect__opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  font-size: 0.87rem;
+  color: #1e293b;
+  cursor: pointer;
+  margin: 0;
+  user-select: none;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.hero-uk-layout .hsc-multiselect__opt:hover {
+  background: #f1f5fd;
+}
+
+.hero-uk-layout .hsc-multiselect__opt.is-selected {
+  background: #eef4ff;
+  color: #1e40af;
+  font-weight: 500;
+}
+
+.hero-uk-layout .hsc-multiselect__opt input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #074fae;
+  flex-shrink: 0;
+  cursor: pointer;
 }
 
 .hero-uk-layout .hero-lead-form .field-error {
@@ -572,9 +783,7 @@
                 @foreach($features as $feature)
                 <div class="hero-feature-card" role="listitem">
                     <div class="feature-icon-wrap" aria-hidden="true">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                            <use href="{{ local_asset('assets/frontend/media/icons/icons.svg#' . ($feature['icon'] ?? 'file-text-stroke-rounded')) }}"></use>
-                        </svg>
+                        {!! render_icon($feature['icon'] ?? 'check-circle-2', 'w-4 h-4') !!}
                     </div>
                     <span class="feature-label">{!! $feature['label'] ?? '' !!}</span>
                 </div>
@@ -635,14 +844,42 @@
                     </div>
 
                     @if($serviceOptions)
+                    @php $servicePlaceholder = $formText('service_placeholder', 'Choose Services*'); @endphp
                     <div class="form-group">
-                        <label for="hsc-service" class="visually-hidden">Choose Services</label>
-                        <select class="form-input form-select" id="hsc-service" name="service" aria-label="Choose Services" required>
-                            <option value="" disabled selected hidden>{{ $formText('service_placeholder', 'Choose Services*') }}</option>
-                            @foreach($serviceOptions as $option)
-                                <option value="{{ $option }}">{{ $option }}</option>
-                            @endforeach
-                        </select>
+                        <label for="hsc-service-btn" class="visually-hidden">Choose Services</label>
+                        <div class="hsc-multiselect" id="hsc-service-wrap" data-placeholder="{{ $servicePlaceholder }}">
+                            <input type="hidden" name="service" id="hsc-service-value" value="" />
+                            <div id="hsc-service-btn"
+                                 role="button"
+                                 tabindex="0"
+                                 class="form-input form-select hsc-multiselect__btn"
+                                 aria-haspopup="listbox"
+                                 aria-expanded="false">
+                                <div class="hsc-multiselect__chips" id="hsc-service-chips">
+                                    <span class="hsc-multiselect__text is-placeholder">{{ $servicePlaceholder }}</span>
+                                </div>
+                                <span class="hsc-multiselect__controls">
+                                    <button type="button" class="hsc-multiselect__clear" id="hsc-service-clear" aria-label="Clear selected services" title="Clear all">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                    </button>
+                                    <svg class="hsc-multiselect__chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </div>
+                            <div class="hsc-multiselect__menu" role="listbox" aria-multiselectable="true">
+                                <div class="hsc-multiselect__search-wrap">
+                                    <svg class="hsc-multiselect__search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                                    <input type="text" class="hsc-multiselect__search" id="hsc-service-search" placeholder="Search services..." autocomplete="off" />
+                                </div>
+                                <div class="hsc-multiselect__list">
+                                    @foreach($serviceOptions as $option)
+                                        <label class="hsc-multiselect__opt" data-label="{{ strtolower($option) }}">
+                                            <input type="checkbox" value="{{ $option }}" class="hsc-service-cb" />
+                                            <span>{{ $option }}</span>
+                                        </label>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     @endif
 
@@ -663,3 +900,141 @@
         </div>
     </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var wrap = document.getElementById('hsc-service-wrap');
+    if (!wrap) return;
+    var btn = document.getElementById('hsc-service-btn');
+    var hidden = document.getElementById('hsc-service-value');
+    var chipsBox = document.getElementById('hsc-service-chips');
+    var clearBtn = document.getElementById('hsc-service-clear');
+    var searchInput = document.getElementById('hsc-service-search');
+    var placeholder = wrap.getAttribute('data-placeholder') || 'Choose Services*';
+    var form = wrap.closest('form');
+    var opts = wrap.querySelectorAll('.hsc-multiselect__opt');
+    var boxes = wrap.querySelectorAll('.hsc-service-cb');
+
+    function sync() {
+        var selected = [];
+        boxes.forEach(function (cb) {
+            var opt = cb.closest('.hsc-multiselect__opt');
+            if (opt) opt.classList.toggle('is-selected', cb.checked);
+            if (cb.checked) selected.push(cb);
+        });
+
+        hidden.value = selected.map(function (cb) { return cb.value; }).join(', ');
+        clearBtn.classList.toggle('is-visible', selected.length > 0);
+        chipsBox.innerHTML = '';
+
+        if (selected.length === 0) {
+            var ph = document.createElement('span');
+            ph.className = 'hsc-multiselect__text is-placeholder';
+            ph.textContent = placeholder;
+            chipsBox.appendChild(ph);
+            return;
+        }
+
+        btn.classList.remove('is-invalid');
+        var maxVisible = 2;
+        selected.slice(0, maxVisible).forEach(function (cb) {
+            var chip = document.createElement('span');
+            chip.className = 'hsc-chip';
+
+            var lbl = document.createElement('span');
+            lbl.className = 'hsc-chip__label';
+            lbl.textContent = cb.value;
+
+            var rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'hsc-chip__remove';
+            rm.setAttribute('aria-label', 'Remove ' + cb.value);
+            rm.innerHTML = '&times;';
+            rm.addEventListener('click', function (e) {
+                e.stopPropagation();
+                cb.checked = false;
+                sync();
+            });
+
+            chip.appendChild(lbl);
+            chip.appendChild(rm);
+            chipsBox.appendChild(chip);
+        });
+
+        if (selected.length > maxVisible) {
+            var more = document.createElement('span');
+            more.className = 'hsc-chip hsc-chip--more';
+            more.textContent = '+' + (selected.length - maxVisible) + ' more';
+            chipsBox.appendChild(more);
+        }
+    }
+
+    function setOpen(open) {
+        wrap.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && searchInput) {
+            setTimeout(function () { searchInput.focus(); }, 20);
+        }
+    }
+
+    btn.addEventListener('click', function (e) {
+        if (e.target.closest('.hsc-chip__remove') || e.target.closest('.hsc-multiselect__clear')) return;
+        e.stopPropagation();
+        setOpen(!wrap.classList.contains('is-open'));
+    });
+
+    btn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setOpen(!wrap.classList.contains('is-open'));
+        }
+    });
+
+    clearBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        boxes.forEach(function (cb) { cb.checked = false; });
+        sync();
+    });
+
+    if (searchInput) {
+        searchInput.addEventListener('click', function (e) { e.stopPropagation(); });
+        searchInput.addEventListener('input', function () {
+            var q = (searchInput.value || '').toLowerCase().trim();
+            opts.forEach(function (opt) {
+                var text = opt.getAttribute('data-label') || '';
+                opt.style.display = text.indexOf(q) !== -1 ? 'flex' : 'none';
+            });
+        });
+    }
+
+    boxes.forEach(function (cb) { cb.addEventListener('change', sync); });
+
+    document.addEventListener('click', function (e) {
+        if (!wrap.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && wrap.classList.contains('is-open')) setOpen(false);
+    });
+
+    if (form) {
+        form.addEventListener('submit', function (e) {
+            if (!hidden.value.trim()) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                btn.classList.add('is-invalid');
+                setOpen(true);
+            }
+        }, true);
+
+        form.addEventListener('enquiry:success', function () {
+            boxes.forEach(function (cb) { cb.checked = false; });
+            if (searchInput) {
+                searchInput.value = '';
+                opts.forEach(function (opt) { opt.style.display = 'flex'; });
+            }
+            sync();
+        });
+    }
+});
+</script>

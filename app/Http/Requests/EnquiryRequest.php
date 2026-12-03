@@ -24,9 +24,15 @@ class EnquiryRequest extends FormRequest
             $url = 'https://' . $url;
         }
 
+        $service = $this->input('service');
+        if (is_array($service)) {
+            $service = implode(', ', array_values(array_filter(array_map(fn ($v) => trim((string) $v), $service))));
+        }
+
         $this->merge([
-            'mobile' => preg_replace('/[\s\-\(\)\.]/', '', (string) $this->input('mobile', '')),
-            'url'    => $url !== '' ? $url : null,
+            'mobile'  => preg_replace('/[\s\-\(\)\.]/', '', (string) $this->input('mobile', '')),
+            'url'     => $url !== '' ? $url : null,
+            'service' => is_string($service) && trim($service) !== '' ? trim($service) : null,
         ]);
     }
 
@@ -40,7 +46,7 @@ class EnquiryRequest extends FormRequest
             'url'         => 'nullable|url|max:255',
             // Optional: not every form has a service dropdown or a message
             // box. EnquiryService fills a default service when blank.
-            'service'     => 'nullable|string|max:255',
+            'service'     => 'nullable|string|max:1000',
             'requirement' => 'nullable|string|max:2000',
 
             // Generic tracking: which form/section and which page a lead

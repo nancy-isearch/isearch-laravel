@@ -81,6 +81,8 @@
       <script src="{{ asset('assets/admin/js/moment.min.js') }}"></script>
       <script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
       <script src="{{ asset('assets/admin/js/polyfill.js') }}"></script>
+      <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+      <script>window.ADMIN_ICONS = @json(config('icons', []));</script>
       <script src="{{ url('assets/admin/js/admin-shell.js') }}?v={{ @filemtime(public_path('assets/admin/js/admin-shell.js')) ?: '20261127' }}"></script>
       <script src="{{ url('assets/admin/js/admin-table.js') }}?v={{ @filemtime(public_path('assets/admin/js/admin-table.js')) ?: '20261127' }}"></script>
       <script src="{{ url('assets/admin/js/admin-form.js') }}?v={{ @filemtime(public_path('assets/admin/js/admin-form.js')) ?: '20261127' }}"></script>

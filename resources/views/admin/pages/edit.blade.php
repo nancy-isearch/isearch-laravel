@@ -429,6 +429,8 @@
                                  <input type="hidden" name="sections[${index}][data][${field.field_name}_old]" value="${escapeHtml(fieldValue)}">`;
                     }
                     html += `<input type="file" name="${fieldName}" class="form-control" ${!fieldValue ? requiredAttr : ''}>`;
+                } else if (field.field_type === 'icon') {
+                    html += `<div class="at-filter-field"><select name="${fieldName}" class="form-select" data-icon-picker data-value="${escapeHtml(fieldValue)}" ${requiredAttr}></select></div>`;
                 } else {
                     html += `<input type="text" name="${fieldName}" class="form-control" value="${escapeHtml(fieldValue)}" ${requiredAttr}>`;
                 }
@@ -441,6 +443,7 @@
 
         html += `</div></div></div>`;
         sectionsContainer.insertAdjacentHTML('beforeend', html);
+        if (window.initLucideIconPickers) window.initLucideIconPickers(sectionsContainer);
 
         // Populate repeater items after HTML is in DOM
         if (window.repeaterQueue && window.repeaterQueue.length > 0) {
@@ -501,6 +504,8 @@
                                  <input type="hidden" name="sections[${sectionIndex}][data][${fieldName}][${itemIndex}][${subName}_old]" value="${escapeHtml(val)}">`;
                     }
                     html += `<input type="file" name="${inputName}" class="form-control form-control-sm">`;
+                } else if (subType === 'icon') {
+                    html += `<div class="at-filter-field"><select name="${inputName}" class="form-select form-select-sm" data-icon-picker data-value="${escapeHtml(val)}"></select></div>`;
                 } else {
                     html += `<input type="text" name="${inputName}" class="form-control form-control-sm" value="${escapeHtml(val)}">`;
                 }
@@ -513,6 +518,7 @@
 
         html += `</div></div>`;
         itemsContainer.insertAdjacentHTML('beforeend', html);
+        if (window.initLucideIconPickers) window.initLucideIconPickers(itemsContainer);
     }
 </script>
 @endpush

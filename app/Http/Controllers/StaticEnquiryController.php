@@ -29,23 +29,25 @@ class StaticEnquiryController extends Controller
 
         if ($reason = $this->enquiries->spamReason() ?? $this->captchaFailure($request)) {
             Log::info("Static enquiry blocked: {$reason}", ['email' => $email, 'ip' => $request->ip()]);
+
             return $this->thankYou();
         }
 
         if ($error = $this->validationError($request)) {
             Log::info("Static enquiry rejected: {$error}", ['email' => $email, 'ip' => $request->ip()]);
+
             return $this->backWithError($request, $error);
         }
 
         $enquiry = $this->enquiries->create([
-            'name'        => trim((string) $request->input('name')),
-            'mobile'      => preg_replace('/[\s\-\(\)\.]/', '', (string) $request->input('mobile')),
-            'email'       => trim($email),
-            'url'         => $request->input('url'),
-            'service'     => $request->input('service'),
+            'name' => trim((string) $request->input('name')),
+            'mobile' => preg_replace('/[\s\-\(\)\.]/', '', (string) $request->input('mobile')),
+            'email' => trim($email),
+            'url' => $request->input('url'),
+            'service' => $request->input('service'),
             'requirement' => trim((string) $request->input('requirement')),
             'source_form' => $request->input('source_form') ?: 'Static Site - Enquiry Form',
-            'source_url'  => $request->headers->get('referer'),
+            'source_url' => $request->headers->get('referer'),
         ]);
 
         $this->enquiries->notify($enquiry);
@@ -63,28 +65,29 @@ class StaticEnquiryController extends Controller
         // Map the blog form's field names onto ours, so nothing lands twice in extra_data.
         // Any other field it sends is kept (EnquiryService saves it in extra_data).
         $request->replace(array_merge($request->except(['Name', 'Email', 'Mobile', 'Website', 'Services']), [
-            'name'    => $request->input('Name', $request->input('name')),
-            'email'   => $request->input('Email', $request->input('email')),
-            'mobile'  => $request->input('Mobile', $request->input('mobile')),
-            'url'     => $request->input('Website', $request->input('url')),
+            'name' => $request->input('Name', $request->input('name')),
+            'email' => $request->input('Email', $request->input('email')),
+            'mobile' => $request->input('Mobile', $request->input('mobile')),
+            'url' => $request->input('Website', $request->input('url')),
             'service' => $request->input('Services', $request->input('service')),
             'website_url' => $request->input('website_url'),
-            'form_time'   => $request->input('form_time'),
+            'form_time' => $request->input('form_time'),
         ]));
 
         $email = (string) $request->input('email');
 
         if ($reason = $this->enquiries->spamReason()) {
             Log::info("Blog callback blocked: {$reason}", ['email' => $email, 'ip' => $request->ip()]);
-            return $this->backTo($request, "callback=success");
+
+            return $this->backTo($request, 'callback=success');
         }
 
         $data = $request->all();
         $data['mobile_digits'] = preg_replace('/[\s\-\(\)\.\+]/', '', (string) $request->input('mobile'));
 
         $checks = [
-            'missing'       => ['name' => 'required', 'mobile' => 'required'],
-            'invalid_name'  => ['name' => ['regex:/^[\pL\s.\'\-]{2,60}$/u']],
+            'missing' => ['name' => 'required', 'mobile' => 'required'],
+            'invalid_name' => ['name' => ['regex:/^[\pL\s.\'\-]{2,60}$/u']],
             'invalid_phone' => ['mobile_digits' => ['regex:/^\d{7,15}$/']],
             'invalid_email' => ['email' => 'nullable|email|max:150'],
         ];
@@ -92,23 +95,24 @@ class StaticEnquiryController extends Controller
         foreach ($checks as $code => $rules) {
             if (Validator::make($data, $rules)->fails()) {
                 Log::info("Blog callback rejected: {$code}", ['email' => $email, 'ip' => $request->ip()]);
+
                 return $this->backTo($request, "callback_error={$code}");
             }
         }
 
         $enquiry = $this->enquiries->create([
-            'name'        => trim((string) $request->input('name')),
-            'mobile'      => $data['mobile_digits'],
-            'email'       => trim($email),
-            'url'         => Str::limit((string) $request->input('url'), 255, '') ?: null,
-            'service'     => $request->input('service'),
+            'name' => trim((string) $request->input('name')),
+            'mobile' => $data['mobile_digits'],
+            'email' => trim($email),
+            'url' => Str::limit((string) $request->input('url'), 255, '') ?: null,
+            'service' => $request->input('service'),
             'source_form' => 'Blog - Request a Call Back',
-            'source_url'  => $request->headers->get('referer'),
+            'source_url' => $request->headers->get('referer'),
         ]);
 
         $this->enquiries->notify($enquiry);
 
-        return $this->backTo($request, "callback=success");
+        return $this->backTo($request, 'callback=success');
     }
 
     /**
@@ -119,7 +123,7 @@ class StaticEnquiryController extends Controller
     private function captchaFailure(Request $request): ?string
     {
         $secret = config('enquiry.recaptcha_secret');
-        if (!$secret) {
+        if (! $secret || ! $request->exists('g-recaptcha-response')) {
             return null;
         }
 
@@ -130,13 +134,14 @@ class StaticEnquiryController extends Controller
 
         try {
             $result = Http::asForm()->timeout(10)->post('https://www.google.com/recaptcha/api/siteverify', [
-                'secret'   => $secret,
+                'secret' => $secret,
                 'response' => $token,
                 'remoteip' => $request->ip(),
             ])->json();
         } catch (Throwable $e) {
             // Google unreachable: let the lead through rather than lose it
-            Log::warning('Static enquiry: reCAPTCHA check failed: ' . $e->getMessage());
+            Log::warning('Static enquiry: reCAPTCHA check failed: '.$e->getMessage());
+
             return null;
         }
 
@@ -151,12 +156,12 @@ class StaticEnquiryController extends Controller
         $data['mobile_digits'] = preg_replace('/[\s\-\(\)\.\+]/', '', (string) $request->input('mobile'));
 
         $checks = [
-            'missing'         => ['name' => 'required', 'mobile' => 'required', 'email' => 'required', 'requirement' => 'required'],
-            'invalid_name'    => ['name' => ['regex:/^[\pL\s.\'\-]{2,60}$/u']],
-            'invalid_phone'   => ['mobile_digits' => ['regex:/^\d{7,15}$/']],
-            'invalid_email'   => ['email' => 'email|max:150'],
-            'invalid_url'     => ['url' => ['nullable', 'max:255', 'regex:#^(https?://)?([a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,}(/.*)?$#']],
-            'invalid_message' => ['requirement' => 'string|min:10|max:2000'],
+            'missing' => ['name' => 'required', 'mobile' => 'required', 'email' => 'required', 'requirement' => 'required'],
+            'invalid_name' => ['name' => ['regex:/^[\pL\s.\'\-]{2,60}$/u']],
+            'invalid_phone' => ['mobile_digits' => ['regex:/^\d{7,15}$/']],
+            'invalid_email' => ['email' => 'email|max:150'],
+            'invalid_url' => ['url' => ['nullable', 'max:255', 'regex:#^(https?://)?([a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,}(/.*)?$#']],
+            'invalid_message' => ['requirement' => 'string|min:2|max:2000'],
         ];
 
         foreach ($checks as $code => $rules) {
@@ -176,7 +181,7 @@ class StaticEnquiryController extends Controller
     /** Back to the page the form was on (only on this site), with ?error=<code>. */
     private function backWithError(Request $request, string $code)
     {
-        return $this->backTo($request, 'error=' . $code);
+        return $this->backTo($request, 'error='.$code);
     }
 
     /** Back to the page the form was on (only on this site), with the given query string. */
@@ -187,6 +192,6 @@ class StaticEnquiryController extends Controller
             ? strtok($referer, '?#')
             : url('/');
 
-        return redirect()->to($base . '?' . $query);
+        return redirect()->to($base.'?'.$query);
     }
 }

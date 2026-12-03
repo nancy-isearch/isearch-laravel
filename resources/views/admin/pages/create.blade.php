@@ -357,6 +357,8 @@
                     html += `<input type="number" name="${fieldName}" class="form-control" ${requiredAttr}>`;
                 } else if (field.field_type === 'file') {
                     html += `<input type="file" name="${fieldName}" class="form-control" ${requiredAttr}>`;
+                } else if (field.field_type === 'icon') {
+                    html += `<div class="at-filter-field"><select name="${fieldName}" class="form-select" data-icon-picker data-value="" ${requiredAttr}></select></div>`;
                 } else {
                     html += `<input type="text" name="${fieldName}" class="form-control" ${requiredAttr}>`;
                 }
@@ -369,6 +371,7 @@
 
         html += `</div></div></div>`;
         sectionsContainer.insertAdjacentHTML('beforeend', html);
+        if (window.initLucideIconPickers) window.initLucideIconPickers(sectionsContainer);
     }
 
     // Event delegation for repeater
@@ -403,6 +406,8 @@
                     html += `<textarea name="${baseName}" class="form-control form-control-sm" rows="2"></textarea>`;
                 } else if (subType === 'file') {
                     html += `<input type="file" name="${baseName}" class="form-control form-control-sm">`;
+                } else if (subType === 'icon') {
+                    html += `<div class="at-filter-field"><select name="${baseName}" class="form-select form-select-sm" data-icon-picker data-value=""></select></div>`;
                 } else {
                     html += `<input type="${subType}" name="${baseName}" class="form-control form-control-sm">`;
                 }
@@ -413,6 +418,8 @@
         }
 
         html += `</div></div>`;
+        itemsContainer.insertAdjacentHTML('beforeend', html);
+        if (window.initLucideIconPickers) window.initLucideIconPickers(itemsContainer);
         itemsContainer.insertAdjacentHTML('beforeend', html);
     }
 </script>

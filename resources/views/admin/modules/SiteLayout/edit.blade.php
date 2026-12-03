@@ -228,22 +228,27 @@
             });
             wrap.appendChild(el('div', { class: 'd-flex align-items-center mb-2' }, [preview, el('small', { class: 'text-muted', text: value ? 'Current image. Choose a file to replace it.' : 'No image yet.' })]));
         } else if (field.type === 'icon') {
-            input = el('input', { type: 'text', class: 'form-control sl-input', placeholder: 'e.g. seo-stroke-rounded' });
-            input.value = value ?? '';
-            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-            svg.setAttribute('class', 'sl-icon-preview');
-            svg.setAttribute('viewBox', '0 0 24 24');
-            svg.setAttribute('fill', 'none');
-            svg.setAttribute('stroke', 'currentColor');
-            svg.setAttribute('stroke-width', '1.8');
-            const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-            svg.appendChild(use);
-            const sync = () => use.setAttribute('href', input.value ? iconSprite + '#' + input.value : '');
-            input.addEventListener('input', sync);
-            sync();
-            const iconBox = el('div', { class: 'sl-icon-box', title: 'Icon preview' }, [svg]);
-            wrap.appendChild(el('div', { class: 'd-flex align-items-center gap-2' }, [iconBox, input]));
-            wrap.appendChild(help(field) || el('div', { class: 'sl-help', text: 'Icon id from icons.svg' }));
+            input = el('select', { class: 'form-select', 'data-icon-picker': '', 'data-value': value ?? '' });
+            const iconBox = el('div', { class: 'sl-icon-box', title: 'Icon preview' });
+            const sync = () => {
+                const v = (input.value || '').trim();
+                if (v.endsWith('-stroke-rounded')) {
+                    iconBox.innerHTML = `<svg class="sl-icon-preview" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="${iconSprite}#${v}"></use></svg>`;
+                } else if (v && window.lucideSvgHtml) {
+                    iconBox.innerHTML = window.lucideSvgHtml(v, 18);
+                } else {
+                    iconBox.innerHTML = '';
+                }
+            };
+            input.addEventListener('change', sync);
+            if (window.jQuery) window.jQuery(input).on('change', sync);
+            setTimeout(() => {
+                if (window.initLucideIconPickers) window.initLucideIconPickers(wrap);
+                sync();
+            }, 0);
+            const pickerWrap = el('div', { class: 'at-filter-field flex-grow-1' }, [input]);
+            wrap.appendChild(el('div', { class: 'd-flex align-items-center gap-2' }, [iconBox, pickerWrap]));
+            wrap.appendChild(help(field) || el('div', { class: 'sl-help', text: 'Select a Lucide icon' }));
             return wrap;
         } else {
             input = el('input', { type: 'text', class: 'form-control sl-input' });

@@ -24,6 +24,7 @@ class SectionTemplate extends Model
         'textarea' => 'Textarea',
         'number' => 'Number',
         'file' => 'File (Image)',
+        'icon' => 'Icon Picker',
         'editor' => 'WYSIWYG Editor',
         'repeater' => 'Repeater (e.g. FAQ)',
     ];
@@ -36,6 +37,7 @@ class SectionTemplate extends Model
         'url' => 'URL',
         'email' => 'Email',
         'file' => 'File (Image)',
+        'icon' => 'Icon Picker',
     ];
 
     /** Frontend Blade view that renders this section, see frontend/dynamic-page.blade.php */
